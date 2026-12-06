@@ -277,7 +277,7 @@
           (p.file ? '<span class="badge ready">' + (p.test ? "Start Test →" : "Open →") + "</span>" : '<span class="badge soon">Coming soon</span>');
         if (!p.file) {
           item.addEventListener("click", function () {
-            comingSoon.textContent = "The " + p.title + " is being prepared. As soon as it is ready, you will be informed. Stay connected till then. Thank you.";
+            comingSoon.textContent = "The " + p.title + " is being prepared. As soon as it is ready, you will be informed. Stay connected. Thank you.";
             comingSoon.classList.remove("hidden");
             comingSoon.scrollIntoView({ behavior: "smooth", block: "nearest" });
           });
@@ -307,7 +307,7 @@
 
           if (!ch.file) {
             item.addEventListener("click", function () {
-              comingSoon.textContent = "The test on “" + ch.title + "” is underway. As soon as it is ready, you will be informed. Stay connected till then. Thank you.";
+              comingSoon.textContent = "The test on “" + ch.title + "” is underway. As soon as it is ready, you will be informed. Stay connected. Thank you.";
               comingSoon.classList.remove("hidden");
               comingSoon.scrollIntoView({ behavior: "smooth", block: "nearest" });
             });
