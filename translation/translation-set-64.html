@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Urdu to English Practice</title>
-<meta name="claude:search" content="An exam practice page for translating an Urdu paragraph into English, for second-year (Intermediate) students. Exam-style sets give only the paragraph and a short list of difficult words; students write the whole translation, then compare it with the model. Other sets go sentence by sentence, can reveal the tense, sentence structure, a phrase-by-phrase breakdown and a word bank of English synonyms when stuck, reveal model answers and see which key words they used, then see all their sentences together as one paragraph compared sentence by sentence with the model translation, followed by the full model paragraph. It looks like a ruled exam answer sheet with a blue header and red margin line. Also called a translation worksheet or practice set.">
+<meta name="claude:search" content="An exam practice page for translating an Urdu paragraph into English, for second-year (Intermediate) students. Students translate the paragraph sentence by sentence, can reveal the tense, sentence structure, a phrase-by-phrase breakdown and a word bank of English synonyms when stuck, reveal model answers and see which key words they used, then see all their sentences together as one paragraph compared sentence by sentence with the model translation, followed by the full model paragraph. It looks like a ruled exam answer sheet with a blue header and red margin line. Also called a translation worksheet or practice set.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 <style>
@@ -29,6 +29,7 @@ input,textarea{font:16px/1.5 Literata,Georgia,serif;color:var(--ink);background:
 </style>
 </head>
 <body>
+
 <style>
 header{background:var(--band);color:#fff}
 header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
@@ -46,87 +47,148 @@ header .sub{color:#c9d6ff;margin:0 0 26px;max-width:60ch}
   <h1>Urdu to English Translation</h1>
   <p class="sub" id="sub">Translate each sentence yourself first. Then check the model answer.</p>
   <div class="sheet"><span class="tag">Translate into English</span><p class="ur" id="para"></p></div>
-  <div class="howto"><span><b>Exam style</b> Write the whole paragraph, as in the paper</span><span><b>Tip</b> Find the tense of each sentence first</span><span><b>Then</b> Check and compare with the model</span></div>
+  <div class="howto"><span><b>Exam level</b> No tense help, only difficult words</span><span><b>Tip</b> Find the tense of each sentence first</span><span><b>Then</b> Check and compare with the model</span></div>
 </div></header>
 
 <style>
-.work{background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:20px clamp(14px,3vw,26px)}
-.work textarea{min-height:240px;font-size:17px;line-height:1.7}
-.work textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}.bar{flex:1 1 200px;height:10px;background:var(--rule);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.card{background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:18px clamp(14px,3vw,26px);margin-bottom:16px;scroll-margin-top:20px}
+.card .top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--paper);display:grid;place-items:center;font-weight:700}
+.card .ur{font-size:20px;flex:1;margin:0}
+.tense{display:inline-block;font-size:13px;color:var(--blue);border:1px solid var(--blue);border-radius:99px;padding:2px 10px;margin:6px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.hint,.ans{display:none;margin-top:14px;padding:14px 16px;border-radius:8px}.hint.on,.ans.on{display:block}
+.hint{background:light-dark(#fff8dc,#2f2a14)}.hint ul{margin:0;padding-left:20px}.hint .ur{display:inline;font-size:16px;line-height:1.9}
+.ans{background:var(--okbg)}.ans .m{font-size:18px;font-weight:600;margin:0 0 4px}.ans .alt{color:var(--soft);margin:0 0 8px;font-size:15px}.ans .tip{margin:8px 0 0;font-size:15px}
+.help-btn{margin:4px 0 12px;min-height:40px;font-size:14px}
+.help{display:none}.help.on{display:block}
+.gr{background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;padding:12px 14px;margin:0 0 12px}
+.gr p{margin:0 0 6px;font-size:15px}.gr .cl{color:var(--soft)}.gr .ur{display:inline;font-size:17px;line-height:1.9;color:var(--red);margin:0}
+.fm{font-weight:700;color:var(--blue)}
+.gr .rule{background:light-dark(#fff8dc,#2f2a14);border-radius:6px;padding:8px 12px;font-size:14px;margin:8px 0 0}
+.ph{border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 12px;background:var(--paper)}
+.ph b.h{display:block;font-size:14px;color:var(--blue);margin-bottom:4px}
+.ph ul{list-style:none;margin:0;padding:0}
+.ph li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 6.5em;gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding:3px 0}
+.ph li .ur{font-size:17px;line-height:2;margin:0}.ph li .en{font-weight:600}
+.rl{justify-self:end;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--rule);color:var(--ink);white-space:nowrap}
+.rl.rs{background:var(--blue);color:var(--paper)}.rl.rv{background:var(--red);color:var(--paper)}.rl.ro{background:var(--ok);color:var(--paper)}
+@media(max-width:560px){.ph li{grid-template-columns:minmax(0,1fr) auto}.ph li .en{grid-column:1/-1;grid-row:2}}
+.wb{background:light-dark(#f3f6fd,#1d2945);border:1px dashed var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 12px}
+.wb b.h{display:block;font-size:14px;color:var(--blue);margin-bottom:4px}
+.wb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px 20px}
+.wb li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding:2px 0;font-size:15px}
+.wb li .ur{flex:0 0 6.5em;font-size:16px;line-height:2;margin:0}.wb li em{font-style:normal;font-weight:700}
 button:disabled{opacity:.45;cursor:not-allowed}
-.lknote{display:none;font-size:14px;color:var(--soft)}.lknote.on{display:inline}
-.hw{display:none;margin:0 0 14px;background:light-dark(#f3f6fd,#1d2945);border:1px dashed var(--rule);border-radius:8px;padding:10px 14px}.hw.on{display:block}
+textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cursor:default}
+.lknote{display:none;align-self:center;font-size:14px;color:var(--soft)}.lknote.on{display:inline}
+.ans .alts{margin:0 0 8px;padding-left:20px;font-size:15px}.ans .alts li{margin:2px 0}
+.card sup.wn{font-family:Literata,serif;font-size:12px;color:var(--red);font-weight:700;margin-inline:1px;unicode-bidi:isolate;direction:ltr}
+.hw{background:light-dark(#f3f6fd,#1d2945);border:1px dashed var(--rule);border-radius:8px;padding:10px 14px;margin:0 0 12px}
 .hw b.h{display:block;font-size:14px;color:var(--blue);margin-bottom:4px}
 .hw ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px 20px}
 .hw li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding:2px 0;font-size:15px}
 .hw li .no{flex:none;min-width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:700 12px/24px Literata,serif;text-align:center}
-.sheet sup.wn{font-family:Literata,serif;font-size:12px;color:var(--red);font-weight:700;margin-inline:1px;unicode-bidi:isolate;direction:ltr}
 .hw li .ur{flex:0 0 7em;font-size:16px;line-height:2;margin:0}.hw li em{font-style:normal;font-weight:700}
-.res{display:none;margin-top:22px}.res.on{display:block}
-.box{background:var(--paper);border:1.5px solid var(--rule);border-top:5px solid var(--blue);border-radius:10px;padding:14px 20px 18px;margin-bottom:14px;font-size:17px;line-height:1.8}
-.box h3{margin:0 0 6px;font-size:18px;color:var(--blue)}.box p{margin:0}
-.box.mod{border-top-color:var(--ok);background:var(--okbg)}.box.mod h3{color:var(--ok)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--nobg)}.chip.y{background:var(--ok);color:var(--paper)}
-.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rows li{border-bottom:1px solid var(--rule);padding:6px 0 10px}
-.rows .ur{font-size:17px;line-height:2;margin:0;color:var(--soft)}
-.rows .en{font-weight:600}
-.tips{margin:0;padding-left:20px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--nobg)}.chip.y{background:var(--ok);color:var(--paper)}
 </style>
 <section class="band" style="background:light-dark(#e9eef9,#121b31)"><div class="wrap">
-  <h2>Write your translation</h2>
-  <p class="lead">This is exam style: no sentence-by-sentence help. Look at the difficult words only if you need them. The “Check” button works after you write; then your answer is locked.</p>
-  <div class="work">
-    <div class="btns" style="margin:0 0 12px"><button class="ghost" id="hwbtn" aria-expanded="false" aria-controls="hw">Show difficult words</button></div>
-    <div class="hw" id="hw"><b class="h">Difficult words — the numbers match the small red numbers in the Urdu paragraph</b><ul id="hwlist"></ul></div>
-    <label for="mine" class="lead" style="display:block;margin:0 0 6px;font-weight:600;color:var(--ink)">Your English translation</label>
-    <textarea id="mine" placeholder="Write the whole paragraph here…"></textarea>
-    <div class="btns"><button id="chk" disabled>Check</button><span class="lknote" id="lk">🔒 Your answer is locked.</span></div>
-  </div>
-  <div class="res" id="res" aria-live="polite">
-    <div class="box"><h3>Your translation</h3><p id="r-mine"></p><div class="chips" id="chips"></div></div>
-    <div class="box mod"><h3>Model translation</h3><p id="r-model"></p></div>
-    <div class="box"><h3>Sentence by sentence</h3><ol class="rows" id="r-rows"></ol></div>
-    <div class="box" id="altbox"><h3>Another correct translation</h3><p id="r-alt"></p></div>
-    <div class="box"><h3>Teacher's notes</h3><ul class="tips" id="r-tips"></ul></div>
+  <h2>Sentence by sentence</h2>
+  <p class="lead">This is exam level: there is no tense help. Write your English in the box. The small red numbers in the Urdu show difficult words; press “Show difficult words” only if you are stuck. The “Check” button works only after you write. Once you check, your answer is locked.</p>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 of 9 checked</span></div>
+  <div id="cards"></div>
+</div></section>
+
+<style>
+.cmp{display:none;margin-top:16px}.cmp.on{display:block}
+.rows{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px}
+.rows li{background:var(--paper);border:1.5px solid var(--rule);border-radius:10px;padding:12px 16px}
+.rows .ur{font-size:17px;line-height:2;margin:0 0 6px;color:var(--soft)}
+.rows .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--paper);font-weight:700;font-size:14px;float:left;margin:4px 10px 0 0}
+.line{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:6px 10px;border-radius:6px;font-size:16px;margin-top:4px}
+.line b{font-size:14px}.line.me{background:light-dark(#eef2fc,#1d2945)}.line.me b{color:var(--blue)}
+.fullmod{background:var(--okbg);border:1.5px solid var(--ok);border-top-width:5px;border-radius:10px;padding:14px 20px 18px;margin:0 0 12px;font-size:17px;line-height:1.8}.fullmod h3{margin:0 0 6px;font-size:18px;color:var(--ok)}.fullmod p{margin:0}
+.line.mo{background:var(--okbg)}.line.mo b{color:var(--ok)}.line .miss{color:var(--red);font-style:italic}
+.gate{align-self:center;font-size:14px;color:var(--red);font-weight:600}.gate:empty{display:none}
+.ready{display:none;align-self:center;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:8px;padding:8px 14px}.ready.on{display:inline-block}
+.cmp .tip{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Your paragraph</h2>
+  <p class="lead">This opens after you have checked all the sentences above. Then see them together as one paragraph, the way you will write it in the exam.</p>
+  <div class="btns"><button id="seeatt" aria-controls="att" aria-expanded="false">See Your Attempted Paragraph</button><button class="ghost" id="copyatt">Copy my paragraph</button><span class="gate" id="gate" aria-live="polite"></span><span class="ready" id="ready" aria-live="polite">See how you attempted and then compare it with the model translation.</span></div>
+  <div class="cmp" id="att" aria-live="polite">
+    <ol class="rows" id="rows"></ol>
+    <div class="fullmod"><h3>Model paragraph</h3><p id="fullmod"></p></div>
+    <div class="fullmod" id="altbox" style="background:var(--paper);border-color:var(--rule)"><h3 style="color:var(--blue)">Another correct translation</h3><p id="altp"></p></div>
+    <div class="fullmod" style="background:var(--paper);border-color:var(--rule)"><h3 style="color:var(--blue)">Teacher's notes</h3><ul id="tipsl" style="margin:0;padding-left:20px;font-size:15px"></ul></div>
+    <p class="tip">Compare the two. Is your tense the same from start to end? Did you miss any “a/an” or any “s/es”? Note your mistakes in your register.</p>
   </div>
 </div></section>
 <style>.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px) 8px}.nav a{font-weight:700;color:var(--blue);text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}</style>
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
+
 <script>
 {
 const D={"n": 64, "title": "The Girl and Her Doll", "src": "Exercise 64", "level": 3, "s": [{"u": "\"میں تم سے کہتی ہوں بھاگ جاؤ، دفع ہو جاؤ، میری آنکھوں سے دور ہو جاؤ۔ میں تمہیں قتل کر دوں گی، تباہ کر دوں گی، برباد کر دوں گی۔\"", "m": "“I tell you, run away, get lost, get out of my sight! I will kill you, I will destroy you, I will ruin you!”"}, {"u": "میں نے جب اتنے خطرناک الفاظ شام کی پھیلی ہوئی خاموشی میں سنے تو حیران رہ گیا۔", "m": "When I heard such dangerous words in the silence of the evening, I was astonished."}, {"u": "میں اس طرف چل دیا جہاں سے یہ آواز آئی تھی۔", "m": "I walked towards the place from where the voice had come."}, {"u": "ابھی میں تھوڑی دور ہی گیا تھا کہ میری نظر ایک چبوترے پر پڑی۔", "m": "I had gone only a short distance when my eyes fell on a raised platform."}, {"u": "میں نے دیکھا کہ ایک سات آٹھ سال کی لڑکی اس پر کھڑی تھی۔", "m": "I saw that a girl of seven or eight was standing on it."}, {"u": "وہ یہ الفاظ اپنی گڑیا سے کہہ رہی تھی کیونکہ وہ گڑیا سے ناراض ہو گئی تھی۔", "m": "She was saying these words to her doll because she had got angry with it."}], "hw": [["دفع ہو جاؤ", ["get lost", "go away"], "دفع ہو جاؤ"], ["آنکھوں سے دور ہونا", ["get out of sight"], "آنکھوں سے دور"], ["خطرناک", ["dangerous", "frightening"], "خطرناک"], ["پھیلی ہوئی خاموشی", ["silence all around", "prevailing silence"], "پھیلی ہوئی خاموشی"], ["حیران رہ جانا", ["be astonished", "be surprised"], "حیران رہ گیا"], ["نظر پڑنا", ["catch sight of", "eyes fall on"], "نظر"], ["چبوترا", ["raised platform", "terrace"], "چبوترے"], ["گڑیا", ["doll"], "گڑیا"], ["ناراض ہونا", ["get angry with"], "ناراض"]], "alt": "“I tell you to run away, get away and be out of my sight. I will kill you, crush you and destroy you.” When I heard such dangerous words in the prevailing silence of the evening, I was very surprised. I moved in the direction from where the voice had come. I had covered only a little distance when I caught sight of a terrace. I saw that a girl of seven or eight years was standing on it. She was saying these words to her doll because she was angry with it.", "k": [["run away"], ["get lost", "get away", "go away"], ["sight", "eyes"], ["kill"], ["destroy"], ["ruin", "crush"], ["heard"], ["dangerous"], ["silence"], ["evening"], ["surprised", "astonished"], ["voice"], ["distance"], ["platform", "terrace"], ["girl"], ["seven or eight"], ["doll"], ["angry"]], "tips": ["Keep the girl's words in inverted commas and use orders: “Run away!”, “Get lost!”", "“کر دوں گی” = I will … (Future).", "“آئی تھی”, “گیا تھا”, “ہو گئی تھی” = Past Perfect: had come, had gone, had got.", "“ابھی … ہی تھا کہ …” = had only … when …", "The book's Urdu has typing mistakes: “اآنکھوں”, “سنےتو”, “تھوری”."]};
+const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
+const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
+const HW=D.s.map(()=>[]);
+D.hw.forEach((w,i)=>{const m=w[2]||w[0];const si=D.s.findIndex(x=>x.u.includes(m));if(si>=0)HW[si].push({i,m,w})});
+const LV=["","Full support","Half support","Exam style"];
+document.title="Translation Set "+D.n+": "+D.title;
+document.getElementById("sub").textContent="Set "+D.n+" · Level  3 (Exam level) · “"+D.title+"”"+(D.src?" · "+D.src:"")+". Translate each sentence yourself first. Then check the model answer.";
+{const nv=document.getElementById("nav"),mk=(n,t)=>{const a=document.createElement("a");a.href="translation-set-"+n+".html";a.textContent=t;return a};
+ nv.append(D.n>1?mk(D.n-1,"← Set "+(D.n-1)):document.createElement("span"));if(D.n<65)nv.append(mk(D.n+1,"Set "+(D.n+1)+" →"));
+ document.getElementById("foot").textContent="Super-30 · Urdu to English practice · Set "+D.n+" of 65";}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const urd=s=>esc(s).replace(/[؀-ۿ][؀-ۿ\s،۔؟]*[؀-ۿ]|[؀-ۿ]/g,m=>'<span class="uri" dir="rtl">'+m+'</span>');
-const norm=s=>" "+s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'?\s-]/g," ").replace(/\?/g," ? ").replace(/\s+/g," ")+" ";
+const norm=s=>" "+s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z'?\s]/g," ").replace(/\?/g," ? ").replace(/\s+/g," ")+" ";
 const store={get(k){try{return localStorage.getItem("s30tr"+D.n+"-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("s30tr"+D.n+"-"+k,v)}catch(e){}}};
-document.title="Translation Set "+D.n+": "+D.title;
-$("sub").textContent="Set "+D.n+" · Level 3 (Exam style) · “"+D.title+"”"+(D.src?" · "+D.src:"")+". Read the whole paragraph, then write your translation below.";
-{const P=D.s.map(x=>x.u).join(" ");let html="",at=0;
- const marks=D.hw.map((w,i)=>{const m=w[2]||w[0];let p=P.indexOf(m,0);return {i,end:p<0?-1:p+m.length}}).filter(x=>x.end>0).sort((a,b)=>a.end-b.end);
- marks.forEach(x=>{html+=esc(P.slice(at,x.end))+'<sup class="wn">'+(x.i+1)+'</sup>';at=x.end});html+=esc(P.slice(at));$("para").innerHTML=html;}
-$("hwlist").innerHTML=D.hw.map((w,i)=>`<li><span class="no">${i+1}</span><span class="ur">${esc(w[0])}</span><span><em>${esc(w[1][0])}</em>${w[1].length>1?", "+esc(w[1].slice(1).join(", ")):""}</span></li>`).join("");
-$("hwbtn").onclick=()=>{const on=$("hw").classList.toggle("on");$("hwbtn").setAttribute("aria-expanded",on);$("hwbtn").textContent=on?"Hide difficult words":"Show difficult words"};
-const ta=$("mine"),chk=$("chk");
-function lock(){ta.readOnly=true;$("lk").classList.add("on");chk.textContent="Show result";chk.disabled=false}
-function show(){const t=norm(ta.value);
-  $("r-mine").textContent=ta.value.trim();
-  $("chips").innerHTML='<span style="font-size:13px;color:var(--soft);margin-right:4px">Key words:</span>'+D.k.map(a=>{const y=a.some(x=>t.includes(x.toLowerCase()));return `<span class="chip${y?" y":""}">${y?"✓ ":""}${esc(a[0].trim())}</span>`}).join("");
-  $("r-model").textContent=D.s.map(x=>x.m).join(" ");
-  $("r-rows").innerHTML=D.s.map(x=>`<li><p class="ur">${esc(x.u)}</p><span class="en">${esc(x.m)}</span></li>`).join("");
-  if(D.alt){$("r-alt").textContent=D.alt}else{$("altbox").style.display="none"}
-  $("r-tips").innerHTML=D.tips.map(x=>`<li>${urd(x)}</li>`).join("");
-  $("res").classList.add("on");chk.textContent="Hide result"}
-chk.onclick=()=>{if(!ta.readOnly){if(!ta.value.trim())return;lock();store.set("lk","1")}
-  if($("res").classList.contains("on")){$("res").classList.remove("on");chk.textContent="Show result"}else show()};
-ta.addEventListener("input",()=>{if(!ta.readOnly){store.set("txt",ta.value);chk.disabled=!ta.value.trim()}});
-{const v=store.get("txt");if(v)ta.value=v;chk.disabled=!ta.value.trim();if(store.get("lk")&&ta.value.trim())lock()}
-{const nv=$("nav"),mk=(n,t)=>{const a=document.createElement("a");a.href="translation-set-"+n+".html";a.textContent=t;return a};
- nv.append(D.n>1?mk(D.n-1,"← Set "+(D.n-1)):document.createElement("span"));if(D.n<65)nv.append(mk(D.n+1,"Set "+(D.n+1)+" →"));
- $("foot").textContent="Super-30 · Urdu to English practice · Set "+D.n+" of 65";}
+
+function marked(i){const u=S[i].u;let at=0,h="";HW[i].map(x=>({...x,end:u.indexOf(x.m)+x.m.length})).sort((a,b)=>a.end-b.end).forEach(x=>{h+=esc(u.slice(at,x.end))+'<sup class="wn">'+(x.i+1)+'</sup>';at=x.end});return h+esc(u.slice(at))}
+$("para").innerHTML=S.map((s,i)=>`<a href="#s${i+1}" data-i="${i}">${esc(s.u)}<sup>${i+1}</sup></a>`).join(" ");
+$("cards").innerHTML=S.map((s,i)=>`<article class="card" id="s${i+1}"><div class="top"><span class="num">${i+1}</span><p class="ur">${marked(i)}</p></div>
+${HW[i].length?`<button class="ghost help-btn" data-help="${i}" aria-expanded="false" aria-controls="h${i}">Show difficult words</button>
+<div class="help" id="h${i}"><div class="hw"><b class="h">Difficult words in this sentence</b><ul>${HW[i].map(x=>`<li><span class="no">${x.i+1}</span><span class="ur">${esc(x.w[0])}</span><span><em>${esc(x.w[1][0])}</em>${x.w[1].length>1?", "+esc(x.w[1].slice(1).join(", ")):""}</span></li>`).join("")}</ul></div></div>`:""}
+<textarea rows="2" data-i="${i}" placeholder="Write your English here…"></textarea>
+<div class="btns"><button data-chk="${i}" disabled>Check</button><span class="lknote" id="lk${i}">🔒 Your answer is locked.</span></div>
+<div class="ans" id="a${i}"><p class="m">${esc(s.m)}</p><div class="chips" id="c${i}"></div></div></article>`).join("");
+
+const done=new Set();
+function prog(){$("pbar").style.width=(done.size/S.length*100)+"%";$("ptxt").textContent=done.size+" of "+S.length+" checked";gate()}
+function gate(){const all=done.size===S.length,b=$("seeatt");b.disabled=!all;$("copyatt").disabled=!all;$("ready").classList.toggle("on",all);$("gate").textContent=all?"":"🔒 Check all "+S.length+" sentences first ("+done.size+" of "+S.length+" done).";if(!all&&$("att").classList.contains("on")){$("att").classList.remove("on");b.textContent="See Your Attempted Paragraph"}}
+function check(i){
+  const ta=document.querySelector(`textarea[data-i="${i}"]`),txt=norm(ta.value);
+  if(S[i].k.length)$("c"+i).innerHTML='<span style="font-size:13px;color:var(--soft);margin-right:4px">Key words:</span>'+S[i].k.map(alts=>{const y=alts.some(a=>txt.includes(a==="?"?"?":a.toLowerCase()));return `<span class="chip${y?" y":""}">${y?"✓ ":""}${esc(alts[0].trim())}</span>`}).join("");
+  $("a"+i).classList.add("on");done.add(i);prog();
+}
+const taOf=i=>document.querySelector(`textarea[data-i="${i}"]`),btnOf=i=>document.querySelector(`[data-chk="${i}"]`);
+function lock(i){const t=taOf(i);t.readOnly=true;btnOf(i).disabled=false;btnOf(i).textContent="Show answer";$("lk"+i).classList.add("on");done.add(i);prog()}
+$("cards").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.chk!==undefined){const i=+b.dataset.chk,t=taOf(i);
+    if(!t.readOnly){if(!t.value.trim())return;lock(i);store.set("lk"+i,"1")}
+    const a=$("a"+i);if(a.classList.contains("on")){a.classList.remove("on");b.textContent="Show answer"}else{check(i);b.textContent="Hide answer"}}
+  if(b.dataset.help!==undefined){const h=$("h"+b.dataset.help),on=h.classList.toggle("on");b.setAttribute("aria-expanded",on);b.textContent=on?"Hide difficult words":"Show difficult words"}});
+$("cards").addEventListener("input",e=>{const i=e.target.dataset.i;if(i!==undefined&&!e.target.readOnly){store.set("s"+i,e.target.value);btnOf(i).disabled=!e.target.value.trim()}});
+document.querySelectorAll("#cards textarea").forEach(t=>{const i=t.dataset.i,v=store.get("s"+i);if(v)t.value=v;btnOf(i).disabled=!t.value.trim();if(store.get("lk"+i)&&t.value.trim())lock(i)});
+
+const mine=i=>taOf(i).value.trim().replace(/\s+/g," ");
+function buildRows(){const ol=$("rows");ol.textContent="";
+  S.forEach((s,i)=>{const li=document.createElement("li"),n=document.createElement("span"),u=document.createElement("p");
+    n.className="n";n.textContent=i+1;u.className="ur";u.textContent=s.u;li.append(n,u);
+    [["me","You:",mine(i)],["mo","Model:",s.m]].forEach(([c,l,v])=>{const d=document.createElement("div"),b=document.createElement("b"),t=document.createElement("span");
+      d.className="line "+c;b.textContent=l;if(v)t.textContent=v;else{t.className="miss";t.textContent="Not attempted"}d.append(b,t);li.append(d)});
+    ol.append(li)})}
+$("fullmod").textContent=S.map(s=>s.m).join(" ");
+if(D.alt)$("altp").textContent=D.alt;else $("altbox").style.display="none";
+$("tipsl").innerHTML=(D.tips||[]).map(x=>`<li>${urd(x)}</li>`).join("");
+gate();
+$("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
+$("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
 </script>
 </body>
