@@ -163,10 +163,26 @@ function meaningsBox() {
 function showMeanings(item) {
   const box = meaningsBox();
   if (!item.m) return;
-  box.innerHTML = item.m.map(function (x) {
+  let html = item.m.map(function (x) {
     return '<div class="pair' + (x.ok ? " ok" : "") + '"><span class="w">' + x.w + "</span>" +
            '<span class="ur" lang="ur">' + x.ur + "</span></div>";
   }).join("");
+  const withEx = item.m.filter(function (x) { return x.ex; });
+  if (withEx.length) {
+    html += '<button type="button" class="more-btn" aria-expanded="false">See more example sentences ▾</button>' +
+      '<div class="more hidden">' + withEx.map(function (x) {
+        return '<p class="ex-word' + (x.ok ? " ok" : "") + '">' + x.w + ' <span class="ex-ur" lang="ur">(' + x.ur + ')</span></p><ul class="ex">' +
+          x.ex.map(function (e) { return "<li>" + e.s + "</li>"; }).join("") + "</ul>";
+      }).join("") + "</div>";
+  }
+  box.innerHTML = html;
+  const btn = box.querySelector(".more-btn");
+  if (btn) btn.addEventListener("click", function () {
+    const more = box.querySelector(".more");
+    const open = more.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Hide example sentences ▴" : "See more example sentences ▾";
+  });
   box.classList.remove("hidden");
 }
 
@@ -198,9 +214,10 @@ el("nextTestBtn").addEventListener("click", function () { startTest(cat, testNo 
 el("listBtn").addEventListener("click", function () { openCategory(cat); });
 // A page with only one type of test (e.g. Pair of Words) opens its test list at once
 const single = UNIT.categories.length === 1;
-if (single) el("backHome").textContent = "← All subjects";
+const backPage = UNIT.back || "tests.html";
+if (single) el("backHome").textContent = UNIT.back ? "← English-I page" : "← All subjects";
 el("backHome").addEventListener("click", function () {
-  if (single) { location.href = "tests.html"; return; }
+  if (single) { location.href = backPage; return; }
   history.replaceState(null, "", location.pathname);
   show("homeScreen");
 });

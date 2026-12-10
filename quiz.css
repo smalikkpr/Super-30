@@ -104,6 +104,18 @@ h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--green); line-heig
 .meanings .w { font-weight: 700; color: var(--muted); white-space: nowrap; }
 .meanings .pair.ok .w { color: var(--right); }
 .meanings .ur { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; text-align: right; font-size: 1.1rem; line-height: 2.2; }
+.more-btn {
+  display: block; width: 100%; margin: 8px 0 6px; padding: 10px; border: 1.5px dashed var(--gold); border-radius: 8px;
+  background: #fff; color: var(--green); font-family: inherit; font-size: .95rem; font-weight: 600; cursor: pointer;
+}
+.more-btn:hover { background: #fbf1dc; }
+.more { padding: 4px 0 8px; }
+.ex-word { font-weight: 700; color: var(--muted); margin: 10px 0 2px; }
+.ex-word.ok { color: var(--right); }
+.meanings .ex { list-style: none; margin: 0; padding: 0; }
+.meanings .ex li { padding: 4px 0 4px 16px; position: relative; }
+.meanings .ex li::before { content: "•"; position: absolute; left: 2px; color: var(--gold); font-weight: 700; }
+.ex-ur { font-family: "Noto Nastaliq Urdu", serif; font-weight: 400; color: var(--muted); font-size: .95rem; line-height: 2.2; }
 
 /* Result screen */
 .score { font-family: "Fraunces", serif; font-size: 4rem; color: var(--green); text-align: center; }
