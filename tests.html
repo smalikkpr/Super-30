@@ -242,12 +242,11 @@
       const classBtn = document.createElement("button");
       classBtn.className = "class-btn";
       classBtn.innerHTML = cls.name + ' <span class="arrow">▼</span>';
-      classBtn.classList.add("open");
       classList.appendChild(classBtn);
 
-      // The subject list (open at first)
+      // The subject list (closed at first)
       const subjectBox = document.createElement("div");
-      subjectBox.className = "subjects";
+      subjectBox.className = "subjects hidden";
       classList.appendChild(subjectBox);
 
       cls.subjects.forEach(function (subject, i) {
