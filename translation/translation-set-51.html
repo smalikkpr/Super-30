@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urdu to English Practice</title>
+<meta name="claude:search" content="An exam practice page for translating an Urdu paragraph into English, for second-year (Intermediate) students. Exam-style sets give only the paragraph and a short list of difficult words; students write the whole translation, then compare it with the model. Other sets go sentence by sentence, can reveal the tense, sentence structure, a phrase-by-phrase breakdown and a word bank of English synonyms when stuck, reveal model answers and see which key words they used, then see all their sentences together as one paragraph compared sentence by sentence with the model translation, followed by the full model paragraph. It looks like a ruled exam answer sheet with a blue header and red margin line. Also called a translation worksheet or practice set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* VOICE: a calm teacher's worksheet: clear, firm, encouraging.
+   IDEA: the board exam answer sheet: ruled paper, red margin, blue ink.
+   PICTURE: the Urdu paragraph on a ruled sheet, each sentence numbered and clickable.
+   COLOUR and TYPE: ink blue dominant, paper white support, margin red accent; Literata + Noto Nastaliq Urdu.
+   LAYOUT: header band with the sheet, then sentence cards and the attempted paragraph. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1629);--paper:light-dark(#ffffff,#18223a);--ink:light-dark(#16213d,#e7ecf7);--soft:light-dark(#53607e,#a8b3cc);--blue:light-dark(#1d3c8f,#7ea2ff);--band:#1d3c8f;--red:light-dark(#d23b3b,#ff7b7b);--rule:light-dark(#dbe3f3,#2a3756);--ok:light-dark(#18794e,#5fd39a);--okbg:light-dark(#e3f5ec,#173a2b);--nobg:light-dark(#fbe9e9,#3d1e22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:30px;line-height:1.1;margin:0 0 8px}p.lead{color:var(--soft);margin:0 0 22px;max-width:65ch}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;direction:rtl;text-align:right;line-height:2.3}
+button{font:600 15px/1 Literata,Georgia,serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea{font:16px/1.5 Literata,Georgia,serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;width:100%}
+.uri{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-size:1.05em;line-height:1;unicode-bidi:isolate}
+.toplinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 14px}.toplinks a{color:#c9d6ff;font-size:15px;text-decoration:underline}.toplinks a:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+header .sub{color:#c9d6ff;margin:0 0 26px;max-width:60ch}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.28);position:relative;padding:26px clamp(16px,4vw,44px) 26px clamp(44px,7vw,80px);background-image:repeating-linear-gradient(to bottom,transparent 0 51px,var(--rule) 51px 52px);background-position:0 20px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;right:clamp(30px,5vw,56px);width:2px;background:var(--red)}
+.sheet .tag{position:absolute;top:-14px;left:20px;background:var(--red);color:#fff;font-size:13px;padding:4px 12px;border-radius:4px}
+.sheet p{margin:0;font-size:clamp(18px,2.4vw,22px);line-height:52px;padding-right:clamp(26px,4vw,40px)}
+.sheet a{color:inherit;text-decoration:none;border-radius:4px;padding:0 2px}.sheet a:hover,.sheet a:focus-visible{background:light-dark(#fff3c4,#3a3417);outline:none}
+.sheet sup{font-family:Literata,serif;color:var(--red);font-size:12px;margin-inline:2px}
+.howto{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;color:#c9d6ff;font-size:15px}.howto b{color:#fff}
+</style>
+<header class="band"><div class="wrap">
+  <nav class="toplinks" aria-label="Go back"><a href="translation-sets.html">← All 65 sets</a><a href="../english12.html">English-II page</a></nav>
+  <h1>Urdu to English Translation</h1>
+  <p class="sub" id="sub">Translate each sentence yourself first. Then check the model answer.</p>
+  <div class="sheet"><span class="tag">Translate into English</span><p class="ur" id="para"></p></div>
+  <div class="howto"><span><b>Exam style</b> Write the whole paragraph, as in the paper</span><span><b>Tip</b> Find the tense of each sentence first</span><span><b>Then</b> Check and compare with the model</span></div>
+</div></header>
+
+<style>
+.work{background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:20px clamp(14px,3vw,26px)}
+.work textarea{min-height:240px;font-size:17px;line-height:1.7}
+.work textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+button:disabled{opacity:.45;cursor:not-allowed}
+.lknote{display:none;font-size:14px;color:var(--soft)}.lknote.on{display:inline}
+.hw{display:none;margin:0 0 14px;background:light-dark(#f3f6fd,#1d2945);border:1px dashed var(--rule);border-radius:8px;padding:10px 14px}.hw.on{display:block}
+.hw b.h{display:block;font-size:14px;color:var(--blue);margin-bottom:4px}
+.hw ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px 20px}
+.hw li{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding:2px 0;font-size:15px}
+.hw li .no{flex:none;min-width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:700 12px/24px Literata,serif;text-align:center}
+.sheet sup.wn{font-family:Literata,serif;font-size:12px;color:var(--red);font-weight:700;margin-inline:1px;unicode-bidi:isolate;direction:ltr}
+.hw li .ur{flex:0 0 7em;font-size:16px;line-height:2;margin:0}.hw li em{font-style:normal;font-weight:700}
+.res{display:none;margin-top:22px}.res.on{display:block}
+.box{background:var(--paper);border:1.5px solid var(--rule);border-top:5px solid var(--blue);border-radius:10px;padding:14px 20px 18px;margin-bottom:14px;font-size:17px;line-height:1.8}
+.box h3{margin:0 0 6px;font-size:18px;color:var(--blue)}.box p{margin:0}
+.box.mod{border-top-color:var(--ok);background:var(--okbg)}.box.mod h3{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--nobg)}.chip.y{background:var(--ok);color:var(--paper)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rows li{border-bottom:1px solid var(--rule);padding:6px 0 10px}
+.rows .ur{font-size:17px;line-height:2;margin:0;color:var(--soft)}
+.rows .en{font-weight:600}
+.tips{margin:0;padding-left:20px;font-size:15px}
+</style>
+<section class="band" style="background:light-dark(#e9eef9,#121b31)"><div class="wrap">
+  <h2>Write your translation</h2>
+  <p class="lead">This is exam style: no sentence-by-sentence help. Look at the difficult words only if you need them. The “Check” button works after you write; then your answer is locked.</p>
+  <div class="work">
+    <div class="btns" style="margin:0 0 12px"><button class="ghost" id="hwbtn" aria-expanded="false" aria-controls="hw">Show difficult words</button></div>
+    <div class="hw" id="hw"><b class="h">Difficult words — the numbers match the small red numbers in the Urdu paragraph</b><ul id="hwlist"></ul></div>
+    <label for="mine" class="lead" style="display:block;margin:0 0 6px;font-weight:600;color:var(--ink)">Your English translation</label>
+    <textarea id="mine" placeholder="Write the whole paragraph here…"></textarea>
+    <div class="btns"><button id="chk" disabled>Check</button><span class="lknote" id="lk">🔒 Your answer is locked.</span></div>
+  </div>
+  <div class="res" id="res" aria-live="polite">
+    <div class="box"><h3>Your translation</h3><p id="r-mine"></p><div class="chips" id="chips"></div></div>
+    <div class="box mod"><h3>Model translation</h3><p id="r-model"></p></div>
+    <div class="box"><h3>Sentence by sentence</h3><ol class="rows" id="r-rows"></ol></div>
+    <div class="box" id="altbox"><h3>Another correct translation</h3><p id="r-alt"></p></div>
+    <div class="box"><h3>Teacher's notes</h3><ul class="tips" id="r-tips"></ul></div>
+  </div>
+</div></section>
+<style>.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:0 max(5vw,16px) 8px}.nav a{font-weight:700;color:var(--blue);text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}</style>
+<nav class="nav" id="nav" aria-label="Other sets"></nav>
+<footer id="foot">Super-30 · Urdu to English practice</footer>
+<script>
+{
+const D={"n": 51, "title": "A Free Nation", "src": "Exercise 51", "level": 3, "s": [{"u": "ہم ایک آزاد اسلامی ملک کے باشندے ہیں۔", "m": "We are the citizens of a free Islamic country."}, {"u": "ہم یہ دعویٰ بھی کرتے ہیں کہ ہمیں اپنے وطن سے بہت پیار ہے۔", "m": "We also claim that we love our homeland very much."}, {"u": "لیکن افسوس کہ ہمارے اندر آزاد قوموں والا جذبہ ہے اور نہ خصوصیات۔", "m": "But, alas, we have neither the spirit nor the qualities of free nations."}, {"u": "ہم اپنے روزمرہ کے معاملات میں ایمانداری سے کام نہیں لیتے۔", "m": "We are not honest in our daily affairs."}, {"u": "زندگی کے ہر شعبے سے تعلق رکھنے والے افراد میں بد دیانتی پائی جاتی ہے۔", "m": "Dishonesty is found in people from every walk of life."}, {"u": "جس کی وجہ سے پاکستان ترقی کر سکا اور نہ ہی دنیا میں اچھی پہچان بنا سکا۔", "m": "That is why Pakistan could neither make progress nor earn a good name in the world."}, {"u": "ہمیں چاہیے کہ ہم سب اپنے اعمال و کردار کا جائزہ لیں۔", "m": "We should all examine our deeds and character."}, {"u": "اللہ کی اس نعمت کا شکر ادا کریں۔", "m": "We should thank Allah for this blessing."}], "hw": [["باشندہ", ["citizen", "inhabitant"], "باشندے"], ["دعویٰ کرنا", ["claim"], "دعویٰ"], ["افسوس کہ", ["alas", "it is a pity that"], "افسوس کہ"], ["جذبہ", ["spirit", "passion"], "جذبہ"], ["خصوصیات", ["qualities", "traits"], "خصوصیات"], ["معاملات", ["affairs", "matters"], "معاملات"], ["بد دیانتی", ["dishonesty"], "بد دیانتی"], ["پہچان بنانا", ["earn a name", "gain recognition"], "پہچان"], ["اعمال", ["deeds", "actions"], "اعمال"], ["جائزہ لینا", ["examine", "review", "analyze"], "جائزہ"], ["شکر ادا کرنا", ["thank", "be grateful"], "شکر ادا"]], "alt": "We are citizens of an independent Islamic country. We also claim to love our homeland a lot. But it is a pity that we have neither the spirit nor the traits of independent nations. We do not deal honestly in our everyday matters. Dishonesty can be found in people of every walk of life. Because of this, Pakistan could neither progress nor gain recognition in the world. All of us should review our actions and character, and thank Allah for this blessing.", "k": [["citizens", "inhabitants"], ["free", "independent"], ["claim"], ["love"], ["homeland", "country"], ["neither"], ["spirit"], ["qualities", "traits"], ["honest"], ["dishonesty"], ["walk of life", "field of life"], ["progress"], ["deeds", "actions"], ["character"], ["thank", "grateful"], ["blessing"]], "tips": ["“نہ … اور نہ …” = neither … nor … Do not add “not” with neither.", "“افسوس کہ” = alas / it is a pity that.", "“ہمیں چاہیے” = we should. The last Urdu sentence also means “we should …”.", "The book's Urdu has “شعبہ” where “شعبے” is correct."]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const urd=s=>esc(s).replace(/[؀-ۿ][؀-ۿ\s،۔؟]*[؀-ۿ]|[؀-ۿ]/g,m=>'<span class="uri" dir="rtl">'+m+'</span>');
+const norm=s=>" "+s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9'?\s-]/g," ").replace(/\?/g," ? ").replace(/\s+/g," ")+" ";
+const store={get(k){try{return localStorage.getItem("s30tr"+D.n+"-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("s30tr"+D.n+"-"+k,v)}catch(e){}}};
+document.title="Translation Set "+D.n+": "+D.title;
+$("sub").textContent="Set "+D.n+" · Level 3 (Exam style) · “"+D.title+"”"+(D.src?" · "+D.src:"")+". Read the whole paragraph, then write your translation below.";
+{const P=D.s.map(x=>x.u).join(" ");let html="",at=0;
+ const marks=D.hw.map((w,i)=>{const m=w[2]||w[0];let p=P.indexOf(m,0);return {i,end:p<0?-1:p+m.length}}).filter(x=>x.end>0).sort((a,b)=>a.end-b.end);
+ marks.forEach(x=>{html+=esc(P.slice(at,x.end))+'<sup class="wn">'+(x.i+1)+'</sup>';at=x.end});html+=esc(P.slice(at));$("para").innerHTML=html;}
+$("hwlist").innerHTML=D.hw.map((w,i)=>`<li><span class="no">${i+1}</span><span class="ur">${esc(w[0])}</span><span><em>${esc(w[1][0])}</em>${w[1].length>1?", "+esc(w[1].slice(1).join(", ")):""}</span></li>`).join("");
+$("hwbtn").onclick=()=>{const on=$("hw").classList.toggle("on");$("hwbtn").setAttribute("aria-expanded",on);$("hwbtn").textContent=on?"Hide difficult words":"Show difficult words"};
+const ta=$("mine"),chk=$("chk");
+function lock(){ta.readOnly=true;$("lk").classList.add("on");chk.textContent="Show result";chk.disabled=false}
+function show(){const t=norm(ta.value);
+  $("r-mine").textContent=ta.value.trim();
+  $("chips").innerHTML='<span style="font-size:13px;color:var(--soft);margin-right:4px">Key words:</span>'+D.k.map(a=>{const y=a.some(x=>t.includes(x.toLowerCase()));return `<span class="chip${y?" y":""}">${y?"✓ ":""}${esc(a[0].trim())}</span>`}).join("");
+  $("r-model").textContent=D.s.map(x=>x.m).join(" ");
+  $("r-rows").innerHTML=D.s.map(x=>`<li><p class="ur">${esc(x.u)}</p><span class="en">${esc(x.m)}</span></li>`).join("");
+  if(D.alt){$("r-alt").textContent=D.alt}else{$("altbox").style.display="none"}
+  $("r-tips").innerHTML=D.tips.map(x=>`<li>${urd(x)}</li>`).join("");
+  $("res").classList.add("on");chk.textContent="Hide result"}
+chk.onclick=()=>{if(!ta.readOnly){if(!ta.value.trim())return;lock();store.set("lk","1")}
+  if($("res").classList.contains("on")){$("res").classList.remove("on");chk.textContent="Show result"}else show()};
+ta.addEventListener("input",()=>{if(!ta.readOnly){store.set("txt",ta.value);chk.disabled=!ta.value.trim()}});
+{const v=store.get("txt");if(v)ta.value=v;chk.disabled=!ta.value.trim();if(store.get("lk")&&ta.value.trim())lock()}
+{const nv=$("nav"),mk=(n,t)=>{const a=document.createElement("a");a.href="translation-set-"+n+".html";a.textContent=t;return a};
+ nv.append(D.n>1?mk(D.n-1,"← Set "+(D.n-1)):document.createElement("span"));if(D.n<65)nv.append(mk(D.n+1,"Set "+(D.n+1)+" →"));
+ $("foot").textContent="Super-30 · Urdu to English practice · Set "+D.n+" of 65";}
+}
+</script>
+</body>
+</html>

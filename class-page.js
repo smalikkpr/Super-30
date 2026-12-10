@@ -1,0 +1,18 @@
+// Class page actions: open/close Paper A and Paper B, and the "coming soon" message.
+document.querySelectorAll(".paper").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    const open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+});
+const soonMsg = document.getElementById("soonMsg");
+document.querySelectorAll(".soon-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const name = btn.getAttribute("data-name") || "This";
+    soonMsg.textContent = name + " — being prepared. It will be available here soon. Stay connected. Thank you.";
+    soonMsg.classList.remove("hidden");
+    clearTimeout(window._soonT);
+    window._soonT = setTimeout(function () { soonMsg.classList.add("hidden"); }, 3500);
+  });
+});
