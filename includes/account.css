@@ -1,0 +1,36 @@
+.account-page { background: #faf6ee; min-height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; padding: 20px; font-family: Inter, Arial, sans-serif; box-sizing: border-box; }
+.account-box { background: #fff; width: 100%; max-width: 420px; padding: 28px; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+.account-logo { display: block; height: 56px; margin: 0 auto 10px; }
+.account-box h1 { font-family: Fraunces, Georgia, serif; color: #0f4d3a; text-align: center; margin: 0 0 18px; }
+.account-box label { display: block; font-weight: 600; color: #333; margin-bottom: 14px; font-size: 15px; }
+.account-box label span { font-weight: 400; color: #888; }
+.account-box input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 11px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+.account-box input:focus { outline: none; border-color: #0f4d3a; }
+.account-box button { width: 100%; padding: 13px; background: #0f4d3a; color: #fff; border: 0; border-radius: 8px; font-size: 17px; font-weight: 600; cursor: pointer; }
+.account-box button:hover { background: #d9a441; color: #0f4d3a; }
+.account-error { background: #fde8e8; color: #a11; padding: 10px 12px; border-radius: 8px; }
+.account-ok { background: #e6f4ea; color: #0f4d3a; padding: 10px 12px; border-radius: 8px; }
+.account-alt { text-align: center; margin-top: 16px; }
+.account-alt a { color: #0f4d3a; font-weight: 600; }
+.account-box h2 { font-family: Fraunces, Georgia, serif; color: #0f4d3a; font-size: 20px; margin: 22px 0 10px; }
+.account-phone { text-align: center; color: #777; margin: -10px 0 10px; }
+.account-class { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #d9a441; border-radius: 8px; margin-bottom: 10px; background: #fffaf0; }
+.account-class a { color: #0f4d3a; font-weight: 700; text-decoration: none; }
+.account-class span { font-size: 13px; color: #666; }
+.account-class.expired { border-color: #e3a0a0; background: #fdf2f2; }
+.account-class.expired span { color: #a11; }
+.logout-form { margin-top: 18px; }
+.account-box .btn-light { background: #fff; color: #0f4d3a; border: 1px solid #0f4d3a; }
+.account-box .btn-light:hover { background: #fde8e8; color: #a11; border-color: #a11; }
+.account-box.wide { max-width: 1000px; }
+.account-box select { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; background: #fff; }
+.admin-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.admin-form button { grid-column: 1 / -1; }
+.code-list { width: 100%; box-sizing: border-box; font-family: monospace; font-size: 16px; padding: 10px; border: 1px solid #d9a441; border-radius: 8px; background: #fffaf0; }
+.table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table th, .admin-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; white-space: nowrap; }
+.admin-table th { background: #0f4d3a; color: #fff; }
+.admin-table tr.off td { color: #aaa; }
+.account-box .btn-small { width: auto; padding: 5px 10px; font-size: 13px; }
+@media (max-width: 600px) { .admin-form { grid-template-columns: 1fr; } }
