@@ -116,6 +116,7 @@ if ($isAdmin && $action === 'make') {
     $type    = $_POST['type'] ?? '';
     $seller  = trim($_POST['seller'] ?? '');
     $prefix  = substr(strtoupper(preg_replace('/[^A-Za-z]/', '', $_POST['prefix'] ?? '')), 0, 6);
+    $group   = substr(strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $_POST['group'] ?? '')), 0, 4);
     $college = trim($_POST['college'] ?? '');
     $city    = trim($_POST['city'] ?? '');
     $seats   = (int) ($_POST['seats'] ?? 0);
@@ -140,10 +141,11 @@ if ($isAdmin && $action === 'make') {
         for ($i = 0; $i < $count; $i++) {
             while (true) {
                 $rand = '';
-                for ($k = 0; $k < 7; $k++) {
+                for ($k = 0; $k < 5; $k++) {
                     $rand .= $chars[random_int(0, strlen($chars) - 1)];
                 }
-                $code = $prefix . '-' . $rand;
+                // Misaal: PGS-11A-K7MXQ (group na ho to PGS-K7MXQ)
+                $code = $prefix . '-' . ($group !== '' ? $group . '-' : '') . $rand;
                 try {
                     $ins->execute([$code, $type, $seller, $college ?: null, $city ?: null, $seats, $expires]);
                     $made[] = $code;
@@ -240,8 +242,11 @@ if ($isAdmin) {
     <label>Seller name <span>(teacher / bookshop)</span>
       <input name="seller" required maxlength="100">
     </label>
-    <label>Prefix <span>(letters only, e.g. PGS)</span>
+    <label>Prefix <span>(seller, letters only, e.g. PGS)</span>
       <input name="prefix" required maxlength="6" style="text-transform:uppercase">
+    </label>
+    <label>Class / Section <span>(optional, e.g. 11A, 12B)</span>
+      <input name="group" maxlength="4" style="text-transform:uppercase" placeholder="11A">
     </label>
     <label>College <span>(optional)</span>
       <input name="college" maxlength="150">

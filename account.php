@@ -17,10 +17,21 @@ $added = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $code = strtoupper(trim($_POST['code'] ?? ''));
+    $ip   = $_SERVER['REMOTE_ADDR'] ?? '';
+    $tag  = 'code:' . $me['id'];   // ghalat codes ka hisaab (login_attempts table mein)
 
     try {
         if ($code === '') {
             throw new RuntimeException('Please enter a code.');
+        }
+        // Rok: 15 minute mein 5 ghalat code (ya ek IP se 20) → intezar
+        $st = $pdo->prepare('SELECT COUNT(*) FROM login_attempts WHERE phone = ? AND attempted_at > ?');
+        $st->execute([$tag, date('Y-m-d H:i:s', time() - 900)]);
+        $byMe = $st->fetchColumn();
+        $st = $pdo->prepare("SELECT COUNT(*) FROM login_attempts WHERE phone LIKE 'code:%' AND ip = ? AND attempted_at > ?");
+        $st->execute([$ip, date('Y-m-d H:i:s', time() - 900)]);
+        if ($byMe >= 5 || $st->fetchColumn() >= 20) {
+            throw new RuntimeException('Too many wrong codes. Please wait 15 minutes and try again.');
         }
         $pdo->beginTransaction();
 
@@ -29,6 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $c = $st->fetch();
 
         if (!$c || !$c['active']) {
+            $pdo->rollBack();
+            $pdo->prepare('INSERT INTO login_attempts (phone, ip, attempted_at) VALUES (?, ?, ?)')
+                ->execute([$tag, $ip, date('Y-m-d H:i:s')]);
             throw new RuntimeException('This access code is not correct.');
         }
         if ($c['expires_at'] < date('Y-m-d')) {
