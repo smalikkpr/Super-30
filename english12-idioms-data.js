@@ -8,6 +8,7 @@ const UNIT = {
  "title": "Idioms",
  "back": "english12.html",
  "backLabel": "← English-II page",
+ "lockedUnit": "c12-idioms",
  "categories": [
   {
    "id": "idioms",

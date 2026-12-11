@@ -84,7 +84,7 @@ function openCategory(c) {
     a.className = "card-btn locked";
     a.href = UNIT.lockedLink || "account.php";
     a.innerHTML = '<span class="name">🔒 Test ' + (c.tests.length + k + 1) + "</span>" +
-                  '<span class="info">Access code needed</span>';
+                  '<span class="info">' + (UNIT.lockedInfo || "Access code needed") + "</span>";
     list.appendChild(a);
   }
   if (c.locked) {
@@ -267,7 +267,7 @@ el("backHome").addEventListener("click", function () {
 });
 
 // 6. OPEN A TEST FROM THE LINK, e.g. page.html#synonyms-2
-(function () {
+function route() {
   const m = location.hash.match(/^#([a-z]+)(?:-(\d+))?$/);
   if (!m) { if (single) openCategory(UNIT.categories[0]); return; }
   const c = UNIT.categories.find(function (x) { return x.id === m[1]; });
@@ -275,4 +275,31 @@ el("backHome").addEventListener("click", function () {
   const n = m[2] ? Number(m[2]) - 1 : -1;
   if (n >= 0 && n < c.tests.length) startTest(c, n);
   else openCategory(c);
-})();
+}
+
+// 7. LOCKED TESTS: ask the server (locked.php). It sends them only to a
+//    logged-in student who has a valid code for this class.
+if (UNIT.lockedUnit) {
+  const here = location.pathname.split("/").pop();
+  fetch("locked.php?u=" + encodeURIComponent(UNIT.lockedUnit), { credentials: "same-origin", cache: "no-store" })
+    .then(function (r) {
+      return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+    })
+    .then(function (res) {
+      if (res.ok) {
+        UNIT.categories.forEach(function (c) {
+          if (res.data[c.id]) { c.tests = c.tests.concat(res.data[c.id]); c.locked = 0; }
+        });
+      } else if (res.data.need === "login") {
+        UNIT.lockedLink = "login.php?back=" + encodeURIComponent(here);
+        UNIT.lockedInfo = "Log in to open";
+      } else {
+        UNIT.lockedLink = "account.php";
+        UNIT.lockedInfo = "Access code needed";
+      }
+    })
+    .catch(function () { /* no server: keep tests locked */ })
+    .then(route);
+} else {
+  route();
+}

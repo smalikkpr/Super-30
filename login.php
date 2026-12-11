@@ -1,8 +1,15 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 
+// After login, go back to the test page (only our own .html pages)
+$back = $_GET['back'] ?? $_POST['back'] ?? '';
+if (!preg_match('/^[a-z0-9\-]+\.html$/', $back)) {
+    $back = '';
+}
+$goTo = $back ?: 'account.php';
+
 if (current_student($pdo)) {
-    header('Location: account.php');
+    header('Location: ' . $goTo);
     exit;
 }
 
@@ -40,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['sid'] = $s['id'];
             $_SESSION['token'] = $token;
 
-            header('Location: account.php');
+            header('Location: ' . $goTo);
             exit;
         } else {
             $pdo->prepare('INSERT INTO login_attempts (phone, ip) VALUES (?, ?)')->execute([$phone, $ip]);
@@ -73,6 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <form method="post">
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+    <input type="hidden" name="back" value="<?= e($back) ?>">
     <label>Phone number
       <input name="phone" type="tel" inputmode="numeric" placeholder="03001234567" value="<?= e($phone) ?>" required maxlength="15">
     </label>
