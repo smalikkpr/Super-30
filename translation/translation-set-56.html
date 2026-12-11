@@ -149,7 +149,7 @@ const urd=s=>esc(s).replace(/[؀-ۿ][؀-ۿ\s،۔؟]*[؀-ۿ]|[؀-ۿ]/g,m=>'<span 
 const norm=s=>" "+s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z'?\s]/g," ").replace(/\?/g," ? ").replace(/\s+/g," ")+" ";
 const store={get(k){try{return localStorage.getItem("s30tr"+D.n+"-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("s30tr"+D.n+"-"+k,v)}catch(e){}}};
 
-function wEnd(u,e){while(e<u.length&&!/[\s،۔:؛؟!,.\-"“”'()]/.test(u[e]))e++;return e}function marked(i){const u=S[i].u;let at=0,h="";HW[i].map(x=>({...x,end:u.indexOf(x.m)+x.m.length})).sort((a,b)=>a.end-b.end).forEach(x=>{h+=esc(u.slice(at,x.end))+'<sup class="wn">'+(x.i+1)+'</sup>';at=x.end});return h+esc(u.slice(at))}
+function wEnd(u,e){while(e<u.length&&!/[\s،۔:؛؟!,.\-"“”'()]/.test(u[e]))e++;return e}function marked(i){const u=S[i].u;let at=0,h="";HW[i].map(x=>({...x,end:wEnd(u,u.indexOf(x.m)+x.m.length)})).sort((a,b)=>a.end-b.end).forEach(x=>{h+=esc(u.slice(at,x.end))+'<sup class="wn">'+(x.i+1)+'</sup>';at=x.end});return h+esc(u.slice(at))}
 $("para").innerHTML=S.map((s,i)=>`<a href="#s${i+1}" data-i="${i}">${esc(s.u)}<sup>${i+1}</sup></a>`).join(" ");
 $("cards").innerHTML=S.map((s,i)=>`<article class="card" id="s${i+1}"><div class="top"><span class="num">${i+1}</span><p class="ur">${marked(i)}</p></div>
 ${HW[i].length?`<button class="ghost help-btn" data-help="${i}" aria-expanded="false" aria-controls="h${i}">Show difficult words</button>
