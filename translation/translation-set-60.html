@@ -159,7 +159,7 @@ ${HW[i].length?`<button class="ghost help-btn" data-help="${i}" aria-expanded="f
 <div class="ans" id="a${i}"><p class="m">${esc(s.m)}</p><div class="chips" id="c${i}"></div></div></article>`).join("");
 
 const done=new Set();
-function prog(){$("pbar").style.width=(done.size/S.length*100)+"%";$("ptxt").textContent=done.size+" of "+S.length+" checked";gate()}
+function prog(){if(done.size===S.length&&!window.s30saved){window.s30saved=1;fetch("../save.php",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({unit:"c12-tr",cat:"sets",test:D.n})}).catch(function(){})}$("pbar").style.width=(done.size/S.length*100)+"%";$("ptxt").textContent=done.size+" of "+S.length+" checked";gate()}
 function gate(){const all=done.size===S.length,b=$("seeatt");b.disabled=!all;$("copyatt").disabled=!all;$("ready").classList.toggle("on",all);$("gate").textContent=all?"":"🔒 Check all "+S.length+" sentences first ("+done.size+" of "+S.length+" done).";if(!all&&$("att").classList.contains("on")){$("att").classList.remove("on");b.textContent="See Your Attempted Paragraph"}}
 function check(i){
   const ta=document.querySelector(`textarea[data-i="${i}"]`),txt=norm(ta.value);

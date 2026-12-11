@@ -251,6 +251,32 @@ function showResult() {
                "Read the chapter carefully and try again. You can do it.";
   el("nextTestBtn").classList.toggle("hidden", testNo + 1 >= cat.tests.length);
   show("resultScreen");
+  saveScore(cat, testNo, score, questions.length);
+}
+
+// Score save karna (sirf login wale student ka). Login nahi to ek line dikhao.
+function saveScore(c, n, sc, total) {
+  let note = el("saveNote");
+  if (!note) {
+    note = document.createElement("p");
+    note.id = "saveNote";
+    note.className = "save-note";
+    el("message").after(note);
+  }
+  note.textContent = "";
+  fetch("save.php", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ unit: UNIT.id, cat: c.id, test: n + 1, score: sc, total: total })
+  }).then(function (r) {
+    if (r.ok) {
+      note.innerHTML = '✓ Score saved. <a href="account.php">See my progress →</a>';
+    } else if (r.status === 401) {
+      const back = encodeURIComponent(location.pathname.split("/").pop());
+      note.innerHTML = '<a href="login.php?back=' + back + '">Log in</a> to save your score and see your progress.';
+    }
+  }).catch(function () { /* no server: nothing to do */ });
 }
 
 el("restartBtn").addEventListener("click", function () { startTest(cat, testNo); });

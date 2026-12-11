@@ -136,3 +136,6 @@ h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--green); line-heig
 .card-btn.locked { opacity: .75; text-decoration: none; background: #f4f1ea; }
 .card-btn.locked .info { color: #a0522d; }
 .locked-note { grid-column: 1 / -1; font-size: .92rem; color: var(--muted); margin: 6px 0 0; }
+/* Score saved / log in note */
+.save-note { text-align: center; font-size: .95rem; color: var(--muted); margin: 6px 0 14px; }
+.save-note a { color: #a0522d; font-weight: 700; }
