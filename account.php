@@ -142,7 +142,7 @@ if ($last) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>My Account | Super-30</title>
-<link rel="stylesheet" href="account.css?v=3">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="account.css?v=3">
 <style>
   .dash-continue { background: #0f4d3a; color: #fff; border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
   .dash-continue small { color: #cfe3da; display: block; margin-bottom: 4px; }

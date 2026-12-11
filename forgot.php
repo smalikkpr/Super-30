@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Reset Password | Super-30</title>
-<link rel="stylesheet" href="account.css?v=3">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="account.css?v=3">
 </head>
 <body class="account-page">
 <main class="account-box">

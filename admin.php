@@ -186,7 +186,7 @@ if ($isAdmin) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin | Super-30</title>
-<link rel="stylesheet" href="account.css?v=3">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="account.css?v=3">
 <style>
   .bulk-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
   .bulk-bar button { width: auto; padding: 8px 14px; font-size: 14px; }
