@@ -114,7 +114,7 @@ if ($isAdmin) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin | Super-30</title>
-<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="account.css?v=2">
 </head>
 <body class="account-page">
 <main class="account-box <?= $isAdmin ? 'wide' : '' ?>">
