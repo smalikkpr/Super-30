@@ -47,11 +47,66 @@ if ($isAdmin && $action === 'logout') {
     exit;
 }
 
-// Code band/chalu karna
-if ($isAdmin && $action === 'toggle') {
+// Codes: ek code band/chalu (row ka button), ya kai codes ek saath (checkbox)
+if ($isAdmin && $action === 'codes') {
     csrf_check();
-    $pdo->prepare('UPDATE codes SET active = 1 - active WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
-    header('Location: admin.php');
+    $one = (int) ($_POST['toggle_id'] ?? 0);
+    $ids = array_values(array_unique(array_filter(array_map('intval', (array) ($_POST['ids'] ?? [])))));
+    $bulk = $_POST['bulk'] ?? '';
+
+    if ($one) {
+        $pdo->prepare('UPDATE codes SET active = 1 - active WHERE id = ?')->execute([$one]);
+        header('Location: admin.php#codes');
+        exit;
+    }
+    if (!$ids) {
+        $error = 'Tick at least one code first.';
+    } else {
+        $in = implode(',', array_fill(0, count($ids), '?'));
+        if ($bulk === 'off' || $bulk === 'on') {
+            $st = $pdo->prepare("UPDATE codes SET active = ? WHERE id IN ($in)");
+            $st->execute(array_merge([$bulk === 'on' ? 1 : 0], $ids));
+            $msg = count($ids) . ' code(s) turned ' . $bulk . '.';
+        } elseif ($bulk === 'delete') {
+            // Sirf woh codes mitenge jo kisi student ne istemal nahi kiye
+            $st = $pdo->prepare("DELETE FROM codes WHERE id IN ($in) AND seats_used = 0
+                                 AND id NOT IN (SELECT code_id FROM student_access)");
+            $st->execute($ids);
+            $gone = $st->rowCount();
+            $kept = count($ids) - $gone;
+            $msg = $gone . ' code(s) deleted.' . ($kept ? " $kept code(s) were already used by students, so they were NOT deleted. Turn them off instead." : '');
+        }
+    }
+}
+
+// Student: naya password (WhatsApp wale case ke liye)
+if ($isAdmin && $action === 'reset_pass') {
+    csrf_check();
+    $sid = (int) ($_POST['sid'] ?? 0);
+    $chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    $newPass = '';
+    for ($k = 0; $k < 8; $k++) {
+        $newPass .= $chars[random_int(0, strlen($chars) - 1)];
+    }
+    $st = $pdo->prepare('UPDATE students SET password_hash = ?, session_token = NULL WHERE id = ?');
+    $st->execute([password_hash($newPass, PASSWORD_DEFAULT), $sid]);
+    if ($st->rowCount()) {
+        $row = $pdo->prepare('SELECT name, phone FROM students WHERE id = ?');
+        $row->execute([$sid]);
+        $s = $row->fetch();
+        $pdo->prepare('DELETE FROM login_attempts WHERE phone = ?')->execute([$s['phone']]);
+        $msg = 'New password for ' . $s['name'] . ' (' . $s['phone'] . '): ' . $newPass . '  — send it on WhatsApp to this number only.';
+    } else {
+        $error = 'Student not found.';
+    }
+}
+
+// Student: block / unblock
+if ($isAdmin && $action === 'block') {
+    csrf_check();
+    $pdo->prepare('UPDATE students SET active = 1 - active, session_token = NULL WHERE id = ?')
+        ->execute([(int) ($_POST['sid'] ?? 0)]);
+    header('Location: admin.php#students');
     exit;
 }
 
@@ -103,8 +158,25 @@ if ($isAdmin && $action === 'make') {
 }
 
 $codes = [];
+$students = [];
+$q = trim($_GET['q'] ?? '');
 if ($isAdmin) {
     $codes = $pdo->query('SELECT * FROM codes ORDER BY id DESC LIMIT 300')->fetchAll();
+
+    $sql = "SELECT s.*,
+              (SELECT GROUP_CONCAT(CONCAT(sa.class, ':', sa.expires_at, ':', c.code) ORDER BY sa.class SEPARATOR '|')
+                 FROM student_access sa JOIN codes c ON c.id = sa.code_id
+                WHERE sa.student_id = s.id) AS classes
+            FROM students s";
+    $args = [];
+    if ($q !== '') {
+        $sql .= ' WHERE s.name LIKE ? OR s.phone LIKE ? OR s.college LIKE ?';
+        $args = ["%$q%", "%$q%", "%$q%"];
+    }
+    $sql .= ' ORDER BY s.id DESC LIMIT 200';
+    $st = $pdo->prepare($sql);
+    $st->execute($args);
+    $students = $st->fetchAll();
 }
 ?>
 <!DOCTYPE html>
@@ -114,7 +186,20 @@ if ($isAdmin) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin | Super-30</title>
-<link rel="stylesheet" href="account.css?v=2">
+<link rel="stylesheet" href="account.css?v=3">
+<style>
+  .bulk-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+  .bulk-bar button { width: auto; padding: 8px 14px; font-size: 14px; }
+  .account-box .btn-danger { background: #a11; }
+  .account-box .btn-danger:hover { background: #7a0c0c; color: #fff; }
+  .admin-table input[type=checkbox] { width: 18px; height: 18px; margin: 0; display: inline; }
+  .admin-table td small { color: #888; }
+  .search-form { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-form input { margin: 0; }
+  .search-form button { width: auto; padding: 0 18px; }
+  .admin-table .role-t { color: #a0522d; font-weight: 700; }
+  .admin-table tr.blocked td { color: #aaa; text-decoration: line-through; }
+</style>
 </head>
 <body class="account-page">
 <main class="account-box <?= $isAdmin ? 'wide' : '' ?>">
@@ -176,28 +261,84 @@ if ($isAdmin) {
     <button type="submit">Make Codes</button>
   </form>
 
-  <h2>All Codes</h2>
+  <h2 id="codes">All Codes</h2>
+  <form method="post">
+    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+    <input type="hidden" name="action" value="codes">
+    <div class="bulk-bar">
+      <strong>Ticked codes:</strong>
+      <button type="submit" name="bulk" value="off" class="btn-small">Turn off</button>
+      <button type="submit" name="bulk" value="on" class="btn-small">Turn on</button>
+      <button type="submit" name="bulk" value="delete" class="btn-small btn-danger"
+        onclick="return confirm('Delete the ticked codes? Codes already used by a student will NOT be deleted.');">Delete (unused only)</button>
+    </div>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <tr>
+          <th><input type="checkbox" id="tickAll" title="Tick all"></th>
+          <th>Code</th><th>Type</th><th>Seller</th><th>College / City</th>
+          <th>Seats</th><th>Expires</th><th>Status</th><th></th>
+        </tr>
+        <?php foreach ($codes as $c): ?>
+          <tr class="<?= $c['active'] ? '' : 'off' ?>">
+            <td><input type="checkbox" name="ids[]" value="<?= (int) $c['id'] ?>" class="tick"></td>
+            <td><strong><?= e($c['code']) ?></strong></td>
+            <td><?= e($types[$c['code_type']]) ?></td>
+            <td><?= e($c['seller']) ?></td>
+            <td><?= e(trim(($c['college'] ?? '') . ' ' . ($c['city'] ?? ''))) ?></td>
+            <td><?= (int) $c['seats_used'] ?> / <?= (int) $c['seats'] ?></td>
+            <td><?= e(date('d M Y', strtotime($c['expires_at']))) ?></td>
+            <td><?= $c['active'] ? 'Active' : 'Off' ?></td>
+            <td><button type="submit" name="toggle_id" value="<?= (int) $c['id'] ?>" class="btn-small"><?= $c['active'] ? 'Turn off' : 'Turn on' ?></button></td>
+          </tr>
+        <?php endforeach; ?>
+      </table>
+    </div>
+  </form>
+
+  <h2 id="students">Students &amp; Teachers</h2>
+  <form method="get" class="search-form" action="admin.php#students">
+    <input name="q" value="<?= e($q) ?>" placeholder="Search name, phone or college">
+    <button type="submit" class="btn-small">Search</button>
+  </form>
+  <p><small><?= count($students) ?> shown (newest first).</small></p>
   <div class="table-wrap">
     <table class="admin-table">
       <tr>
-        <th>Code</th><th>Type</th><th>Seller</th><th>College / City</th>
-        <th>Seats</th><th>Expires</th><th>Status</th><th></th>
+        <th>Name</th><th>Phone</th><th>College / City</th><th>Classes</th>
+        <th>Joined</th><th>Last login</th><th></th><th></th>
       </tr>
-      <?php foreach ($codes as $c): ?>
-        <tr class="<?= $c['active'] ? '' : 'off' ?>">
-          <td><strong><?= e($c['code']) ?></strong></td>
-          <td><?= e($types[$c['code_type']]) ?></td>
-          <td><?= e($c['seller']) ?></td>
-          <td><?= e(trim(($c['college'] ?? '') . ' ' . ($c['city'] ?? ''))) ?></td>
-          <td><?= (int) $c['seats_used'] ?> / <?= (int) $c['seats'] ?></td>
-          <td><?= e(date('d M Y', strtotime($c['expires_at']))) ?></td>
-          <td><?= $c['active'] ? 'Active' : 'Off' ?></td>
+      <?php foreach ($students as $s): ?>
+        <tr class="<?= $s['active'] ? '' : 'blocked' ?>">
+          <td>
+            <strong><?= e($s['name']) ?></strong>
+            <?php if ($s['role'] === 'teacher'): ?><br><span class="role-t">Teacher<?= $s['subject'] ? ' · ' . e($s['subject']) : '' ?></span><?php endif; ?>
+          </td>
+          <td><?= e($s['phone']) ?></td>
+          <td><?= e(trim(($s['college'] ?? '') . ', ' . ($s['city'] ?? ''), ', ')) ?></td>
+          <td>
+            <?php if (!$s['classes']): ?>
+              <small>none</small>
+            <?php else: foreach (explode('|', $s['classes']) as $cl): [$k, $exp, $code] = explode(':', $cl, 3); ?>
+              <?= $k === '11' ? '1st' : '2nd' ?> year <small>till <?= e(date('d M Y', strtotime($exp))) ?> · <?= e($code) ?></small><br>
+            <?php endforeach; endif; ?>
+          </td>
+          <td><small><?= e(date('d M Y', strtotime($s['created_at']))) ?></small></td>
+          <td><small><?= $s['last_login'] ? e(date('d M, H:i', strtotime($s['last_login']))) : '—' ?></small></td>
           <td>
             <form method="post">
               <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-              <input type="hidden" name="action" value="toggle">
-              <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
-              <button type="submit" class="btn-small"><?= $c['active'] ? 'Turn off' : 'Turn on' ?></button>
+              <input type="hidden" name="action" value="reset_pass">
+              <input type="hidden" name="sid" value="<?= (int) $s['id'] ?>">
+              <button type="submit" class="btn-small" onclick="return confirm('Make a new password for <?= e($s['name']) ?>?');">New password</button>
+            </form>
+          </td>
+          <td>
+            <form method="post">
+              <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+              <input type="hidden" name="action" value="block">
+              <input type="hidden" name="sid" value="<?= (int) $s['id'] ?>">
+              <button type="submit" class="btn-small"><?= $s['active'] ? 'Block' : 'Unblock' ?></button>
             </form>
           </td>
         </tr>
@@ -213,5 +354,12 @@ if ($isAdmin) {
 
 <?php endif; ?>
 </main>
+<script>
+  // "Tick all" box
+  var all = document.getElementById('tickAll');
+  if (all) all.addEventListener('change', function () {
+    document.querySelectorAll('.tick').forEach(function (b) { b.checked = all.checked; });
+  });
+</script>
 </body>
 </html>
