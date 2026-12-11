@@ -8,6 +8,7 @@ header('Cache-Control: no-store');
 // Which file belongs to which class
 $units = [
     'c12-idioms' => '12',
+    'c11-pair-of-words' => '11',
 ];
 
 $u = $_GET['u'] ?? '';
