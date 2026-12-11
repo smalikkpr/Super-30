@@ -41,3 +41,4 @@
 .role-pick label:has(input:checked) { border-color: #0f4d3a; background: #e6f4ea; color: #0f4d3a; }
 .account-note { font-size: 13px; color: #666; background: #fffaf0; border: 1px solid #f0dfb5; padding: 8px 10px; border-radius: 8px; }
 .account-box [hidden] { display: none !important; }
+.account-info a { color: #a0522d; font-weight: 700; text-decoration: underline; }

@@ -102,7 +102,11 @@ $today = date('Y-m-d');
 
   <h2>My Classes</h2>
   <?php if (!$access): ?>
-    <p>You have no class yet. Add a code below.</p>
+    <?php if (($me['role'] ?? 'student') === 'teacher'): ?>
+      <p class="account-info">Please <a href="about.html#contact">Contact Us</a> to get an access code and explore the complete material.</p>
+    <?php else: ?>
+      <p class="account-info">Ask your class teacher to <a href="about.html#contact">Contact Us</a> for the access code.</p>
+    <?php endif; ?>
   <?php endif; ?>
 
   <?php foreach ($access as $a): ?>
