@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Student ki classes
-$st = $pdo->prepare('SELECT class, expires_at FROM student_access WHERE student_id = ? ORDER BY class');
+$st = $pdo->prepare('SELECT sa.class, sa.expires_at, c.code FROM student_access sa JOIN codes c ON c.id = sa.code_id WHERE sa.student_id = ? ORDER BY sa.class');
 $st->execute([$me['id']]);
 $access = $st->fetchAll();
 $today = date('Y-m-d');
@@ -89,7 +89,7 @@ $today = date('Y-m-d');
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>My Account | Super-30</title>
-<link rel="stylesheet" href="account.css?v=2">
+<link rel="stylesheet" href="account.css?v=3">
 </head>
 <body class="account-page">
 <main class="account-box">
@@ -114,7 +114,7 @@ $today = date('Y-m-d');
     <div class="account-class <?= $ok ? '' : 'expired' ?>">
       <?php if ($ok): ?>
         <a href="<?= e($pages[$a['class']]) ?>"><?= e($labels[$a['class']]) ?></a>
-        <span>Valid till <?= e(date('d M Y', strtotime($a['expires_at']))) ?></span>
+        <span>Valid till <?= e(date('d M Y', strtotime($a['expires_at']))) ?><br>Code: <?= e($a['code']) ?></span>
       <?php else: ?>
         <strong><?= e($labels[$a['class']]) ?></strong>
         <span>Expired. Add a new code.</span>
@@ -128,6 +128,7 @@ $today = date('Y-m-d');
     <label>Access code
       <input name="code" required maxlength="20" style="text-transform:uppercase">
     </label>
+    <p class="account-note"><strong>Save this access code.</strong> Write it down and keep it safe. You will need it to reset your password.</p>
     <button type="submit">Add Code</button>
   </form>
 

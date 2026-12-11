@@ -42,3 +42,4 @@
 .account-note { font-size: 13px; color: #666; background: #fffaf0; border: 1px solid #f0dfb5; padding: 8px 10px; border-radius: 8px; }
 .account-box [hidden] { display: none !important; }
 .account-info a { color: #a0522d; font-weight: 700; text-decoration: underline; }
+.account-box label .field-hint { display: block; font-size: 13px; font-weight: 400; color: #777; margin-top: 4px; }

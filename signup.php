@@ -19,8 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Please write your full name.';
     } elseif (!preg_match('/^03\d{9}$/', $old['phone'])) {
         $error = 'Phone number should be like 03001234567.';
-    } elseif (strlen($pass) < 6) {
-        $error = 'Password must be at least 6 characters.';
+    } elseif (strlen($pass) < 6 || strlen($pass) > 50) {
+        $error = 'Password must be 6 to 50 characters.';
     } elseif ($pass !== $pass2) {
         $error = 'Both passwords are not the same.';
     } elseif (mb_strlen($old['college']) < 3) {
@@ -58,7 +58,7 @@ $isT = $old['role'] === 'teacher';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Create Account | Super-30</title>
-<link rel="stylesheet" href="account.css?v=2">
+<link rel="stylesheet" href="account.css?v=3">
 </head>
 <body class="account-page">
 <main class="account-box">
@@ -85,10 +85,11 @@ $isT = $old['role'] === 'teacher';
       <input name="phone" type="tel" inputmode="numeric" placeholder="03001234567" value="<?= e($old['phone']) ?>" required maxlength="15">
     </label>
     <label>Password
-      <input name="password" type="password" minlength="6" required autocomplete="new-password">
+      <input name="password" type="password" minlength="6" maxlength="50" required autocomplete="new-password">
+      <span class="field-hint">At least 6 letters or numbers. Do not use your phone number.</span>
     </label>
     <label>Confirm password
-      <input name="password2" type="password" minlength="6" required autocomplete="new-password">
+      <input name="password2" type="password" minlength="6" maxlength="50" required autocomplete="new-password">
     </label>
     <label>College name
       <input name="college" value="<?= e($old['college']) ?>" required maxlength="150">
