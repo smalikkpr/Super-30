@@ -2,14 +2,16 @@
 require __DIR__ . '/includes/auth.php';
 
 $error = '';
-$old = ['name' => '', 'phone' => '', 'roll' => '', 'code' => ''];
+$old = ['role' => 'student', 'name' => '', 'phone' => '', 'college' => '', 'city' => '', 'subject' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    $old['name']  = trim($_POST['name'] ?? '');
-    $old['phone'] = clean_phone($_POST['phone'] ?? '');
-    $old['roll']  = trim($_POST['roll'] ?? '');
-    $old['code']  = strtoupper(trim($_POST['code'] ?? ''));
+    $old['role']    = (($_POST['role'] ?? '') === 'teacher') ? 'teacher' : 'student';
+    $old['name']    = trim($_POST['name'] ?? '');
+    $old['phone']   = clean_phone($_POST['phone'] ?? '');
+    $old['college'] = trim($_POST['college'] ?? '');
+    $old['city']    = trim($_POST['city'] ?? '');
+    $old['subject'] = trim($_POST['subject'] ?? '');
     $pass  = $_POST['password'] ?? '';
     $pass2 = $_POST['password2'] ?? '';
 
@@ -21,54 +23,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Password must be at least 6 characters.';
     } elseif ($pass !== $pass2) {
         $error = 'Both passwords are not the same.';
-    } elseif ($old['code'] === '') {
-        $error = 'Please enter your access code.';
+    } elseif (mb_strlen($old['college']) < 3) {
+        $error = 'Please write your college name.';
+    } elseif (mb_strlen($old['city']) < 2) {
+        $error = 'Please write your city.';
+    } elseif ($old['role'] === 'teacher' && mb_strlen($old['subject']) < 2) {
+        $error = 'Please write the subject you teach.';
     } else {
+        if ($old['role'] === 'student') {
+            $old['subject'] = '';
+        }
         try {
-            $pdo->beginTransaction();
-
-            $st = $pdo->prepare('SELECT * FROM codes WHERE code = ? FOR UPDATE');
-            $st->execute([$old['code']]);
-            $c = $st->fetch();
-
-            if (!$c || !$c['active']) {
-                throw new RuntimeException('This access code is not correct.');
-            }
-            if ($c['expires_at'] < date('Y-m-d')) {
-                throw new RuntimeException('This access code has expired.');
-            }
-            if ($c['seats_used'] >= $c['seats']) {
-                throw new RuntimeException('All seats of this code are full.');
-            }
-
-            $st = $pdo->prepare('INSERT INTO students (name, phone, password_hash, roll_no) VALUES (?, ?, ?, ?)');
-            $st->execute([$old['name'], $old['phone'], password_hash($pass, PASSWORD_DEFAULT), $old['roll'] ?: null]);
-            $sid = $pdo->lastInsertId();
-
-            $map = ['class11' => ['11'], 'class12' => ['12']];
-            $classes = $map[$c['code_type']] ?? ['11', '12'];
-
-            $st = $pdo->prepare('INSERT INTO student_access (student_id, code_id, class, expires_at) VALUES (?, ?, ?, ?)');
-            foreach ($classes as $cl) {
-                $st->execute([$sid, $c['id'], $cl, $c['expires_at']]);
-            }
-
-            $pdo->prepare('UPDATE codes SET seats_used = seats_used + 1 WHERE id = ?')->execute([$c['id']]);
-            $pdo->commit();
-
+            $st = $pdo->prepare('INSERT INTO students (name, role, phone, password_hash, college, city, subject) VALUES (?, ?, ?, ?, ?, ?, ?)');
+            $st->execute([
+                $old['name'], $old['role'], $old['phone'],
+                password_hash($pass, PASSWORD_DEFAULT),
+                $old['college'], $old['city'], $old['subject'] ?: null,
+            ]);
             header('Location: login.php?new=1');
             exit;
-        } catch (RuntimeException $ex) {
-            $pdo->rollBack();
-            $error = $ex->getMessage();
         } catch (PDOException $ex) {
-            $pdo->rollBack();
             $error = ($ex->getCode() == 23000)
                 ? 'An account with this phone number already exists. Please log in.'
                 : 'Something went wrong. Please try again.';
         }
     }
 }
+$isT = $old['role'] === 'teacher';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -90,6 +71,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <form method="post">
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+
+    <p class="role-title">I am signing up as</p>
+    <div class="role-pick">
+      <label><input type="radio" name="role" value="student" <?= $isT ? '' : 'checked' ?>> Student</label>
+      <label><input type="radio" name="role" value="teacher" <?= $isT ? 'checked' : '' ?>> Teacher</label>
+    </div>
+
     <label>Full name
       <input name="name" value="<?= e($old['name']) ?>" required maxlength="100">
     </label>
@@ -102,16 +90,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <label>Confirm password
       <input name="password2" type="password" minlength="6" required autocomplete="new-password">
     </label>
-    <label>Access code
-      <input name="code" value="<?= e($old['code']) ?>" required maxlength="20" style="text-transform:uppercase">
+    <label>College name
+      <input name="college" value="<?= e($old['college']) ?>" required maxlength="150">
     </label>
-    <label>Roll number <span>(optional)</span>
-      <input name="roll" value="<?= e($old['roll']) ?>" maxlength="30">
+    <label>City
+      <input name="city" value="<?= e($old['city']) ?>" required maxlength="80">
     </label>
+    <label id="subject-box" <?= $isT ? '' : 'hidden' ?>>Subject you teach
+      <input name="subject" value="<?= e($old['subject']) ?>" maxlength="60" placeholder="e.g. English">
+    </label>
+
+    <p class="account-note">No access code needed now. You can add your code later, when you open locked material.</p>
     <button type="submit">Create Account</button>
   </form>
 
   <p class="account-alt">Already have an account? <a href="login.php">Log in</a></p>
 </main>
+<script>
+document.querySelectorAll('input[name="role"]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    var t = this.value === 'teacher';
+    var box = document.getElementById('subject-box');
+    box.hidden = !t;
+    box.querySelector('input').required = t;
+  });
+});
+</script>
 </body>
 </html>
