@@ -78,7 +78,22 @@ function openCategory(c) {
     btn.addEventListener("click", function () { startTest(c, n); });
     list.appendChild(btn);
   });
-  list.classList.toggle("two", c.tests.length > 4 && !c.testNames);
+  // Locked tests (need login + access code)
+  for (let k = 0; k < (c.locked || 0); k++) {
+    const a = document.createElement("a");
+    a.className = "card-btn locked";
+    a.href = UNIT.lockedLink || "account.php";
+    a.innerHTML = '<span class="name">🔒 Test ' + (c.tests.length + k + 1) + "</span>" +
+                  '<span class="info">Access code needed</span>';
+    list.appendChild(a);
+  }
+  if (c.locked) {
+    const p = document.createElement("p");
+    p.className = "locked-note";
+    p.textContent = c.lockedNote || "Log in and add your access code to open these tests.";
+    list.appendChild(p);
+  }
+  list.classList.toggle("two", c.tests.length + (c.locked || 0) > 4 && !c.testNames);
   history.replaceState(null, "", "#" + c.id);
   show("listScreen");
 }
@@ -162,6 +177,7 @@ function meaningsBox() {
 }
 function showMeanings(item) {
   const box = meaningsBox();
+  if (item.idm) { showIdiom(box, item.idm); return; }
   if (!item.m) return;
   let html = item.m.map(function (x) {
     return '<div class="pair' + (x.ok ? " ok" : "") + '"><span class="w">' + x.w + "</span>" +
@@ -182,6 +198,34 @@ function showMeanings(item) {
     const open = more.classList.toggle("hidden") === false;
     btn.setAttribute("aria-expanded", open);
     btn.textContent = open ? "Hide example sentences ▴" : "See more example sentences ▾";
+  });
+  box.classList.remove("hidden");
+}
+
+// Idioms: meaning + first sentence; story and more sentences behind a button
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function showIdiom(box, d) {
+  const sent = function (e) {
+    return '<li>' + esc(e.s) + '<span class="ex-ur" lang="ur" dir="rtl">' + esc(e.ur) + "</span></li>";
+  };
+  let html = '<div class="pair ok"><span class="w">' + esc(d.w) + "</span>" +
+             '<span class="ur" lang="ur">' + esc(d.ur) + "</span></div>" +
+             '<ul class="ex idm-ex">' + sent(d.ex[0]) + "</ul>";
+  if (d.note || d.ex.length > 1) {
+    html += '<button type="button" class="more-btn" aria-expanded="false">More examples ▾</button>' +
+      '<div class="more hidden">' +
+      (d.note ? '<p class="idm-note" lang="ur" dir="rtl"><strong>' + esc(d.note.t) + ":</strong> " + esc(d.note.x) + "</p>" : "") +
+      '<ul class="ex idm-ex">' + d.ex.slice(1).map(sent).join("") + "</ul></div>";
+  }
+  box.innerHTML = html;
+  const btn = box.querySelector(".more-btn");
+  if (btn) btn.addEventListener("click", function () {
+    const more = box.querySelector(".more");
+    const open = more.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Hide examples ▴" : "More examples ▾";
   });
   box.classList.remove("hidden");
 }
@@ -215,7 +259,7 @@ el("listBtn").addEventListener("click", function () { openCategory(cat); });
 // A page with only one type of test (e.g. Pair of Words) opens its test list at once
 const single = UNIT.categories.length === 1;
 const backPage = UNIT.back || "tests.html";
-if (single) el("backHome").textContent = UNIT.back ? "← English-I page" : "← All subjects";
+if (single) el("backHome").textContent = UNIT.backLabel || (UNIT.back ? "← English-I page" : "← All subjects");
 el("backHome").addEventListener("click", function () {
   if (single) { location.href = backPage; return; }
   history.replaceState(null, "", location.pathname);
