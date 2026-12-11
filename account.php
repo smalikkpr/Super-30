@@ -157,6 +157,9 @@ if ($last) {
   .prog-stats { font-size: 14px; color: #444; display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .prog-stats b { color: #0f4d3a; }
   .prog-stats .up { color: #1a7f37; font-weight: 700; }
+  .add-code { margin: 22px 0 8px; }
+  .add-code summary { cursor: pointer; font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 700; color: #0f4d3a; margin-bottom: 10px; }
+  .add-code:not([open]) summary { font-family: inherit; font-size: 15px; font-weight: 600; color: #a0522d; text-decoration: underline; }
   .start-btn { display: block; text-align: center; background: #d9a441; color: #0f2b22; font-weight: 700; padding: 12px; border-radius: 8px; text-decoration: none; margin: -6px 0 16px; }
 </style>
 </head>
@@ -234,7 +237,12 @@ if ($last) {
     </div>
   <?php endforeach; ?>
 
-  <h2>Add Code</h2>
+  <?php
+    // Code ka box sirf tab khula ho jab zaroorat ho: koi class nahi, ya koi class expire
+    $needCode = count($myClasses) === 0 || count($myClasses) < count($access) || $error !== '';
+  ?>
+  <details class="add-code" <?= $needCode ? 'open' : '' ?>>
+  <summary><?= $needCode ? 'Add Code' : 'Have a new access code? Add it here' ?></summary>
   <form method="post">
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
     <label>Access code
@@ -243,6 +251,7 @@ if ($last) {
     <p class="account-note"><strong>Save this access code.</strong> Write it down and keep it safe. You will need it to reset your password.</p>
     <button type="submit">Add Code</button>
   </form>
+  </details>
 
   <form method="post" action="logout.php" class="logout-form">
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
