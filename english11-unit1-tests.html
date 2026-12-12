@@ -10,7 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="site.css">  <!-- header, menu, footer -->
-  <link rel="stylesheet" href="quiz.css?v=4">  <!-- the test screens -->
+  <link rel="stylesheet" href="quiz.css?v=4">
+  <style>
+    .return-bar { max-width: 760px; margin: 18px auto -6px; padding: 0 16px; }
+    .return-bar a { display: inline-block; background: #0f4d3a; color: #fff; font-weight: 600; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+    .return-bar a:hover { background: #d9a441; color: #1d1d1d; }
+  </style>  <!-- the test screens -->
 </head>
 
 <body>
@@ -33,13 +38,26 @@
     </div>
   </header>
 
+  <!-- Back to the Textbook Solution (shown on every screen of this page) -->
+  <div class="return-bar"><a id="returnLink" href="english11-unit1-notes.html">📘 Textbook Solution of this chapter</a></div>
+  <script>
+    // Came from the notes page? Then this link goes back to the same place there.
+    (function () {
+      var from = new URLSearchParams(location.search).get("from");
+      if (from) {
+        var a = document.getElementById("returnLink");
+        a.href = "english11-unit1-notes.html#" + from.replace(/[^a-z-]/g, "");
+        a.textContent = "← Back to Textbook Solution";
+      }
+    })();
+  </script>
+
   <!-- ===================== SCREEN 1: CATEGORIES ===================== -->
   <div class="box" id="homeScreen">
     <a href="english11.html" class="back-btn">← English-I page</a>
     <p class="tag" id="unitTag"></p>
     <h1 id="unitTitle"></h1>
     <p class="intro">Online Tests. Choose a type of test.</p>
-    <p class="intro"><a href="english11-unit1-notes.html" style="color:#a0522d;font-weight:600">📘 Textbook Solution of this chapter →</a></p>
     <div class="list" id="categoryList"></div>
   </div>
 
