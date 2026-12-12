@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 61, "title": "The Secret of the Quaid's Greatness", "src": "Exercise 61", "level": 3, "s": [{"u": "قائد اعظم کی کامیابی چار خوبیوں کا نتیجہ تھی: مضبوط کردار، جرات، سخت محنت اور سچائی۔", "m": "Quaid-e-Azam's success was the result of four qualities: strong character, courage, hard work and truthfulness."}, {"u": "انہوں نے کہا کہ انسان کی شخصیت کا محل ان چار ستونوں پر تعمیر ہو سکتا ہے۔", "m": "He said that the palace of a man's personality could be built on these four pillars."}, {"u": "قائد اعظم نے کہا کہ وہ ناکامی کے لفظ سے نا آشنا ہیں اور ایمانداری اور سچائی کو کامیابی کا سرچشمہ خیال کرتے ہیں۔", "m": "Quaid-e-Azam said that he did not know the word “failure” and that he considered honesty and truthfulness the source of success."}, {"u": "قائد اعظم نے بطور سیاست دان کبھی جھوٹ سے کام نہیں لیا۔", "m": "As a politician, Quaid-e-Azam never told a lie."}, {"u": "آپ سیاست میں بھی خاتم النبیین حضور اکرم صلی اللہ علیہ وآلہ وسلم کے نقش قدم پر گامزن رہے۔", "m": "Even in politics, he followed in the footsteps of the Last Prophet, Hazrat Muhammad (صلی اللہ علیہ وآلہ وسلم)."}, {"u": "سچائی سے محبت قائد اعظم کی عظمت کا اصل راز ہے۔", "m": "Love for truth is the real secret of the Quaid's greatness."}], "hw": [["خوبی", ["quality", "virtue"], "خوبی"], ["نتیجہ", ["result"], "نتیجہ"], ["جرات", ["courage", "boldness"], "جرات"], ["سچائی", ["truthfulness", "truth"], "سچائی"], ["محل", ["palace"], "محل"], ["ستون", ["pillar"], "ستون"], ["نا آشنا", ["unfamiliar with", "not know"], "نا آشنا"], ["سرچشمہ", ["source", "fountainhead"], "سرچشمہ"], ["نقش قدم پر چلنا", ["follow in the footsteps of"], "نقش قدم پر گامزن"], ["عظمت", ["greatness"], "عظمت"]], "alt": "Quaid-e-Azam's success was the result of his four qualities, i.e. strong character, courage, diligence and truth. He said that the palace of a man's personality could be built upon these four pillars. Quaid-e-Azam said that he was unfamiliar with the word 'failure' and considered honesty and truth the fountainhead of success. As a politician, he never resorted to lies. Even in politics he followed the footsteps of the Holy Prophet (صلی اللہ علیہ وآلہ وسلم). The real secret of the Quaid's greatness is his love for truth.", "k": [["quaid"], ["success"], ["result"], ["four"], ["qualities", "virtues"], ["character"], ["courage"], ["hard work", "diligence"], ["truth"], ["palace"], ["personality"], ["pillars"], ["failure"], ["honesty"], ["source", "fountainhead", "headspring"], ["politician"], ["never"], ["lie", "lies"], ["footsteps"], ["greatness"], ["secret"]], "tips": ["After “He said that”, move the tense back: can → could, is → was.", "“نقش قدم پر گامزن رہنا” = follow in the footsteps of.", "“سرچشمہ” = source / fountainhead.", "Write “(صلی اللہ علیہ وآلہ وسلم)” or “(PBUH)” after the Holy Prophet's name."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(61,s30run);
 </script>
 </body>
 </html>

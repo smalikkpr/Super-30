@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 53, "title": "The Age of Science", "src": "Exercise 53", "level": 3, "s": [{"u": "موجودہ زمانہ سائنس کا زمانہ ہے۔", "m": "The present age is the age of science."}, {"u": "سائنس نے ہماری زندگی میں انقلاب برپا کر دیا ہے۔", "m": "Science has brought a revolution in our life."}, {"u": "سائنس کی ایجادات نے ہماری زندگی کے ہر شعبے کو بدل کر رکھ دیا ہے۔", "m": "Scientific inventions have changed every field of our life."}, {"u": "وہی کام جو آج سے کچھ سال پہلے لوگ اپنے ہاتھوں سے کرتے تھے، اب بڑی بڑی مشینیں اس کام کو خوش اسلوبی سے انجام دے رہی ہیں۔", "m": "The same work that people used to do with their hands a few years ago is now being done smoothly by big machines."}, {"u": "سائنس نے ہمارے سفر کے انداز بھی بدل دیے ہیں۔", "m": "Science has also changed our ways of travelling."}, {"u": "اب مہینوں اور سالوں کا سفر قصۂ پارینہ بن چکا ہے۔", "m": "Now journeys of months and years have become a thing of the past."}, {"u": "آج کا سفر تیز رفتار بھی ہے اور آرام دہ بھی۔", "m": "Today's travel is both fast and comfortable."}], "hw": [["انقلاب برپا کرنا", ["revolutionize", "bring a revolution"], "انقلاب برپا"], ["ایجادات", ["inventions"], "ایجادات"], ["شعبہ", ["field", "sphere"], "شعبے"], ["خوش اسلوبی سے", ["smoothly", "efficiently"], "خوش اسلوبی سے"], ["انجام دینا", ["do", "perform"], "انجام دے"], ["انداز", ["way", "mode"], "انداز"], ["قصۂ پارینہ", ["a thing of the past", "an old story"], "قصۂ پارینہ"], ["آرام دہ", ["comfortable"], "آرام دہ"]], "alt": "The current era is the age of science. Science has revolutionized our life. Scientific inventions have transformed every sphere of our life. The work that people did manually a few years ago is now performed efficiently by huge machines. Science has also changed our modes of travel. Long journeys of months and years are now a thing of the past. Today travel is fast as well as comfortable.", "k": [["age", "era"], ["science"], ["revolution"], ["inventions"], ["changed", "transformed"], ["field", "sphere"], ["used to", "did"], ["hands", "manually"], ["machines"], ["smoothly", "efficiently"], ["travel"], ["thing of the past", "story of the past"], ["fast", "quick"], ["comfortable"]], "tips": ["“انقلاب برپا کرنا” = revolutionize / bring a revolution.", "“کرتے تھے” (past habit) = used to do.", "“قصۂ پارینہ” is an idiom: a thing of the past.", "“… بھی … بھی” = both … and … / … as well as …", "The book's Urdu “موجود زمانہ” should be “موجودہ زمانہ”."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(53,s30run);
 </script>
 </body>
 </html>

@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 56, "title": "Childhood", "src": "Exercise 56", "level": 3, "s": [{"u": "بچپن عمر کا بہترین حصہ ہے۔", "m": "Childhood is the best part of life."}, {"u": "اس لیے آپ نے اکثر بڑے بوڑھوں سے سنا ہوگا کہ وہ ایک دفعہ پھر بچے بن جائیں۔", "m": "That is why you must have often heard elderly people wish that they could become children once again."}, {"u": "شاید اس کی وجہ یہ ہے کہ ہم جوانی اور بڑھاپے کی ذمہ داریوں سے گھبراتے ہیں۔", "m": "Perhaps the reason is that we fear the responsibilities of youth and old age."}, {"u": "بچپن میں کوئی ذمہ داری نہیں ہوتی۔", "m": "There is no responsibility in childhood."}, {"u": "اس لیے کوئی غم بھی نہیں ہوتا۔", "m": "So there is no worry either."}, {"u": "بچہ دن بھر کھیلتا ہے۔", "m": "A child plays all day long."}, {"u": "اس کے والدین اس سے محبت کرتے ہیں۔", "m": "His parents love him."}, {"u": "اچھا کھلاتے ہیں۔", "m": "They feed him well."}, {"u": "عمدہ لباس خرید کر دیتے ہیں۔", "m": "They buy him fine clothes."}, {"u": "اگر بچے کو قیمتی کپڑے نہ بھی ملیں تو وہ اس کی پروا نہیں کرتا۔", "m": "Even if the child does not get expensive clothes, he does not care."}, {"u": "اس لیے کہ زندگی اس کے لیے از خود ایک کھلونا ہے۔", "m": "This is because life itself is a toy for him."}, {"u": "وہ ہر چیز میں ایک نیا پن پاتا ہے۔", "m": "He finds something new in everything."}], "hw": [["بچپن", ["childhood"], "بچپن"], ["بڑے بوڑھے", ["elders", "elderly people"], "بڑے بوڑھوں"], ["جوانی", ["youth"], "جوانی"], ["بڑھاپا", ["old age"], "بڑھاپے"], ["گھبرانا", ["fear", "be afraid of"], "گھبراتے"], ["غم", ["worry", "grief", "sorrow"], "غم"], ["کھلانا", ["feed"], "کھلاتے"], ["پروا کرنا", ["care", "bother"], "پروا"], ["از خود", ["itself"], "از خود"], ["نیا پن", ["novelty", "newness"], "نیا پن"]], "alt": "Childhood is the best period of life. So you must have heard your elders wish to become children again. Probably it is because we fear the responsibilities of youth and old age. In childhood one has no responsibility and therefore no grief. A child plays the whole day long. His parents love him, feed him well and buy him fine clothes. The child does not bother if he does not get costly clothes, because life itself is a toy for him. He finds novelty in everything.", "k": [["childhood"], ["best"], ["elders", "elderly"], ["heard"], ["children again", "child again"], ["fear", "afraid"], ["responsibilities", "responsibility"], ["youth"], ["old age"], ["no worry", "no grief", "no sorrow"], ["plays"], ["love"], ["feed"], ["clothes"], ["care", "bother"], ["toy"], ["novelty", "new"]], "tips": ["“سنا ہوگا” = must have heard (a guess about the past).", "“بچہ … کھیلتا ہے” — singular subject, verb + s: plays, finds.", "“اگر … نہ بھی” = even if … not.", "“از خود” = itself: life itself."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(56,s30run);
 </script>
 </body>
 </html>

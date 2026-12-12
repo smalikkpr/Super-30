@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 64, "title": "The Girl and Her Doll", "src": "Exercise 64", "level": 3, "s": [{"u": "\"میں تم سے کہتی ہوں بھاگ جاؤ، دفع ہو جاؤ، میری آنکھوں سے دور ہو جاؤ۔ میں تمہیں قتل کر دوں گی، تباہ کر دوں گی، برباد کر دوں گی۔\"", "m": "“I tell you, run away, get lost, get out of my sight! I will kill you, I will destroy you, I will ruin you!”"}, {"u": "میں نے جب اتنے خطرناک الفاظ شام کی پھیلی ہوئی خاموشی میں سنے تو حیران رہ گیا۔", "m": "When I heard such dangerous words in the silence of the evening, I was astonished."}, {"u": "میں اس طرف چل دیا جہاں سے یہ آواز آئی تھی۔", "m": "I walked towards the place from where the voice had come."}, {"u": "ابھی میں تھوڑی دور ہی گیا تھا کہ میری نظر ایک چبوترے پر پڑی۔", "m": "I had gone only a short distance when my eyes fell on a raised platform."}, {"u": "میں نے دیکھا کہ ایک سات آٹھ سال کی لڑکی اس پر کھڑی تھی۔", "m": "I saw that a girl of seven or eight was standing on it."}, {"u": "وہ یہ الفاظ اپنی گڑیا سے کہہ رہی تھی کیونکہ وہ گڑیا سے ناراض ہو گئی تھی۔", "m": "She was saying these words to her doll because she had got angry with it."}], "hw": [["دفع ہو جاؤ", ["get lost", "go away"], "دفع ہو جاؤ"], ["آنکھوں سے دور ہونا", ["get out of sight"], "آنکھوں سے دور"], ["خطرناک", ["dangerous", "frightening"], "خطرناک"], ["پھیلی ہوئی خاموشی", ["silence all around", "prevailing silence"], "پھیلی ہوئی خاموشی"], ["حیران رہ جانا", ["be astonished", "be surprised"], "حیران رہ گیا"], ["نظر پڑنا", ["catch sight of", "eyes fall on"], "نظر"], ["چبوترا", ["raised platform", "terrace"], "چبوترے"], ["گڑیا", ["doll"], "گڑیا"], ["ناراض ہونا", ["get angry with"], "ناراض"]], "alt": "“I tell you to run away, get away and be out of my sight. I will kill you, crush you and destroy you.” When I heard such dangerous words in the prevailing silence of the evening, I was very surprised. I moved in the direction from where the voice had come. I had covered only a little distance when I caught sight of a terrace. I saw that a girl of seven or eight years was standing on it. She was saying these words to her doll because she was angry with it.", "k": [["run away"], ["get lost", "get away", "go away"], ["sight", "eyes"], ["kill"], ["destroy"], ["ruin", "crush"], ["heard"], ["dangerous"], ["silence"], ["evening"], ["surprised", "astonished"], ["voice"], ["distance"], ["platform", "terrace"], ["girl"], ["seven or eight"], ["doll"], ["angry"]], "tips": ["Keep the girl's words in inverted commas and use orders: “Run away!”, “Get lost!”", "“کر دوں گی” = I will … (Future).", "“آئی تھی”, “گیا تھا”, “ہو گئی تھی” = Past Perfect: had come, had gone, had got.", "“ابھی … ہی تھا کہ …” = had only … when …", "The book's Urdu has typing mistakes: “اآنکھوں”, “سنےتو”, “تھوری”."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(64,s30run);
 </script>
 </body>
 </html>

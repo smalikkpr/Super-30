@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 57, "title": "The Holy Prophet's Preaching in Makkah", "src": "Exercise 57", "level": 3, "s": [{"u": "خاتم النبیین حضور اکرم صلی اللہ علیہ وآلہ وسلم نے مکہ میں تیرہ سال تک اسلام کی تبلیغ کی۔", "m": "The Last Prophet, Hazrat Muhammad (صلی اللہ علیہ وآلہ وسلم), preached Islam in Makkah for thirteen years."}, {"u": "آپ صلی اللہ علیہ وآلہ وسلم نے لوگوں سے کہا کہ وہ بت پرستی اور بدکاری چھوڑ دیں اور ایک اللہ کی عبادت کریں۔", "m": "He asked the people to give up idol worship and evil deeds and to worship one Allah."}, {"u": "لوگوں کا ایک چھوٹا سا گروہ، جس میں مکہ کے چند سرکردہ لوگ بھی شامل تھے، مسلمان ہو گیا۔", "m": "A small group of people, including a few leading men of Makkah, became Muslims."}, {"u": "لیکن ابھی تک اہل مکہ کی اکثریت نے اسلام قبول نہ کیا تھا۔", "m": "But the majority of the people of Makkah had not yet accepted Islam."}, {"u": "وہ مسلمانوں کے بدترین دشمن تھے۔", "m": "They were the worst enemies of the Muslims."}, {"u": "اسی لیے خاتم النبیین حضور اکرم صلی اللہ علیہ وآلہ وسلم نے مسلمانوں کو مدینہ چلے جانے کی اجازت دے دی۔", "m": "Therefore, the Last Prophet (صلی اللہ علیہ وآلہ وسلم) allowed the Muslims to migrate to Madina."}], "hw": [["تبلیغ کرنا", ["preach"], "تبلیغ"], ["بت پرستی", ["idol worship", "idolatry"], "بت پرستی"], ["بدکاری", ["evil deeds", "wickedness"], "بدکاری"], ["عبادت کرنا", ["worship"], "عبادت"], ["گروہ", ["group"], "گروہ"], ["سرکردہ", ["leading", "prominent"], "سرکردہ"], ["اکثریت", ["majority"], "اکثریت"], ["قبول کرنا", ["accept", "embrace"], "قبول"], ["بدترین", ["worst"], "بدترین"], ["اجازت دینا", ["allow", "permit"], "اجازت"]], "alt": "The Last Prophet, Hazrat Muhammad (صلی اللہ علیہ وآلہ وسلم), preached Islam for thirteen years in Makkah. He asked people to abandon idolatry and evil-doing and to worship one Allah. A small group of people, including some prominent people of Makkah, embraced Islam. But most of the people of Makkah had not accepted Islam yet. They were the worst enemies of the Muslims. That is why the Holy Prophet (صلی اللہ علیہ وآلہ وسلم) permitted the Muslims to go to Madina.", "k": [["last prophet", "holy prophet"], ["preached"], ["thirteen", "13"], ["makkah", "mecca"], ["asked"], ["idol", "idolatry"], ["evil"], ["worship"], ["one allah"], ["group"], ["leading", "prominent"], ["majority", "most"], ["had not", "not yet"], ["accepted", "embraced"], ["worst enemies"], ["allowed", "permitted"], ["madina", "medina"]], "tips": ["Write “(صلی اللہ علیہ وآلہ وسلم)” or “(PBUH)” after the Holy Prophet's name each time.", "For the Holy Prophet, English uses “He” with a capital H.", "“قبول نہ کیا تھا” = had not accepted (Past Perfect).", "“چلے جانے کی اجازت دی” = allowed … to go / migrate."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(57,s30run);
 </script>
 </body>
 </html>

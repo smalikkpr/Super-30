@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 62, "title": "An Ideal Student", "src": "Exercise 62", "level": 3, "s": [{"u": "یہ سچ ہے کہ مثالی طالب علم ہونا مشکل ہے لیکن یہ ناممکن نہیں۔", "m": "It is true that being an ideal student is difficult, but it is not impossible."}, {"u": "اگر زندگی کے فلسفے اور انسان کی نفسیات کا علم حاصل کر لیا جائے تو کچھ مشکل نہیں رہتا۔", "m": "If one gains knowledge of the philosophy of life and human psychology, nothing remains difficult."}, {"u": "مثالی طالب علم وہ ہے جو اپنے مقاصد کو کبھی نظر انداز نہیں کرتا۔", "m": "An ideal student is one who never ignores his aims."}, {"u": "وہ اپنی پڑھائی کی طرف پوری توجہ دیتا ہے۔", "m": "He pays full attention to his studies."}, {"u": "وہ نظم و ضبط قائم رکھتا ہے۔", "m": "He maintains discipline."}, {"u": "نظام الاوقات بنا کر اس پر عمل کرتا ہے۔", "m": "He makes a timetable and follows it."}, {"u": "وہ تفریح کے لیے وقت نکالتا ہے اور گھر کے کاموں میں دلچسپی لیتا ہے۔", "m": "He makes time for recreation and takes interest in household chores."}], "hw": [["مثالی", ["ideal"], "مثالی"], ["ناممکن", ["impossible"], "ناممکن"], ["فلسفہ", ["philosophy"], "فلسفے"], ["نفسیات", ["psychology"], "نفسیات"], ["مقاصد", ["aims", "goals"], "مقاصد"], ["نظر انداز کرنا", ["ignore", "neglect"], "نظر انداز"], ["نظم و ضبط", ["discipline"], "نظم و ضبط"], ["نظام الاوقات", ["timetable", "schedule"], "نظام الاوقات"], ["وقت نکالنا", ["make time", "spare time"], "وقت نکالتا"], ["گھر کے کام", ["household chores", "housework"], "گھر کے کام"]], "alt": "It is true that it is difficult to be an ideal student, but it is not impossible. Nothing remains difficult if one understands the philosophy of life and the psychology of man. An ideal student never neglects his goals. He gives full attention to his studies and maintains discipline. He prepares a timetable and acts upon it. He spares time for recreation and takes an interest in housework.", "k": [["true"], ["ideal student"], ["difficult"], ["impossible"], ["philosophy"], ["psychology", "psyche"], ["nothing"], ["never"], ["ignores", "neglects"], ["aims", "goals"], ["attention"], ["studies"], ["discipline"], ["timetable", "schedule"], ["recreation"], ["interest"], ["household", "housework", "home"]], "tips": ["An action as subject: “Being an ideal student is …”.", "He + verb + s throughout: pays, maintains, makes, follows.", "“کچھ مشکل نہیں رہتا” = nothing remains difficult (do not add “not”).", "The book's Urdu says “زندگی کے کردار”; the English shows the meaning is “philosophy of life”."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(62,s30run);
 </script>
 </body>
 </html>

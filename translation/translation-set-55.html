@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 55, "title": "Indiscipline in Colleges", "src": "Exercise 55", "level": 3, "s": [{"u": "ہمارے ہاں کالجوں میں بدنظمی دن بدن بڑھ رہی ہے۔", "m": "Indiscipline is increasing day by day in our colleges."}, {"u": "طلبہ اپنی پڑھائی پر توجہ نہیں دیتے۔", "m": "Students do not pay attention to their studies."}, {"u": "وہ اساتذہ کا احترام نہیں کرتے۔", "m": "They do not respect their teachers."}, {"u": "وہ کالج باقاعدگی سے نہیں آتے۔", "m": "They do not come to college regularly."}, {"u": "وہ اپنا سارا وقت فضول کاموں میں ضائع کر دیتے ہیں۔", "m": "They waste all their time on useless activities."}, {"u": "وہ ہم نصابی سرگرمیوں میں حصہ نہیں لیتے۔", "m": "They do not take part in co-curricular activities."}, {"u": "سگریٹ نوشی اور موبائل فون نے نوجوان نسل کو تباہ کر دیا ہے۔", "m": "Smoking and mobile phones have ruined the young generation."}, {"u": "ایسی صورت حال میں لازم ہو چکا ہے کہ اساتذہ اور والدین اپنی ذمہ داریاں پوری کریں۔", "m": "In such a situation, it has become necessary for teachers and parents to fulfil their responsibilities."}], "hw": [["بدنظمی", ["indiscipline"], "بدنظمی"], ["دن بدن", ["day by day"], "دن بدن"], ["توجہ دینا", ["pay attention to"], "توجہ"], ["احترام کرنا", ["respect"], "احترام"], ["فضول", ["useless", "wasteful"], "فضول"], ["ہم نصابی سرگرمیاں", ["co-curricular activities"], "ہم نصابی سرگرمیوں"], ["سگریٹ نوشی", ["smoking"], "سگریٹ نوشی"], ["نوجوان نسل", ["young generation", "youth"], "نوجوان نسل"], ["ذمہ داری پوری کرنا", ["fulfil a responsibility"], "ذمہ داریاں پوری"]], "alt": "Indiscipline in our colleges is growing day by day. Students do not focus on their studies. They show no respect to their teachers. They are irregular in attending college. They waste their time in useless activities and take no part in co-curricular activities. Smoking and mobile phones have spoiled the youth. In this situation, teachers and parents must fulfil their responsibilities.", "k": [["indiscipline"], ["day by day"], ["attention", "focus", "heed"], ["studies"], ["respect"], ["teachers"], ["regularly", "irregular"], ["waste"], ["useless"], ["co-curricular", "cocurricular"], ["smoking"], ["mobile"], ["ruined", "spoiled", "spoilt"], ["young generation", "youth"], ["responsibilities"], ["fulfil", "fulfill"]], "tips": ["Present Indefinite negative with “they”: do not + first form (do not respect).", "“ہم نصابی سرگرمیاں” = co-curricular activities.", "“تباہ کر دیا ہے” = have ruined (Present Perfect).", "“لازم ہو چکا ہے کہ …” = it has become necessary for … to …"]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(55,s30run);
 </script>
 </body>
 </html>

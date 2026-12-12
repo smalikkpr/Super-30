@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 54, "title": "Science: a Mixed Blessing", "src": "Exercise 54", "level": 3, "s": [{"u": "ایک عام عقیدہ ہے کہ سائنس ایک ملی جلی نعمت ہے۔", "m": "It is a common belief that science is a mixed blessing."}, {"u": "اس کے مختلف فوائد اور نقصانات ہیں۔", "m": "It has various advantages and disadvantages."}, {"u": "تاہم اس کے فوائد اس کے نقصانات سے کہیں زیادہ ہیں۔", "m": "However, its advantages are far greater than its disadvantages."}, {"u": "اس میں ایٹمی جنگ کا خطرہ بھی ہے۔", "m": "There is also the danger of an atomic war in it."}, {"u": "تباہ کن ہتھیار سائنس کا نتیجہ ہیں۔", "m": "Destructive weapons are the result of science."}, {"u": "دنیا مکمل تباہی کے کنارے کھڑی ہے۔", "m": "The world stands on the brink of complete destruction."}, {"u": "کوئی بھی جنگ عالمی جنگ ہو سکتی ہے۔", "m": "Any war can become a world war."}, {"u": "ہمیں بات چیت کے ذریعے مسائل کو پرامن طور پر حل کرنا چاہیے۔", "m": "We should solve problems peacefully through dialogue."}], "hw": [["عقیدہ", ["belief"], "عقیدہ"], ["ملی جلی نعمت", ["mixed blessing"], "ملی جلی نعمت"], ["فوائد", ["advantages", "benefits"], "فوائد"], ["نقصانات", ["disadvantages"], "نقصانات"], ["کہیں زیادہ", ["far more", "far greater"], "کہیں زیادہ"], ["ایٹمی", ["atomic", "nuclear"], "ایٹمی"], ["تباہ کن", ["destructive", "deadly"], "تباہ کن"], ["کے کنارے", ["on the brink of", "on the verge of"], "کے کنارے"], ["بات چیت", ["dialogue", "talks"], "بات چیت"], ["پرامن طور پر", ["peacefully"], "پرامن طور پر"]], "alt": "It is commonly believed that science is a mixed blessing. It has many advantages as well as disadvantages. However, its advantages far outnumber its disadvantages. It also carries the threat of nuclear war. Deadly weapons are a product of science. The world is on the verge of total destruction. Any war may turn into a world war. We should settle our problems peacefully through talks.", "k": [["common belief", "commonly believed"], ["mixed blessing"], ["advantages", "benefits"], ["disadvantages"], ["however"], ["far", "much"], ["atomic", "nuclear"], ["war"], ["destructive", "deadly"], ["weapons"], ["brink", "verge"], ["destruction"], ["world war"], ["peacefully"], ["dialogue", "talks"]], "tips": ["“ملی جلی نعمت” = a mixed blessing (a fixed phrase).", "“کہیں زیادہ” = far more / far greater.", "“کے کنارے کھڑی ہے” = stands on the brink / verge of.", "The book's Urdu has the typing mistake “نعت” for “نعمت”."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(54,s30run);
 </script>
 </body>
 </html>

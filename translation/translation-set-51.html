@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 51, "title": "A Free Nation", "src": "Exercise 51", "level": 3, "s": [{"u": "ہم ایک آزاد اسلامی ملک کے باشندے ہیں۔", "m": "We are the citizens of a free Islamic country."}, {"u": "ہم یہ دعویٰ بھی کرتے ہیں کہ ہمیں اپنے وطن سے بہت پیار ہے۔", "m": "We also claim that we love our homeland very much."}, {"u": "لیکن افسوس کہ ہمارے اندر آزاد قوموں والا جذبہ ہے اور نہ خصوصیات۔", "m": "But, alas, we have neither the spirit nor the qualities of free nations."}, {"u": "ہم اپنے روزمرہ کے معاملات میں ایمانداری سے کام نہیں لیتے۔", "m": "We are not honest in our daily affairs."}, {"u": "زندگی کے ہر شعبے سے تعلق رکھنے والے افراد میں بد دیانتی پائی جاتی ہے۔", "m": "Dishonesty is found in people from every walk of life."}, {"u": "جس کی وجہ سے پاکستان ترقی کر سکا اور نہ ہی دنیا میں اچھی پہچان بنا سکا۔", "m": "That is why Pakistan could neither make progress nor earn a good name in the world."}, {"u": "ہمیں چاہیے کہ ہم سب اپنے اعمال و کردار کا جائزہ لیں۔", "m": "We should all examine our deeds and character."}, {"u": "اللہ کی اس نعمت کا شکر ادا کریں۔", "m": "We should thank Allah for this blessing."}], "hw": [["باشندہ", ["citizen", "inhabitant"], "باشندے"], ["دعویٰ کرنا", ["claim"], "دعویٰ"], ["افسوس کہ", ["alas", "it is a pity that"], "افسوس کہ"], ["جذبہ", ["spirit", "passion"], "جذبہ"], ["خصوصیات", ["qualities", "traits"], "خصوصیات"], ["معاملات", ["affairs", "matters"], "معاملات"], ["بد دیانتی", ["dishonesty"], "بد دیانتی"], ["پہچان بنانا", ["earn a name", "gain recognition"], "پہچان"], ["اعمال", ["deeds", "actions"], "اعمال"], ["جائزہ لینا", ["examine", "review", "analyze"], "جائزہ"], ["شکر ادا کرنا", ["thank", "be grateful"], "شکر ادا"]], "alt": "We are citizens of an independent Islamic country. We also claim to love our homeland a lot. But it is a pity that we have neither the spirit nor the traits of independent nations. We do not deal honestly in our everyday matters. Dishonesty can be found in people of every walk of life. Because of this, Pakistan could neither progress nor gain recognition in the world. All of us should review our actions and character, and thank Allah for this blessing.", "k": [["citizens", "inhabitants"], ["free", "independent"], ["claim"], ["love"], ["homeland", "country"], ["neither"], ["spirit"], ["qualities", "traits"], ["honest"], ["dishonesty"], ["walk of life", "field of life"], ["progress"], ["deeds", "actions"], ["character"], ["thank", "grateful"], ["blessing"]], "tips": ["“نہ … اور نہ …” = neither … nor … Do not add “not” with neither.", "“افسوس کہ” = alas / it is a pity that.", "“ہمیں چاہیے” = we should. The last Urdu sentence also means “we should …”.", "The book's Urdu has “شعبہ” where “شعبے” is correct."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(51,s30run);
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@ require __DIR__ . '/includes/auth.php';
 
 // After login, go back to the test page (only our own .html pages)
 $back = $_GET['back'] ?? $_POST['back'] ?? '';
-if (!preg_match('/^[a-z0-9\-]+\.html$/', $back)) {
+if (!preg_match('/^(translation\/)?[a-z0-9\-]+\.html$/', $back)) {
     $back = '';
 }
 $goTo = $back ?: 'account.php';

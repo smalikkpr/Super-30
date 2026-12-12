@@ -130,9 +130,9 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 <nav class="nav" id="nav" aria-label="Other sets"></nav>
 <footer id="foot">Super-30 · Urdu to English practice</footer>
 
+<script src="lock.js?v=1"></script>
 <script>
-{
-const D={"n": 60, "title": "My First Day at College", "src": "Exercise 60", "level": 3, "s": [{"u": "یہ موسم بہار کا ایک چمکدار دن تھا۔", "m": "It was a bright day of spring."}, {"u": "میں اپنے دوستوں کے ساتھ پہلی دفعہ کالج گیا۔", "m": "I went to college with my friends for the first time."}, {"u": "اس سے پہلے تو میں نے کبھی کالج کی شکل تک نہ دیکھی تھی۔", "m": "Before that, I had never even seen a college."}, {"u": "ہم پڑھائی کے لیے مشتاق اور پرجوش تھے۔", "m": "We were eager and excited to study."}, {"u": "ہم کالج سے ابھی ایک فرلانگ کے فاصلے پر تھے کہ کچھ سلجھے ہوئے طلبہ نے ہمیں بتایا کہ ہمیں سال اول کا بیوقوف بنانے کے لیے کچھ سینئر طلبہ ہمارا انتظار کر رہے ہیں۔", "m": "We were still a furlong away from the college when some sensible students told us that some senior students were waiting to make fools of us first-year students."}, {"u": "ہم خوف سے کانپنے لگے۔", "m": "We began to tremble with fear."}, {"u": "ہمارا رنگ فق ہو گیا۔", "m": "We turned pale."}, {"u": "ہم دنگ رہ گئے۔", "m": "We were stunned."}], "hw": [["چمکدار", ["bright", "sunny"], "چمکدار"], ["پہلی دفعہ", ["for the first time"], "پہلی دفعہ"], ["شکل تک نہ دیکھنا", ["never even see"], "شکل تک نہ دیکھی"], ["مشتاق", ["eager"], "مشتاق"], ["پرجوش", ["excited", "enthusiastic"], "پرجوش"], ["فرلانگ", ["furlong"], "فرلانگ"], ["سلجھے ہوئے", ["sensible", "decent"], "سلجھے ہوئے"], ["بیوقوف بنانا", ["make a fool of"], "بیوقوف بنانے"], ["کانپنا", ["tremble", "shiver"], "کانپنے"], ["رنگ فق ہونا", ["turn pale"], "رنگ فق"], ["دنگ رہ جانا", ["be stunned", "be shocked"], "دنگ رہ گئے"]], "alt": "It was a bright spring day. I went to college for the first time with my friends. Before that, I had never even seen what a college looked like. We were eager and enthusiastic about our studies. We were still a furlong away from the college when a few decent students told us that some seniors were waiting to make first-year fools of us. We began to shiver with fear. Our faces went pale and we were shocked.", "k": [["bright"], ["spring"], ["first time"], ["college"], ["friends"], ["never"], ["eager"], ["excited", "enthusiastic"], ["furlong"], ["sensible", "decent"], ["senior"], ["waiting"], ["fool"], ["tremble", "shiver"], ["fear"], ["pale"], ["stunned", "shocked"]], "tips": ["This is a story, so use the Past tense throughout.", "“نہ دیکھی تھی” = had never seen (Past Perfect: an earlier past).", "“کر رہے ہیں” after “told us that” becomes “were waiting” (indirect speech).", "Idioms: “رنگ فق ہونا” = turn pale; “دنگ رہ جانا” = be stunned.", "The book's Urdu has the typing mistake “اپنےد وستوں”."]};
+function s30run(D){
 const lw=s=>" "+s.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ")+" ";
 const S=D.s.map(x=>({u:x.u,m:x.m,k:D.k.filter(g=>g.some(w=>lw(x.m).includes(" "+w.toLowerCase())))}));
 const HW=D.s.map(()=>[]);
@@ -190,6 +190,7 @@ gate();
 $("seeatt").onclick=()=>{const box=$("att"),on=!box.classList.contains("on");if(on)buildRows();box.classList.toggle("on",on);$("seeatt").setAttribute("aria-expanded",on);$("seeatt").textContent=on?"Hide Comparison":"See Your Attempted Paragraph"};
 $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).filter(Boolean).join(" ")).then(()=>{$("copyatt").textContent="Copied"},()=>{$("copyatt").textContent="Select and copy by hand"})};
 }
+s30open(60,s30run);
 </script>
 </body>
 </html>
