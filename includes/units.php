@@ -67,4 +67,25 @@ return [
         'score' => false,                                    // sirf "complete"
         'word'  => 'sets',
     ],
+    'c12-eng-u1/syn' => [
+        'name'  => 'Ch 1: Synonyms',
+        'class' => '12',
+        'tests' => 11,
+        'link'  => 'english12-unit1-tests.html#syn-',
+        'score' => true,
+    ],
+    'c12-eng-u1/prep' => [
+        'name'  => 'Ch 1: Prepositions',
+        'class' => '12',
+        'tests' => 6,
+        'link'  => 'english12-unit1-tests.html#prep-',
+        'score' => true,
+    ],
+    'c12-eng-u1/corr' => [
+        'name'  => 'Ch 1: Correct Sentence',
+        'class' => '12',
+        'tests' => 6,
+        'link'  => 'english12-unit1-tests.html#corr-',
+        'score' => true,
+    ],
 ];

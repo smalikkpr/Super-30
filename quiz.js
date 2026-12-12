@@ -186,6 +186,7 @@ function showMeanings(item) {
   if (item.idm) { showIdiom(box, item.idm); return; }
   if (item.syn) { showSyn(box, item.syn); return; }
   if (item.why) { showWhy(box, item.why); return; }
+  if (item.prep) { showPrep(box, item.prep); return; }
   if (!item.m) return;
   let html = item.m.map(function (x) {
     return '<div class="pair' + (x.ok ? " ok" : "") + '"><span class="w">' + x.w + "</span>" +
@@ -224,6 +225,32 @@ function showWhy(box, d) {
   box.innerHTML = (d.en ? '<p class="why-en"><b>Why:</b> ' + esc(d.en) + "</p>" : "") +
     (d.not ? '<p class="why-not"><b>Why not the others:</b> ' + esc(d.not) + "</p>" : "") +
     (d.ur ? '<p class="why-ur" lang="ur" dir="rtl">' + esc(d.ur) + "</p>" : "");
+  box.classList.remove("hidden");
+}
+
+// Prepositions: the phrase + Urdu, the rule, then related phrases (no table: easy on mobile)
+function showPrep(box, d) {
+  let html = '<div class="pair ok"><span class="w">' + esc(d.h) + "</span>" +
+    (d.ur ? '<span class="ur" lang="ur">' + esc(d.ur) + "</span>" : "") + "</div>" +
+    (d.rule ? '<p class="why-en"><b>Rule:</b> ' + esc(d.rule) + "</p>" : "");
+  const more = (d.rows || []).map(function (r) {
+    return '<div class="pp-row"><p class="pp-h">' + esc(r.p) + ' <span class="ex-ur" lang="ur" dir="rtl">' + esc(r.ur) + "</span></p>" +
+      '<p class="pp-m">' + esc(r.m) + "</p>" + (r.ex ? '<p class="pp-ex">' + esc(r.ex) + "</p>" : "") + "</div>";
+  }).join("") + (d.extra || []).map(function (e) {
+    const ur = /[\u0600-\u06FF]/.test(e.x);
+    return '<p class="pp-extra"' + (ur ? ' lang="ur" dir="rtl"' : "") + "><b>" + esc(e.t) + ":</b> " + esc(e.x) + "</p>";
+  }).join("");
+  if (more) {
+    html += '<button type="button" class="more-btn" aria-expanded="false">Related phrases ▾</button><div class="more hidden">' + more + "</div>";
+  }
+  box.innerHTML = html;
+  const btn = box.querySelector(".more-btn");
+  if (btn) btn.addEventListener("click", function () {
+    const m = box.querySelector(".more");
+    const open = m.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Hide related phrases ▴" : "Related phrases ▾";
+  });
   box.classList.remove("hidden");
 }
 

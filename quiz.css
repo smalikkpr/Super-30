@@ -147,3 +147,13 @@ h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--green); line-heig
 .meanings .why-en, .meanings .why-not { margin: 8px 0; line-height: 1.55; }
 .meanings .why-not { color: var(--muted); font-size: .95rem; }
 .meanings .why-ur { font-family: "Noto Nastaliq Urdu", serif; text-align: right; font-size: 1.05rem; line-height: 2.2; margin: 4px 0 8px; color: var(--green); }
+/* Prepositions: related phrases as lines */
+.meanings .pp-row { padding: 8px 0; border-top: 1px solid #e6dcc8; }
+.meanings .pp-h { margin: 0; font-weight: 700; color: var(--green); }
+.meanings .pp-h .ex-ur { margin-left: 8px; }
+.meanings .pp-m { margin: 2px 0; font-size: .95rem; }
+.meanings .pp-ex { margin: 2px 0 0; font-size: .95rem; color: var(--muted); font-style: italic; }
+.meanings .pp-extra { margin: 8px 0; padding: 8px 10px; background: #fff; border-left: 4px solid var(--gold); border-radius: 6px; line-height: 1.6; }
+.meanings .pp-extra[lang="ur"] { font-family: "Noto Nastaliq Urdu", serif; border-left: 0; border-right: 4px solid var(--gold); text-align: right; line-height: 2.3; }
+/* Choose the correct sentence: long options */
+.option span + span { line-height: 1.5; }
