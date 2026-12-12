@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="class-page.css">
+  <link rel="stylesheet" href="class-page.css?v=2">
 </head>
 <body>
   <!-- ===================== HEADER (the same on every page) ===================== -->
@@ -46,12 +46,35 @@
     <div class="papers">
       <button class="paper paper-a" type="button" aria-expanded="false" aria-controls="panelA">
         <span class="letter">A</span>
-        <span class="pt"><span class="pn">Paper A · 20 marks</span><span class="pd">Chapter-wise online tests</span></span>
+        <span class="pt"><span class="pn">Paper A · 20 marks</span><span class="pd">Textbook solution and online tests of every chapter</span></span>
         <span class="arrow">▼</span>
       </button>
       <div class="panel" id="panelA">
-        <p class="panel-note">Choose a chapter. Each chapter has these tests: <b>Synonyms · Prepositions · Sentence Correction</b></p>
-        <ul class="list">
+        <div class="subs">
+          <button class="sub-btn" type="button" aria-expanded="false" aria-controls="panelSol">
+            <span class="sic">📘</span><span class="st"><span class="sn">Textbook Solution</span><span class="sd">Translation, exercises and short questions of every chapter</span></span><span class="arrow">▼</span>
+          </button>
+          <div class="panel sub-panel" id="panelSol">
+            <ul class="list">
+<li><a class="row" href="english12-unit1-notes.html"><span class="ic num">1</span><span class="t">Journey to Taif<span class="sub">Translation · exercises · short questions</span></span><span class="badge ready">Free · Open →</span></a></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">2</span><span class="t">The Last Lesson<span class="sub">Alphonse Daudet</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">3</span><span class="t">On His Blindness (Poem)<span class="sub">John Milton</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">4</span><span class="t">The Power of Digital Learning</span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">5</span><span class="t">The Giving Tree<span class="sub">Shel Silverstein</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">6</span><span class="t">The Fun They Had<span class="sub">Isaac Asimov</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">7</span><span class="t">Because I Could Not Stop for Death (Poem)<span class="sub">Emily Dickinson</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">8</span><span class="t">The Devoted Friend<span class="sub">Oscar Wilde</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">9</span><span class="t">The Doll&#x27;s House<span class="sub">Katherine Mansfield</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">10</span><span class="t">All the World&#x27;s a Stage (Poem)<span class="sub">William Shakespeare</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">11</span><span class="t">A Letter to God<span class="sub">Gregorio López y Fuentes</span></span><span class="badge soon">Coming soon</span></button></li>
+<li><button class="row soon-btn" type="button" data-name="Textbook solution of this chapter"><span class="ic num">12</span><span class="t">A Visit to the Swat Valley<span class="sub">H. P. Stewart</span></span><span class="badge soon">Coming soon</span></button></li>
+            </ul>
+          </div>
+          <button class="sub-btn" type="button" aria-expanded="false" aria-controls="panelTst">
+            <span class="sic">📝</span><span class="st"><span class="sn">Online Tests</span><span class="sd">Synonyms · Prepositions · Sentence Correction</span></span><span class="arrow">▼</span>
+          </button>
+          <div class="panel sub-panel" id="panelTst">
+            <ul class="list">
 <li><button class="row soon-btn" type="button" data-name="Tests of this chapter"><span class="ic num">1</span><span class="t">Journey to Taif<span class="sub">Sayyid Abul Hasan Ali Nadwi</span></span><span class="badge soon">Coming soon</span></button></li>
 <li><button class="row soon-btn" type="button" data-name="Tests of this chapter"><span class="ic num">2</span><span class="t">The Last Lesson<span class="sub">Alphonse Daudet</span></span><span class="badge soon">Coming soon</span></button></li>
 <li><button class="row soon-btn" type="button" data-name="Tests of this chapter"><span class="ic num">3</span><span class="t">On His Blindness (Poem)<span class="sub">John Milton</span></span><span class="badge soon">Coming soon</span></button></li>
@@ -64,7 +87,9 @@
 <li><button class="row soon-btn" type="button" data-name="Tests of this chapter"><span class="ic num">10</span><span class="t">All the World&#x27;s a Stage (Poem)<span class="sub">William Shakespeare</span></span><span class="badge soon">Coming soon</span></button></li>
 <li><button class="row soon-btn" type="button" data-name="Tests of this chapter"><span class="ic num">11</span><span class="t">A Letter to God<span class="sub">Gregorio López y Fuentes</span></span><span class="badge soon">Coming soon</span></button></li>
 <li><button class="row soon-btn" type="button" data-name="Tests of this chapter"><span class="ic num">12</span><span class="t">A Visit to the Swat Valley<span class="sub">H. P. Stewart</span></span><span class="badge soon">Coming soon</span></button></li>
-        </ul>
+            </ul>
+          </div>
+        </div>
       </div>
 
       <button class="paper paper-b" type="button" aria-expanded="false" aria-controls="panelB">
@@ -102,6 +127,6 @@
     </div>
   </footer>
   <script src="site.js?v=2"></script>
-  <script src="class-page.js"></script>
+  <script src="class-page.js?v=2"></script>
 </body>
 </html>
