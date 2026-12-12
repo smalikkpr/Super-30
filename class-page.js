@@ -1,5 +1,5 @@
-// Class page actions: open/close Paper A and Paper B, and the "coming soon" message.
-document.querySelectorAll(".paper").forEach(function (btn) {
+// Class page actions: open/close Paper A and Paper B (and the two parts inside Paper A), and the "coming soon" message.
+document.querySelectorAll(".paper, .sub-btn").forEach(function (btn) {
   btn.addEventListener("click", function () {
     const panel = document.getElementById(btn.getAttribute("aria-controls"));
     const open = panel.classList.toggle("open");

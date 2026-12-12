@@ -139,3 +139,11 @@ h1, h2 { font-family: "Fraunces", Georgia, serif; color: var(--green); line-heig
 /* Score saved / log in note */
 .save-note { text-align: center; font-size: .95rem; color: var(--muted); margin: 6px 0 14px; }
 .save-note a { color: #a0522d; font-weight: 700; }
+/* Chapter tests: board tag, hint, synonym and verb explanations */
+.q-tag { margin: -12px 0 14px; font-size: .85rem; font-style: italic; color: #8b1e1e; }
+.q-hint { margin: -8px 0 16px; font-size: .9rem; color: var(--muted); background: #fff8e1; border-left: 4px solid var(--gold); padding: 6px 10px; border-radius: 6px; }
+.meanings .syn-d { margin: 2px 0 6px; }
+.meanings .syn-also { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
+.meanings .why-en, .meanings .why-not { margin: 8px 0; line-height: 1.55; }
+.meanings .why-not { color: var(--muted); font-size: .95rem; }
+.meanings .why-ur { font-family: "Noto Nastaliq Urdu", serif; text-align: right; font-size: 1.05rem; line-height: 2.2; margin: 4px 0 8px; color: var(--green); }

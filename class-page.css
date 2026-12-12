@@ -46,3 +46,18 @@
 .message { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(92vw, 520px); z-index: 20; padding: 14px 18px; background: var(--green-dark); color: var(--white); border-radius: 10px; font-size: .98rem; line-height: 1.5; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .hidden { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .paper .arrow { transition: none; } }
+
+/* Paper A: two parts (Textbook Solution, Online Tests) */
+.subs { display: grid; gap: 10px; }
+.sub-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border: 2px solid var(--green); border-radius: 12px; background: var(--white); color: var(--green); cursor: pointer; text-align: left; font-family: inherit; min-height: 64px; }
+.sub-btn:hover { background: var(--cream); }
+.sub-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.sub-btn .sic { flex: none; font-size: 1.5rem; }
+.sub-btn .st { flex: 1; min-width: 0; }
+.sub-btn .sn { display: block; font-weight: 700; font-size: 1.08rem; }
+.sub-btn .sd { display: block; font-size: .86rem; color: var(--muted); }
+.sub-btn .arrow { flex: none; transition: transform .2s; }
+.sub-btn[aria-expanded="true"] { background: var(--green); color: var(--white); }
+.sub-btn[aria-expanded="true"] .sd { color: #d6e6dd; }
+.sub-btn[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+.sub-panel { box-shadow: none; padding: 4px 0 6px; margin-top: -2px; }

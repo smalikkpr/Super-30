@@ -125,6 +125,12 @@ function showQuestion() {
   q.className = "question" + (item.urduQ ? " urdu" : "") + (cat.urdu ? " passage" : "");
   q.classList.toggle("hidden", item.q === "");
 
+  // Board-paper tag and a small hint under the question (chapter tests)
+  let extra = el("qExtra");
+  if (!extra) { extra = document.createElement("div"); extra.id = "qExtra"; q.after(extra); }
+  extra.innerHTML = (item.tag ? '<p class="q-tag">\u25B8 Came in board paper: ' + esc(item.tag) + "</p>" : "") +
+                    (item.hint ? '<p class="q-hint">' + esc(item.hint) + "</p>" : "");
+
   const box = el("options");
   box.innerHTML = "";
   item.options.forEach(function (text, i) {
@@ -178,6 +184,8 @@ function meaningsBox() {
 function showMeanings(item) {
   const box = meaningsBox();
   if (item.idm) { showIdiom(box, item.idm); return; }
+  if (item.syn) { showSyn(box, item.syn); return; }
+  if (item.why) { showWhy(box, item.why); return; }
   if (!item.m) return;
   let html = item.m.map(function (x) {
     return '<div class="pair' + (x.ok ? " ok" : "") + '"><span class="w">' + x.w + "</span>" +
@@ -199,6 +207,23 @@ function showMeanings(item) {
     btn.setAttribute("aria-expanded", open);
     btn.textContent = open ? "Hide example sentences ▴" : "See more example sentences ▾";
   });
+  box.classList.remove("hidden");
+}
+
+// Synonyms: the word, its Urdu and English meaning, and 3 more synonyms
+function showSyn(box, d) {
+  box.innerHTML = '<div class="pair ok"><span class="w">' + esc(d.w) + "</span>" +
+    (d.ur ? '<span class="ur" lang="ur">' + esc(d.ur) + "</span>" : "") + "</div>" +
+    (d.d ? '<p class="syn-d">' + esc(d.d) + "</p>" : "") +
+    (d.also ? '<p class="syn-also"><b>More synonyms:</b> ' + esc(d.also) + "</p>" : "");
+  box.classList.remove("hidden");
+}
+
+// Verbs: the rule, why the other options are wrong, and an Urdu line
+function showWhy(box, d) {
+  box.innerHTML = (d.en ? '<p class="why-en"><b>Why:</b> ' + esc(d.en) + "</p>" : "") +
+    (d.not ? '<p class="why-not"><b>Why not the others:</b> ' + esc(d.not) + "</p>" : "") +
+    (d.ur ? '<p class="why-ur" lang="ur" dir="rtl">' + esc(d.ur) + "</p>" : "");
   box.classList.remove("hidden");
 }
 
