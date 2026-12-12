@@ -83,7 +83,7 @@ function openCategory(c) {
     const a = document.createElement("a");
     a.className = "card-btn locked";
     a.href = UNIT.lockedLink || "account.php";
-    a.innerHTML = '<span class="name">🔒 Test ' + (c.tests.length + k + 1) + "</span>" +
+    a.innerHTML = '<span class="name">🔒 ' + testName(c, c.tests.length + k) + "</span>" +
                   '<span class="info">' + (UNIT.lockedInfo || "Access code needed") + "</span>";
     list.appendChild(a);
   }
