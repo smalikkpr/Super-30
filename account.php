@@ -198,7 +198,8 @@ if ($last) {
   <?php endif; ?>
 
   <?php if ($show): ?>
-    <h2>My Progress</h2>
+    <?php $isTeacher = ($me['role'] ?? 'student') === 'teacher'; ?>
+    <h2><?= $isTeacher ? 'Tests You Have Checked' : 'My Progress' ?></h2>
     <?php foreach ($show as $k => $u):
       $p = $prog[$k]['tests'] ?? [];
       $done = count($p);
@@ -216,8 +217,8 @@ if ($last) {
         </div>
         <div class="prog-bar"><i style="width: <?= round($barPc) ?>%"></i></div>
         <div class="prog-stats">
-          <span>Done: <b><?= $done ?> / <?= $u['tests'] ?></b> <?= e($word) ?></span>
-          <?php if ($u['score']): ?>
+          <span><?= $isTeacher ? 'Checked' : 'Done' ?>: <b><?= $done ?> / <?= $u['tests'] ?></b> <?= e($word) ?></span>
+          <?php if ($u['score'] && !$isTeacher): ?>
             <span>Score: <b><?= $scorePc === null ? '—' : $scorePc . '%' ?></b></span>
             <?php if ($upPc > 0): ?><span class="up">↑ <?= $upPc ?>% improved</span><?php endif; ?>
           <?php endif; ?>
@@ -225,7 +226,9 @@ if ($last) {
       </div>
     <?php endforeach; ?>
     <?php if (!$rows): ?>
-      <p class="account-note">You have not done any test yet. Start with the first test. Your scores will show here.</p>
+      <p class="account-note"><?= $isTeacher
+        ? 'Open any test to check it. The tests you check will show here.'
+        : 'You have not done any test yet. Start with the first test. Your scores will show here.' ?></p>
     <?php endif; ?>
   <?php endif; ?>
 
