@@ -20,7 +20,19 @@ let score = 0;
 
 function show(id) {
   screens.forEach(function (s) { el(s).classList.toggle("hidden", s !== id); });
+  // Feedback box (Paper B pages): only under the lists, not during a test
+  const fb = el("comments");
+  if (fb) fb.classList.toggle("hidden", id === "quizScreen" || id === "resultScreen");
   window.scrollTo(0, 0);
+}
+
+// Where is the Comment/Feedback box for this test?
+// Same page (Paper B), or the chapter notes / additional list page.
+function feedbackLink() {
+  if (el("comments")) return "#comments";
+  const page = location.pathname.split("/").pop();
+  if (/unit\d+-tests\.html$/.test(page)) return page.replace("-tests.html", "-notes.html#comments");
+  return page.replace("-tests.html", ".html#comments");
 }
 
 // Make text safe, then turn *word* into a bold, underlined word
@@ -302,6 +314,21 @@ function showResult() {
     p >= 0.5 ? "Good effort. Read the chapter again and try once more." :
                "Read the chapter carefully and try again. You can do it.";
   el("nextTestBtn").classList.toggle("hidden", testNo + 1 >= cat.tests.length);
+  let fbl = el("fbLink");
+  if (!fbl) {
+    fbl = document.createElement("p");
+    fbl.id = "fbLink";
+    fbl.className = "save-note";
+    el("resultScreen").appendChild(fbl);
+    fbl.addEventListener("click", function (e) {
+      const a = e.target.closest("a");
+      if (!a || a.getAttribute("href") !== "#comments") return;
+      e.preventDefault();
+      openCategory(cat);
+      el("comments").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  fbl.innerHTML = 'Care to share your experience or feedback? <a href="' + feedbackLink() + '">Click here</a>';
   show("resultScreen");
   saveScore(cat, testNo, score, questions.length);
 }

@@ -223,6 +223,15 @@ if ($isAdmin) {
 
 <?php else: ?>
 
+  <?php
+    $fbNew = null;
+    try { $fbNew = (int) $pdo->query("SELECT COUNT(*) FROM feedback WHERE status = 'new'")->fetchColumn(); } catch (Exception $x) {}
+  ?>
+  <p class="account-ok" style="font-size:17px;">
+    <a href="admin-feedback.php"><b>💬 Comments / Feedback</b></a>
+    <?= $fbNew === null ? ' — run feedback.sql in phpMyAdmin first.' : ' — ' . $fbNew . ' new' ?>
+  </p>
+
   <?php if ($made): ?>
     <h2>New codes (copy these)</h2>
     <textarea class="code-list" readonly rows="<?= min(count($made), 12) ?>"><?= e(implode("\n", $made)) ?></textarea>

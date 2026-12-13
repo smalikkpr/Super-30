@@ -75,6 +75,16 @@
     </div>
   </section>
 
+  <!-- ===================== REVIEW BOARD (shows only when it has names) ===================== -->
+  <section id="review-board" hidden>
+    <div class="container">
+      <span class="tag">Thank You</span>
+      <h2 class="section-title">Our Review Board</h2>
+      <p class="section-intro">These students and teachers found mistakes or gave useful advice. We have corrected the material with their help. Thank you!</p>
+      <div class="grid" id="boardList"></div>
+    </div>
+  </section>
+
   <!-- ===================== FOOTER (the same on every page) ===================== -->
   <footer>
     <div class="container">
@@ -87,6 +97,20 @@
 
   <!-- The menu script, shared by every page -->
   <script src="site.js?v=2"></script>
+  <script>
+    // Review Board names (from approved feedback)
+    fetch("feedback.php?board=1").then(function (r) { return r.json(); }).then(function (d) {
+      var list = (d && d.board) || [];
+      if (!list.length) return;
+      var esc = function (t) { var x = document.createElement("span"); x.textContent = t || ""; return x.innerHTML; };
+      document.getElementById("boardList").innerHTML = list.map(function (p) {
+        var where = [p.college, p.city].filter(Boolean).join(", ");
+        return '<div class="card"><h3>' + esc(p.name) + (p.role === "teacher" ? ' <small>(Teacher)</small>' : '') + '</h3><p>' + esc(where) + '</p></div>';
+      }).join("");
+      document.getElementById("review-board").hidden = false;
+    }).catch(function () {});
+  </script>
+
 
 </body>
 </html>
