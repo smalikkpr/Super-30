@@ -88,4 +88,18 @@ return [
         'link'  => 'english12-unit1-tests.html#corr-',
         'score' => true,
     ],
+    'c11-eng-pw-add/pairs' => [
+        'name'  => 'Additional Pair of Words',
+        'class' => '11',
+        'tests' => 5,
+        'link'  => 'english11-pair-of-words-additional-tests.html#pairs-',
+        'score' => true,
+    ],
+    'c12-eng-idioms-add/idioms' => [
+        'name'  => 'Additional Idioms',
+        'class' => '12',
+        'tests' => 5,
+        'link'  => 'english12-idioms-additional-tests.html#idioms-',
+        'score' => true,
+    ],
 ];
