@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 11 · 1st Year — پرچہ حل کرنے کا طریقہ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"><style>
+:root{--ink:#1d2433;--muted:#5b6478;--navy:#173b6c;--navy2:#21508f;--accent:#c8452b;--paper:#fffdf7;--line:#d9dee8;--rule:#c9d6ea;--margin:#e3a0a0;--bg:#f3f5f9;--ok:#1f7a4d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;font-size:17px;line-height:2.25}
+span.en.nw{white-space:nowrap}
+.en{font-family:'Source Serif 4',Georgia,serif;direction:ltr;unicode-bidi:isolate;line-height:1.5}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:38px 20px 46px;text-align:center}
+header .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:2px 18px;font-size:15px}
+header h1{margin:14px 0 8px;font-size:36px;line-height:1.3}
+header p{margin:0;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.04)}
+nav .in{direction:ltr;font-family:'Source Serif 4',Georgia,serif;line-height:2.6;max-width:980px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:6px 12px;white-space:nowrap}
+nav a{color:var(--navy);text-decoration:none;padding:0 12px;border-radius:20px;font-size:15px}
+nav a:hover{background:#eaf0f9}
+main{max-width:980px;margin:auto;padding:22px 14px 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px 22px;margin:22px 0;scroll-margin-top:60px}
+h2{direction:ltr;text-align:left;font-family:'Source Serif 4',Georgia,serif;line-height:1.4;color:var(--navy);font-size:25px;margin:0 0 6px;border-bottom:3px solid #e6ecf5;padding-bottom:4px}
+h3{direction:ltr;text-align:left;font-family:'Source Serif 4',Georgia,serif;line-height:1.4;color:var(--navy2);font-size:20px;margin:18px 0 4px}
+.steps{list-style:none;padding:0;margin:8px 0;counter-reset:s}
+.steps li{position:relative;padding:4px 48px 4px 0;margin:6px 0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;right:0;top:10px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-family:Arial,sans-serif;font-size:15px;line-height:32px;text-align:center}
+.tip{background:#fff6e6;border-right:5px solid #e29a1a;border-radius:8px;padding:6px 14px;margin:12px 0}
+.warn{background:#fdeeee;border-right:5px solid var(--accent);border-radius:8px;padding:6px 14px;margin:12px 0}
+.tip b,.warn b{color:#7a4a00}.warn b{color:var(--accent)}
+table.map{width:100%;min-width:680px;border-collapse:collapse;margin:10px 0;font-size:16px}
+table.map th{font-family:'Source Serif 4',Georgia,serif;line-height:1.8;background:var(--navy);color:#fff;padding:4px 8px;font-weight:normal}
+table.map td{border-bottom:1px solid var(--line);padding:4px 8px;vertical-align:middle}
+table.map tr.sec td{background:#eef3fa;color:var(--navy);font-weight:bold;text-align:center}
+table.map td.c{text-align:center}
+.wrap{overflow-x:auto}
+/* sample answer sheet */
+.sheet{direction:ltr;background:var(--paper);border:1px solid #e2dccb;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.06);margin:14px auto;max-width:640px;padding:18px 18px 18px 70px;position:relative;font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.55;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);background-color:var(--paper)}
+.sheet::before{content:"";position:absolute;left:56px;top:0;bottom:0;width:2px;background:var(--margin)}
+.sheet .cap{position:absolute;top:-13px;right:14px;background:var(--navy);color:#fff;font-family:'Source Serif 4',Georgia,serif;font-size:13px;line-height:26px;padding:0 12px;border-radius:14px;direction:ltr}
+.sheet .r{min-height:32px;line-height:32px;position:relative}
+.sheet .ctr{text-align:center}
+.sheet .b{font-weight:700}
+.sheet .u{text-decoration:underline}
+.sheet .i{font-style:italic}
+.sheet .num{position:absolute;left:-60px;width:50px;text-align:center;font-weight:700;color:#8a1f1f}
+.sheet .ind{padding-left:28px}
+.sheet .right{padding-left:55%}
+.sheet .w{display:block;height:32px;position:relative}
+.sheet .w::after{content:"";position:absolute;left:0;right:6%;top:27px;border-top:2px dotted #9aa6b8}
+.sheet .w.s::after{right:35%}
+.sheet .w.p::after{left:110px}
+.sheet .w.p::before{content:"";position:absolute;left:90px;top:20px;width:12px;height:12px;border-radius:50%;background:#e0262b;box-shadow:0 0 0 3px rgba(224,38,43,.18)}
+.sheet .w.p.sl::after{right:35%}
+.sheet .pr{display:flex}.sheet .pr .kw{flex:0 0 130px;font-weight:700}.sheet .pr .tx{flex:1}
+.sheet .idi{padding-left:110px}
+.sheet .idi::before{content:"";position:absolute;left:90px;top:10px;width:12px;height:12px;border-radius:50%;background:#e0262b;box-shadow:0 0 0 3px rgba(224,38,43,.18)}
+.sheet .w.ci::after{left:110px;right:35%}
+.sheet .gap span.g{color:var(--ok);border-color:var(--ok)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e0262b;vertical-align:middle;margin:0 4px}
+.sheet .gap{height:32px;position:relative}
+.sheet .gap span,.sheet .note{position:absolute;right:0;top:4px;font-family:'Noto Nastaliq Urdu',serif;direction:rtl;font-size:12px;line-height:22px;color:var(--accent);background:#fff;border:1px dashed var(--accent);border-radius:12px;padding:0 10px}
+.sheet .note{position:static;display:inline-block;margin-left:10px;color:var(--ok);border-color:var(--ok)}
+.bubbles{display:flex;gap:10px;justify-content:center;direction:ltr;margin:6px 0 4px;font-family:Arial,sans-serif}
+.bubbles span{width:34px;height:34px;border:2px solid #333;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.bubbles span.f{background:#222;color:#222}
+.bubbles .lab{border:none;width:auto;font-weight:bold}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.sheet .idi{padding-left:70px}.sheet .idi::before{left:50px}.sheet .w.ci::after{left:70px}.sheet .pr .kw{flex-basis:95px}nav{position:static}nav .in{flex-wrap:wrap;justify-content:center;white-space:normal;overflow:visible;gap:6px;padding:10px}nav a{background:#eef3fa;border:1px solid #d5e0f0;line-height:2.2;padding:0 12px}.sheet .w.p::after{left:70px}.sheet .w.p::before{left:50px}.two{grid-template-columns:1fr}header h1{font-size:26px}.sheet{padding-left:56px;font-size:14px}.sheet::before{left:44px}.sheet .num{left:-52px;width:40px}section{padding:14px}}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px}
+@media print{nav{display:none}body{background:#fff}section{break-inside:avoid-page;border:none}.sheet{box-shadow:none}}
+.topbar{direction:ltr;background:#0f4d3a;font-family:Arial,sans-serif;line-height:1.4;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.topbar a{color:#fff;text-decoration:none;font-size:15px}.topbar b{color:#d9a441}
+.mp{display:flex;gap:10px;flex-wrap:wrap;direction:ltr;justify-content:center;margin:10px 0}.mp a{font-family:Arial,sans-serif;line-height:1.4;text-decoration:none;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:15px}.mp a.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+</style></head>
+<body>
+<div class="topbar"><a href="english11.html">← English-I page</a><a href="index.html"><b>Super-30</b></a></div>
+<header><span class="badge"><span class="en nw">English 11 · 1st Year</span></span><h1 class="en">How to Attempt the English Paper</h1>
+<p>فرسٹ ایئر (انٹر پارٹ ون) کے طلبہ کے لیے آسان ہدایات اور نمونے</p></header>
+<nav><div class="in"><a href="#model">Model Paper</a><a href="#map">Paper Pattern</a><a href="#general">General Instructions</a><a href="#short">Short Questions</a><a href="#letter">Letter / Application</a><a href="#story">Moral Story</a><a href="#stanza">Stanza</a><a href="#punct">Punctuation</a><a href="#pairs">Pair of Words</a><a href="#trans">Translation</a><a href="#essay">Essay</a></div></nav>
+<main>
+<section id="model"><h2>Model Paper</h2>
+<p>یہ پنجاب کریکولم اتھارٹی (PECTAA) کا ماڈل پیپر ہے۔ پہلے اسے خود حل کرنے کی کوشش کریں، پھر نیچے دی گئی ہدایات کے مطابق اپنا پرچہ جانچیں۔</p>
+<div class="mp"><a href="english11-model-paper.pdf" target="_blank">📄 Model Paper (PDF)</a><a class="ghost" href="english11-syllabus.pdf" target="_blank">📋 Notification &amp; Pairing Scheme (PDF)</a></div>
+</section>
+<section id="map"><h2>Paper Pattern</h2>
+<p>پہلے یہ دیکھ لیں کہ پرچے میں کون سا سوال کس قسم کا ہے۔ <b>سوال کی نوعیت</b> والا کالم وہی ہے جو آپ نے سوال نمبر کے نیچے بریکٹ میں لکھنا ہے۔</p>
+<div class="wrap"><table class="map"><tr class="en"><th>Question</th><th>Nature of Question</th><th>What to Do</th><th>Marks</th></tr><tr><td class="c"><span class="en nw">Q. 1</span></td><td><span class="en nw">Objective (MCQs)</span></td><td>20 معروضی سوالات کے دائرے بھریں (وقت: 30 منٹ)</td><td class="c"><span class="en nw">20</span></td></tr><tr class="sec"><td colspan="4"><span class="en nw">SECTION – I</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 2</span></td><td><span class="en nw">Questions/Answers: PROSE</span></td><td>10 میں سے کوئی 7 مختصر سوالات</td><td class="c"><span class="en nw">14</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 3</span></td><td><span class="en nw">Questions/Answers: POETRY</span></td><td>8 میں سے کوئی 5 مختصر سوالات</td><td class="c"><span class="en nw">10</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 4</span></td><td><span class="en nw">Questions/Answers: PLAY</span></td><td>5 میں سے کوئی 3 مختصر سوالات</td><td class="c"><span class="en nw">6</span></td></tr><tr class="sec"><td colspan="4"><span class="en nw">SECTION – II</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 5</span></td><td><span class="en nw">Letter / Application</span></td><td>خط یا درخواست (صرف ایک)</td><td class="c"><span class="en nw">10</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 6</span></td><td><span class="en nw">Moral Story</span></td><td>دو میں سے ایک کہانی</td><td class="c"><span class="en nw">10</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 7 (a)</span></td><td><span class="en nw">Explanation of the Given Stanza</span></td><td>بند کی تشریح</td><td class="c"><span class="en nw">5</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 7 (b)</span></td><td><span class="en nw">Punctuation</span></td><td>عبارت پر اوقاف لگائیں</td><td class="c"><span class="en nw">5</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 7 (c)</span></td><td><span class="en nw">Pair of Words</span></td><td>8 میں سے کوئی 5 جوڑے جملوں میں</td><td class="c"><span class="en nw">5</span></td></tr><tr><td class="c"><span class="en nw">Q. No. 8</span></td><td><span class="en nw">Translation</span></td><td>انگریزی عبارت کا اردو ترجمہ (انگلش میڈیم طلبہ ترجمے کی جگہ مضمون لکھ سکتے ہیں)</td><td class="c"><span class="en nw">15</span></td></tr></table></div>
+</section>
+
+<section id="general"><h2>General Instructions</h2>
+<p>پرچہ شروع کرنے سے پہلے یہ باتیں اچھی طرح ذہن میں بٹھا لیں۔ یہ اصول پورے پرچے پر لاگو ہوتے ہیں۔</p>
+<ol class="steps"><li><b>سیکشن کا نام سب سے پہلے:</b> انشائیہ حصہ شروع کرتے ہی صفحے کے بالکل درمیان <span class="en nw">SECTION – I</span> لکھیں۔ اس کے بعد ایک دو لائنیں چھوڑ دیں۔ سیکشن دوم شروع ہو تو نئے صفحے پر <span class="en nw">SECTION – II</span> لکھیں۔</li><li><b>ہر سوال نیا صفحہ:</b> ہر سوال نئے صفحے سے شروع کریں، چاہے پچھلے صفحے پر جگہ بچی ہو۔</li><li><b>سوال نمبر درمیان میں:</b> صفحے کے درمیان سوال نمبر لکھیں، جیسے <span class="en nw">Q. No. 2</span>۔ اس کے بالکل نیچے بریکٹ میں سوال کی نوعیت لکھیں، جیسے <span class="en nw">(Questions/Answers: PROSE)</span>۔ مختصر سوالات تین مختلف حصوں سے آتے ہیں، اس لیے نوعیت لکھنا ضروری ہے تاکہ ممتحن کو فوراً پتا چل جائے۔</li><li><b>جزو کا نمبر حاشیے سے باہر:</b> ہر جزو کا نمبر (<span class="en nw">i, ii, iii</span>) صفحے کے بائیں جانب حاشیے کی لائن سے <u>باہر</u> لکھیں۔</li><li><b>سوال ضرور لکھیں:</b> ہر جزو کا سوال (سٹیٹمنٹ) پہلے لکھیں، پھر اس کا جواب لکھیں۔</li><li><b>جواب کے بعد ایک لائن خالی:</b> ہر جواب کے بعد ایک لائن خالی چھوڑ دیں، تاکہ ہر سوال اور جواب الگ الگ صاف نظر آئے۔</li><li><b>پیراگراف کا آغاز:</b> خط، درخواست، کہانی، مضمون، بند کی تشریح اور نظم کے تنقیدی جائزے میں ہر پیراگراف کی پہلی لائن شروع میں تقریباً <b>ڈیڑھ انچ</b> جگہ چھوڑ کر لکھیں۔ نمونے میں <span class="dot"></span> سرخ نقطہ وہ جگہ دکھاتا ہے جہاں سے لکھنا شروع کرنا ہے۔ باقی لائنیں حاشیے کی لکیر کے ساتھ سے لکھیں۔</li><li><b>جتنے کہے گئے، اتنے کریں:</b> جتنے اجزا حل کرنے کو کہا گیا ہو، اتنے ہی حل کریں۔ پرچہ ملتے ہی وہ اجزا چن لیں جو آپ کو اچھی طرح آتے ہیں۔</li></ol>
+<h3>Objective Part: How to Fill the Bubbles</h3>
+<p>ہر سوال کے چار جواب (<span class="en nw">A, B, C, D</span>) ہوتے ہیں۔ درست جواب والا دائرہ مارکر یا پین سے <b>پورا</b> بھریں۔</p>
+<div class="two">
+ <div><p style="text-align:center;margin:0;color:var(--ok)">✔ درست طریقہ</p><div class="bubbles"><span class="lab">1.</span><span>A</span><span class="f">B</span><span>C</span><span>D</span></div></div>
+ <div><p style="text-align:center;margin:0;color:var(--accent)">✘ غلط طریقہ: دو دائرے بھرنا</p><div class="bubbles"><span class="lab">1.</span><span class="f">A</span><span class="f">B</span><span>C</span><span>D</span></div></div>
+</div>
+<div class="warn"><b>توجہ:</b> دائرہ کاٹنے یا ایک سے زیادہ دائرے بھرنے پر اس سوال کا نمبر صفر ہو جائے گا۔ اس لیے سوچ کر صرف ایک دائرہ بھریں۔</div>
+</section>
+<section id="short"><h2>Short Questions</h2>
+<p>سیکشن اول کے پہلے صفحے کا نمونہ دیکھیں۔ سرخ لکیر حاشیہ ہے۔ جزو کا نمبر اس لکیر سے باہر بائیں طرف ہے۔</p>
+<div class="sheet"><span class="cap">Sample: First Page of Section I</span><div class="r ctr b u">SECTION – I</div><div class="gap"><span>ایک دو لائنیں چھوڑ دیں</span></div><div class="r ctr b">Q. No. 2</div><div class="r ctr b i">(Questions/Answers: PROSE)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r b"><span class="num">i.</span>What was the charter of Madinah?</div><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r b"><span class="num">ii.</span>Write the next question here.</div><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div></div>
+<ol class="steps"><li>سوال کا جواب 3 سے 5 لائنوں میں لکھیں۔ نہ بہت چھوٹا، نہ بہت لمبا۔</li><li>جواب سوال کے الفاظ سے شروع کریں۔ اس سے جواب صاف اور مکمل لگتا ہے۔</li><li>سادہ اور چھوٹے جملے لکھیں۔ گرامر اور سپیلنگ کا خیال رکھیں۔</li></ol>
+<p>باقی مختصر سوالات بھی اسی طرح <b>نئے صفحے</b> سے شروع کریں:</p>
+<ul><li><span class="en">Q. No. 3 &nbsp;(Questions/Answers: POETRY)</span></li><li><span class="en">Q. No. 4 &nbsp;(Questions/Answers: PLAY)</span></li></ul>
+</section>
+<section id="letter"><h2>Letter and Application</h2>
+<p>پرچے میں خط اور درخواست دونوں دیے ہوتے ہیں، مگر آپ نے <b>صرف ایک</b> لکھنا ہے۔</p>
+<h3>How to Write a Letter</h3>
+<ol class="steps"><li>بائیں طرف اوپر <span class="en nw">Examination Hall,</span> پھر <span class="en nw">A. B. C. (City).</span> اور پھر تاریخ لکھیں۔</li><li>ایک لائن چھوڑ کر جسے خط لکھ رہے ہیں اسے مخاطب کریں، جیسے <span class="en nw">Dear Father,</span></li><li>خط دو پیراگراف میں لکھیں۔ پہلے پیراگراف میں حال احوال اور اصل بات، دوسرے میں تفصیل اور درخواست۔ دونوں کے بیچ ایک لائن خالی چھوڑیں۔</li><li>آخر میں دائیں جانب <span class="en nw">Yours lovingly,</span> اور اس کے نیچے <span class="en nw">X.Y.Z</span> لکھیں۔</li></ol>
+<div class="tip"><b>پیراگراف کا آغاز:</b> ہر پیراگراف کی پہلی لائن شروع میں تقریباً <b>ڈیڑھ انچ</b> جگہ چھوڑ کر لکھیں۔ نمونے میں <span class="dot"></span> سرخ نقطہ وہ جگہ دکھاتا ہے جہاں سے لکھنا شروع کرنا ہے۔ باقی لائنیں حاشیے کی لکیر کے ساتھ سے لکھیں۔</div>
+<div class="sheet"><span class="cap">Sample: Letter</span><div class="r ctr b">Q. No. 5</div><div class="r ctr b i">(Letter)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r ">Examination Hall,</div><div class="r ">A. B. C. (City).</div><div class="r ">May 15, 2027</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r b">Dear Father,</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r right">Yours lovingly,</div><div class="r right ind">X.Y.Z</div></div>
+<h3>How to Write an Application</h3>
+<ol class="steps"><li>سب سے اوپر <span class="en nw">The Principal,</span> پھر ادارے کا نام اور <span class="en nw">A. B. C. (City).</span> لکھیں۔</li><li>ایک لائن چھوڑ کر <span class="en nw">Subject:</span> لکھیں اور درخواست کا موضوع لکھیں۔</li><li>ایک لائن چھوڑ کر <span class="en nw">Respected Sir/Madam,</span> لکھیں۔</li><li>درخواست دو پیراگراف میں لکھیں اور بیچ میں ایک لائن خالی چھوڑیں۔</li><li>آخری لائن میں بائیں طرف <span class="en nw">Dated:</span> کے ساتھ تاریخ اور دائیں طرف <span class="en nw">Yours obediently,</span> لکھیں۔ نیچے <span class="en nw">X.Y.Z</span> لکھیں۔</li></ol>
+<div class="tip"><b>پیراگراف کا آغاز:</b> ہر پیراگراف کی پہلی لائن شروع میں تقریباً <b>ڈیڑھ انچ</b> جگہ چھوڑ کر لکھیں۔ نمونے میں <span class="dot"></span> سرخ نقطہ وہ جگہ دکھاتا ہے جہاں سے لکھنا شروع کرنا ہے۔ باقی لائنیں حاشیے کی لکیر کے ساتھ سے لکھیں۔</div>
+<div class="sheet"><span class="cap">Sample: Application</span><div class="r ctr b">Q. No. 5</div><div class="r ctr b i">(Application)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r ">The Principal,</div><div class="r ">Govt. College</div><div class="r ">A. B. C. (City).</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r "><b>Subject:</b> <span class="u">Application for Sick Leave</span></div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r ">Respected Sir/Madam,</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r ">Dated: May 15, 2027.<span style="position:absolute;left:55%">Yours obediently,</span></div><div class="r right ind">X.Y.Z</div></div>
+<div class="warn"><b>توجہ:</b> خط یا درخواست میں اپنا اصل نام، رول نمبر یا شہر ہرگز نہ لکھیں۔ ان کی جگہ <span class="en nw">A. B. C.</span> اور <span class="en nw">X.Y.Z</span> لکھیں۔</div>
+</section>
+<section id="story"><h2>Moral Story</h2>
+<p>دیے گئے دو اخلاقی اسباق میں سے <b>ایک</b> پر کہانی لکھیں۔ کہانی کے چار حصے ہوتے ہیں:</p>
+<ol class="steps"><li><b><span class="en nw">Title:</span></b>&nbsp; کہانی کا عنوان، یعنی وہی اخلاقی سبق جو پرچے میں دیا گیا ہے۔</li><li><b><span class="en nw">Introduction:</span></b>&nbsp; دو تین لائنوں میں بتائیں کہ یہ کہانی کس سبق کے بارے میں ہے۔</li><li><b><span class="en nw">Story:</span></b>&nbsp; اصل کہانی۔ اسے چند چھوٹے پیراگراف میں لکھیں۔</li><li><b><span class="en nw">Moral:</span></b>&nbsp; <span class="en nw">It is true that,</span> لکھ کر نیچے تین اخلاقی سبق نمبر وار لکھیں۔</li></ol>
+<div class="tip"><b>یاد رکھیں:</b> کہانی ہمیشہ ماضی (<span class="en nw">Past Tense</span>) میں لکھیں، جیسے <span class="en nw">Once there lived a farmer…</span></div>
+<div class="tip"><b>پیراگراف کا آغاز:</b> ہر پیراگراف کی پہلی لائن شروع میں تقریباً <b>ڈیڑھ انچ</b> جگہ چھوڑ کر لکھیں۔ نمونے میں <span class="dot"></span> سرخ نقطہ وہ جگہ دکھاتا ہے جہاں سے لکھنا شروع کرنا ہے۔ باقی لائنیں حاشیے کی لکیر کے ساتھ سے لکھیں۔</div>
+<div class="sheet"><span class="cap">Sample: Moral Story</span><div class="r ctr b">Q. No. 6</div><div class="r ctr b i">(Moral Story)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r b u">Title:</div><div class="r ctr b">All that Glitters is not Gold</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r b u">Introduction:</div><span class="w p"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r b u">Story:</div><span class="w p"></span><span class="w"></span><span class="w s"></span><span class="w p"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r "><b class="u">Moral:</b> It is true that,</div><div class="r ind">i.&nbsp; Moral 1</div><div class="r ind">ii.&nbsp; Moral 2</div><div class="r ind">iii. Moral 3</div></div>
+</section>
+<section id="stanza"><h2>Explanation of the Stanza</h2>
+<ol class="steps"><li><b><span class="en nw">Reference:</span></b>&nbsp; نظم کا نام اور شاعر کا نام لکھیں۔ مثلاً: <span class="en">These lines have been taken from the poem “The Echoing Green” written by William Blake.</span></li><li><b><span class="en nw">Context:</span></b>&nbsp; پوری نظم کس بارے میں ہے، یہ دو تین جملوں میں لکھیں۔</li><li><b><span class="en nw">Explanation:</span></b>&nbsp; دیے گئے بند کا مطلب اپنے آسان الفاظ میں تفصیل سے لکھیں۔ شاعر کا پیغام بھی بتائیں۔</li></ol>
+<div class="tip"><b>پیراگراف کا آغاز:</b> ہر پیراگراف کی پہلی لائن شروع میں تقریباً <b>ڈیڑھ انچ</b> جگہ چھوڑ کر لکھیں۔ نمونے میں <span class="dot"></span> سرخ نقطہ وہ جگہ دکھاتا ہے جہاں سے لکھنا شروع کرنا ہے۔ باقی لائنیں حاشیے کی لکیر کے ساتھ سے لکھیں۔</div>
+<div class="sheet"><span class="cap">Sample: Explanation of the Stanza</span><div class="r ctr b">Q. No. 7 (a)</div><div class="r ctr b i">(Explanation of the Given Stanza)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r b u">Reference:</div><span class="w p"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r b u">Context:</div><span class="w p"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r b u">Explanation:</div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="w s"></span></div>
+</section>
+<section id="punct"><h2>Punctuation</h2>
+<ol class="steps"><li>دی گئی عبارت کو پوری طرح دوبارہ صاف صاف لکھیں۔</li><li>ہر جملے کا پہلا لفظ اور ہر نام بڑے حرف (<span class="en nw">Capital Letter</span>) سے شروع کریں۔</li><li>جملہ ختم ہو تو فل سٹاپ (<span class="en nw">.</span>) لگائیں۔ سوال ہو تو سوالیہ نشان (<span class="en nw">?</span>) لگائیں۔</li><li>جہاں رکنا ہو وہاں کومہ (<span class="en nw">,</span>) لگائیں۔ کسی کی اصل بات ہو تو واوین (<span class="en nw">“ ”</span>) لگائیں۔</li></ol>
+<div class="warn"><b>توجہ:</b> عبارت کا کوئی لفظ نہ بدلیں، نہ چھوڑیں اور نہ اپنی طرف سے بڑھائیں۔</div>
+<div class="sheet"><span class="cap">Sample: Punctuation</span><div class="r ctr b">Q. No. 7 (b)</div><div class="r ctr b i">(Punctuation)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r ">Freedom, however, does not mean license. It does not mean that</div><div class="r ">you can now behave just as you please and do what you like,</div><div class="r ">irrespective of the interests of other people or of the State.</div></div>
+</section>
+<section id="pairs"><h2>Pair of Words</h2>
+<ol class="steps"><li>آٹھ جوڑوں میں سے کوئی پانچ چنیں۔</li><li>جوڑے کا نمبر حاشیے سے باہر لکھیں۔ پہلا لفظ لکھ کر اس کا جملہ لکھیں، پھر اگلی لائن میں دوسرا لفظ اور اس کا جملہ۔</li><li>لفظ اور جملے کے درمیان <b>واضح فاصلہ</b> چھوڑیں، تاکہ لفظ الگ نظر آئے۔ سب جملے ایک ہی سیدھ سے شروع کریں۔</li><li>ہر جوڑے کے بعد ایک لائن خالی چھوڑیں۔ باقی جوڑے بھی اسی انداز میں لکھیں۔</li><li>جملہ ایسا بنائیں کہ لفظ کا مطلب صاف سمجھ آئے۔</li></ol>
+<div class="sheet"><span class="cap">Sample</span><div class="r ctr b">Q. No. 7 (c)</div><div class="r ctr b i">(Pair of Words)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r pr"><span class="num">(i)</span><span class="kw">Die:</span><span class="tx">He died last year.</span></div><div class="r pr"><span class="kw">Dye:</span><span class="tx">She dyed her hair.</span></div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r pr"><span class="num">(ii)</span><span class="kw">Waste:</span><span class="tx">Do not waste your time.</span></div><div class="r pr"><span class="kw">Waist:</span><span class="tx">His waist is aching.</span></div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div></div>
+</section>
+<section id="trans"><h2>Translation (English into Urdu)</h2>
+<ol class="steps"><li>پہلے پوری عبارت دو بار غور سے پڑھیں اور اس کا مطلب سمجھیں۔</li><li>پھر ایک ایک جملے کا ترجمہ کریں۔ لفظ بہ لفظ نہیں، بلکہ مطلب کے مطابق آسان اور درست اردو لکھیں۔</li><li>کوئی جملہ یا اہم لفظ نہ چھوڑیں۔</li><li>اردو صاف اور خوش خط لکھیں۔ ہر جملے کے آخر میں ختمہ (۔) لگائیں۔</li></ol>
+<div class="tip"><b>یاد رکھیں:</b> یہ سوال 15 نمبر کا ہے، اس لیے اسے آخر کے لیے جلدی میں نہ چھوڑیں۔</div>
+</section>
+<section id="essay"><h2>Essay</h2>
+<p>یہ سوال صرف <b>انگلش میڈیم اور غیر ملکی</b> طلبہ کے لیے ہے، جو ترجمے کی جگہ مضمون لکھ سکتے ہیں۔</p>
+<ol class="steps"><li>سب سے اوپر درمیان میں مضمون کا عنوان لکھیں۔</li><li><b><span class="en nw">Outline:</span></b>&nbsp; کے نیچے مضمون کے اہم نکات نمبر وار لکھیں (پہلا نکتہ تعارف اور آخری اختتام)۔</li><li>ایک لائن چھوڑ کر درمیان میں <span class="en nw">Essay</span> لکھیں اور پھر مضمون شروع کریں۔</li><li>آؤٹ لائن کے ہر نکتے پر ایک پیراگراف لکھیں۔</li><li>ہر پیراگراف کے بعد ایک لائن چھوڑ کر درمیان میں کوئی مناسب قول یا شعر (Quotation) لکھیں، پھر ایک لائن چھوڑ کر اگلا پیراگراف شروع کریں۔</li><li>مضمون تقریباً 300 سے 400 الفاظ کا ہو۔</li></ol>
+<div class="tip"><b>یاد رکھیں:</b> صرف وہی قول یا شعر لکھیں جو آپ کو صحیح یاد ہو اور جس کے کہنے والے کا نام آپ کو معلوم ہو۔</div>
+<div class="tip"><b>پیراگراف کا آغاز:</b> ہر پیراگراف کی پہلی لائن شروع میں تقریباً <b>ڈیڑھ انچ</b> جگہ چھوڑ کر لکھیں۔ نمونے میں <span class="dot"></span> سرخ نقطہ وہ جگہ دکھاتا ہے جہاں سے لکھنا شروع کرنا ہے۔ باقی لائنیں حاشیے کی لکیر کے ساتھ سے لکھیں۔</div>
+<div class="sheet"><span class="cap">Sample: Essay</span><div class="r ctr b">Q. No. 8</div><div class="r ctr b i">(Essay)</div><div class="gap"><span>ایک لائن چھوڑ کر لکھنا شروع کریں</span></div><div class="r ctr b">My Aim in Life</div><div class="r b u">Outline:</div><div class="r ind">1. Point 1</div><div class="r ind">2. Point 2</div><div class="r ind">3. Point 3</div><div class="r ind">4. Point 4</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r ctr b u">Essay</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r ctr i">“Quotation”</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r ctr i">“Quotation”</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><span class="w p"></span><span class="w"></span><span class="w"></span><span class="w s"></span><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r ctr i">“Quotation”</div><div class="gap"><span>ایک لائن چھوڑ دیں</span></div><div class="r "><span class="note">باقی پیراگراف بھی اسی طرح</span></div></div>
+</section>
+</main>
+<footer>کامیابی محنت سے ملتی ہے۔ پرچہ صاف، ترتیب سے اور وقت پر حل کریں۔</footer>
+</body></html>
