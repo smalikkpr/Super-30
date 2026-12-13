@@ -94,18 +94,12 @@ function link_to($s, $k) { return 'admin-feedback.php?' . http_build_query(['s' 
 <main class="account-box wide">
   <p><a href="admin.php">← Admin</a></p>
   <h1>Feedback</h1>
-  <p><b><?= $newN ?></b> new message(s)<?= $newMistakes ? ', of which <b>' . $newMistakes . '</b> report a mistake' : '' ?>.</p>
+  <p><b><?= $newN ?></b> new comment(s).</p>
   <?php if ($msg): ?><p class="account-ok"><?= e($msg) ?></p><?php endif; ?>
 
   <div class="tabs">
     <?php foreach (['new' => 'New', 'approved' => 'Approved', 'all' => 'All'] as $key => $lab): ?>
       <a class="<?= $s === $key ? 'on' : '' ?>" href="<?= e(link_to($key, $k)) ?>"><?= $lab ?></a>
-    <?php endforeach; ?>
-  </div>
-  <div class="tabs">
-    <a class="<?= $k === '' ? 'on' : '' ?>" href="<?= e(link_to($s, '')) ?>">All kinds</a>
-    <?php foreach ($kinds as $key => $lab): ?>
-      <a class="<?= $k === $key ? 'on' : '' ?>" href="<?= e(link_to($s, $key)) ?>"><?= $lab ?></a>
     <?php endforeach; ?>
   </div>
 
@@ -114,7 +108,6 @@ function link_to($s, $k) { return 'admin-feedback.php?' . http_build_query(['s' 
   <?php foreach ($rows as $r): $p = $pages[$r['page']] ?? [$r['page'], '']; ?>
     <div class="fb <?= e($r['status']) ?>" id="fb<?= (int) $r['id'] ?>">
       <div class="top">
-        <span class="kind <?= e($r['kind']) ?>"><?= e($kinds[$r['kind']]) ?></span>
         <a href="<?= e($p[1]) ?>" target="_blank"><?= e($p[0]) ?></a>
         <span>· <?= e(date('d M Y, H:i', strtotime($r['created_at']))) ?></span>
         <span>· <?= $r['status'] === 'approved' ? 'Shown on page' : 'Waiting' ?></span>
@@ -130,7 +123,7 @@ function link_to($s, $k) { return 'admin-feedback.php?' . http_build_query(['s' 
         <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
         <input type="hidden" name="s" value="<?= e($s) ?>">
         <input type="hidden" name="k" value="<?= e($k) ?>">
-        <textarea name="reply" placeholder="Your reply (optional), e.g. Thank you! We have corrected it."><?= e($r['reply']) ?></textarea>
+        <textarea name="reply" placeholder="Your reply (optional)"><?= e($r['reply']) ?></textarea>
         <div class="acts">
           <?php if ($r['status'] === 'new'): ?>
             <button type="submit" name="action" value="approve">Approve &amp; show</button>

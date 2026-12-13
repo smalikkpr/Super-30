@@ -2,7 +2,7 @@
 // Comment / Feedback box.
 // GET  feedback.php?page=c11-u1  → approved comments of that page + is the visitor logged in?
 // GET  feedback.php?board=1      → names for the Review Board (Home page)
-// POST (JSON) {page, kind, message} → a logged-in student sends feedback (waits for admin approval)
+// POST (JSON) {page, message} → a logged-in student sends feedback (waits for admin approval)
 // POST (JSON) {like: id}            → a logged-in student agrees / un-agrees with an approved comment
 require __DIR__ . '/includes/auth.php';
 header('Content-Type: application/json; charset=utf-8');
@@ -59,13 +59,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $page = $in['page'] ?? '';
-    $kind = $in['kind'] ?? '';
+    $kind = $in['kind'] ?? 'suggestion';   // the box no longer asks for a kind
     $msg  = trim((string) ($in['message'] ?? ''));
 
     if (!isset($pages[$page]) || !in_array($kind, $kinds, true)) {
         out(['error' => 'unknown'], 400);
     }
-    if (mb_strlen($msg) < 5 || mb_strlen($msg) > 1500) {
+    if (mb_strlen($msg) < 2 || mb_strlen($msg) > 1500) {
         out(['error' => 'length'], 400);
     }
     // Not more than 10 messages in one hour by one student
