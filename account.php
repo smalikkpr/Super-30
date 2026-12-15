@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/teacher.php';
 
 $me = current_student($pdo);
 if (!$me) {
@@ -158,6 +159,9 @@ if ($last) {
 <title>My Account | Super-30</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="stylesheet" href="account.css?v=3">
 <style>
+  .paper-card { display: block; background: #d9a441; color: #1d1d1d; border-radius: 12px; padding: 16px 18px; margin: 18px 0; text-decoration: none; }
+  .paper-card b { display: block; font-size: 1.15rem; margin-bottom: 4px; }
+  .paper-card:hover { background: #e6b552; }
   .dash-continue { background: #0f4d3a; color: #fff; border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
   .dash-continue small { color: #cfe3da; display: block; margin-bottom: 4px; }
   .dash-continue p { margin: 0 0 12px; font-weight: 600; }
@@ -188,6 +192,10 @@ if ($last) {
   <?php foreach ($added as $cl): ?>
     <a class="start-btn" href="<?= e($pages[$cl]) ?>">Start Practice: <?= e($labels[$cl]) ?> →</a>
   <?php endforeach; ?>
+
+  <?php if (has_teacher_code($pdo, $me['id'])): ?>
+    <a class="paper-card" href="paper.php"><b>📄 Make a Paper</b><span>Choose the class and questions, then print the paper.</span></a>
+  <?php endif; ?>
 
   <?php if ($cont): ?>
     <div class="dash-continue">
