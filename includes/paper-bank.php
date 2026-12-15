@@ -98,6 +98,7 @@ function paper_menu($class) {
     foreach (['letter', 'application', 'story', 'essay', 'urdu', 'idiom', 'idiomadd', 'pair', 'pairadd'] as $k) {
         foreach ($b['pool'][$k] ?? [] as $id => $x) {
             $r = ['id' => $id, 't' => $x['title'] ?? ''];
+            if ($k === 'story') $r['m'] = paper_moral($x);
             if ($k === 'urdu') $r['u'] = $x['start'];
             if ($k === 'idiom' || $k === 'idiomadd') $r['t'] = $x['x']['w'];
             if ($k === 'pair' || $k === 'pairadd') $r['t'] = implode(', ', array_column($x['x'], 'w'));
@@ -150,6 +151,15 @@ function paper_pick($items, $n, &$used) {
     return $out;
 }
 
+// The moral that stands for a story in the paper (the best known one, never the same for two stories)
+function paper_moral($x) {
+    $use = ['The Hunter and His Faithful Dog' => 'Haste makes waste',          // asked in 3 board papers of 2026
+            'The Bee and the Dove' => 'Kindness never goes unrewarded',
+            'The Hen that Laid Golden Eggs' => 'All covet, all lose',
+            'King Midas and the Golden Touch' => 'Be careful what you wish for'];
+    return $use[$x['title']] ?? rtrim($x['morals'][0], '.');
+}
+
 // One item as the page shows it. Only the MCQs carry their answer (the key has objectives only).
 function paper_show($pool, $x, $by = '') {
     $r = ['id' => $x['id'], 'pool' => $pool];
@@ -157,7 +167,7 @@ function paper_show($pool, $x, $by = '') {
     switch ($pool) {
         case 'letter': case 'application': return $r + ['q' => 'Write ' . ($pool === 'letter' ? 'a ' : 'an ') . lcfirst($x['title']) . '.'];
         case 'essay': return $r + ['q' => $x['title']];
-        case 'story': return $r + ['q' => $by === 'title' ? $x['title'] : rtrim($x['morals'][crc32($x['id']) % min(3, count($x['morals']))], '.')];
+        case 'story': return $r + ['q' => $by === 'title' ? $x['title'] : paper_moral($x)];
         case 'idiom': case 'idiomadd': return $r + ['q' => $x['x']['w']];
         case 'pair': case 'pairadd': return $r + ['q' => preg_replace('/ \((noun|verb|adjective|adverb)\)/', '', implode(', ', array_column($x['x'], 'w')))];
     }

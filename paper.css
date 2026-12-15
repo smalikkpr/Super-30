@@ -20,6 +20,7 @@
 .num { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0e8d6; }
 .num input { width: 74px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; font: inherit; text-align: center; }
 .sub { font-weight: 700; color: #a0522d; margin: 16px 0 2px !important; }
+.tk small { color: var(--muted); }
 .src { display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 8px 0; }
 .src p { flex-basis: 100%; margin: 0; }
 .src small { color: var(--muted); }

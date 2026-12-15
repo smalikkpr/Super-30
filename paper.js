@@ -30,13 +30,15 @@
       }
     } else if (key === "urdu") {
       h += L.map(function (x, i) { return '<div class="ps">' + tick(key, x, (i + 1) + ". " + esc(x.t)) + '<span class="urs" lang="ur" dir="rtl">' + esc(x.u) + " …</span></div>"; }).join("");
+    } else if (key === "story") {
+      h += L.map(function (x, i) { return tick(key, x, (i + 1) + '. <span class="st-m">“' + esc(x.m) + '” <small>(' + esc(x.t) + ')</small></span><span class="st-t" hidden>' + esc(x.t) + "</span>"); }).join("");
     } else h += L.map(function (x, i) { return tick(key, x, (i + 1) + ". " + esc(x.t)); }).join("");
     return h + "</div>";
   }
   function part(p) {
     var k = p[0], inner = "";
     if (k === "letter") inner = "<p><b>Applications</b></p>" + picker("application") + "<p><b>Letters</b></p>" + picker("letter") + '<p class="muted">The paper gives one letter and one application with “OR”. Clear one list to leave it out.</p>';
-    else if (k === "story") inner = '<div class="row2"><label class="fld">Ask the story by its<select id="by"><option value="moral">moral lesson</option><option value="title">title</option></select></label></div>' + picker("story");
+    else if (k === "story") inner = '<div class="row2"><label class="fld">In the paper, give the students<select id="by"><option value="moral">the moral lesson (as in the board paper)</option><option value="title">the title of the story</option></select></label></div><p class="muted" id="byEx"></p>' + picker("story");
     else if (k === "essay" && cls === "12") inner = '<div class="row2"><label class="fld">Topics in the paper<select id="topics"><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div>' + picker("essay");
     else if (k === "idiom" || k === "pair") inner = '<div class="row2"><label class="fld">Take them from<select id="words">' + (MENU[cls].lists[k + "add"] ? '<option value="both">Both lists: 5 PECTAA + 3 additional</option>' : "") + '<option value="pectaa">PECTAA list only (8)</option>' + (MENU[cls].lists[k + "add"] ? '<option value="add">Additional list only (8)</option>' : "") + '</select></label></div><div data-from="pectaa"><p><b>PECTAA list</b></p>' + picker(k) + '</div><div data-from="add" hidden><p><b>Additional list</b></p>' + picker(k + "add") + "</div>";
     else if (MENU[cls].lists[k]) inner = picker(k);
@@ -78,6 +80,10 @@
   function sync() {
     var t = 0, srcs = q("[data-src]:checked").map(function (c) { return c.dataset.src; }), chs = q("[data-ch]:checked").map(function (c) { return +c.dataset.ch; });
     q("[data-av]").forEach(function (i) { i.textContent = MENU[cls].chapters.filter(function (c) { return chs.indexOf(c.n) > -1; }).reduce(function (s, c) { var k = i.dataset.av; return s + (k === "sq" ? srcs.reduce(function (t, x) { return t + (c.count[x] || 0); }, 0) : c.count[k] || 0); }, 0); });
+    var by = $("by"); if (by) {
+      q(".st-m").forEach(function (s) { s.hidden = by.value === "title"; }); q(".st-t").forEach(function (s) { s.hidden = by.value !== "title"; });
+      var ex = MENU[cls].lists.story[0]; $("byEx").textContent = "Example in the paper: " + (by.value === "title" ? "Write a story with the title: “" + ex.t + "”" : "Write a story with the moral lesson: “" + ex.m + "”");
+    }
     var w = $("words"); if (w) q("[data-from]").forEach(function (b) { b.hidden = w.value !== "both" && w.value !== b.dataset.from; });
     q("[data-mcq]").forEach(function (i) { t += n(i.value); });
     t += 2 * Math.min(n($("sqGive").value), n($("sqDo").value) || 99);

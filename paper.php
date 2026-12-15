@@ -33,7 +33,7 @@ if ($ok) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="paper.css?v=4">
+  <link rel="stylesheet" href="paper.css?v=5">
 </head>
 <body>
   <header>
@@ -92,7 +92,7 @@ if ($ok) {
       <article id="paper"></article>
     </div>
     <script>var MENU = <?= json_encode(['11' => paper_menu('11'), '12' => paper_menu('12')], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-    <script src="paper.js?v=4"></script>
+    <script src="paper.js?v=5"></script>
   <?php endif; ?>
   </main>
 
