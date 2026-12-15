@@ -137,6 +137,27 @@ return [
         'link'  => 'english12-unit1-tests.html#corr-',
         'score' => true,
     ],
+    'c12-eng-u4/syn' => [
+        'name'  => 'Ch 4: Synonyms',
+        'class' => '12',
+        'tests' => 8,
+        'link'  => 'english12-unit4-tests.html#syn-',
+        'score' => true,
+    ],
+    'c12-eng-u4/prep' => [
+        'name'  => 'Ch 4: Prepositions',
+        'class' => '12',
+        'tests' => 5,
+        'link'  => 'english12-unit4-tests.html#prep-',
+        'score' => true,
+    ],
+    'c12-eng-u4/corr' => [
+        'name'  => 'Ch 4: Correct Sentence',
+        'class' => '12',
+        'tests' => 4,
+        'link'  => 'english12-unit4-tests.html#corr-',
+        'score' => true,
+    ],
     'c11-eng-pw-add/pairs' => [
         'name'  => 'Additional Pair of Words',
         'class' => '11',

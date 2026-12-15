@@ -5,6 +5,7 @@ return [
     'c11-u1'         => ['1st Year · Chapter 1', 'english11-unit1-notes.html#comments'],
     'c11-u2'         => ['1st Year · Chapter 2', 'english11-unit2-notes.html#comments'],
     'c12-u1'         => ['2nd Year · Chapter 1', 'english12-unit1-notes.html#comments'],
+    'c12-u4'         => ['2nd Year · Chapter 4', 'english12-unit4-notes.html#comments'],
     'c11-pairs'      => ['1st Year · Pair of Words', 'english11-pair-of-words.html#comments'],
     'c11-pairs-add'  => ['1st Year · Additional Pair of Words', 'english11-pair-of-words-additional.html#comments'],
     'c11-stories'    => ['1st Year · Stories (Morals Practice)', 'english11-stories-tests.html#comments'],
