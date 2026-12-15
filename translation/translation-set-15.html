@@ -88,7 +88,7 @@ textarea[readonly]{background:light-dark(#eef1f7,#141c30);border-style:dashed;cu
 </style>
 <section class="band" style="background:light-dark(#e9eef9,#121b31)"><div class="wrap">
   <h2>Sentence by sentence</h2>
-  <p class="lead">Write your English in the box. Try on your own first. Press “Show tense &amp; vocabulary” only if you are stuck. The “Check” button works only after you write. Once you check, your answer is locked.</p>
+  <p class="lead">Write your English in the box. Try on your own first. Press “Show tense &amp; vocabulary” only if you are stuck. The “Check” button works only after you write. Once you check, your answer is locked. To do the whole set again, press “Practise Again”.</p>
   <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 of 9 checked</span></div>
   <div id="cards"></div>
 </div></section>
@@ -186,5 +186,6 @@ $("copyatt").onclick=()=>{navigator.clipboard.writeText(S.map((s,i)=>mine(i)).fi
 }
 s30open(15,s30run);
 </script>
+<script src="again.js?v=1"></script>
 </body>
 </html>
