@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idioms: Learn the List | Super-30</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">  <!-- the small logo on the browser tab -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="site.css">  <!-- header, menu, footer -->
+  <link rel="stylesheet" href="quiz.css?v=3">  <!-- the test screens -->
+<style>
+    .add-top { display:flex; gap:10px; align-items:center; margin:6px 0 18px; }
+    .add-top input { flex:1; padding:12px 14px; border:1.5px solid #e3dccb; border-radius:10px; font:inherit; }
+    .add-top span { color:var(--muted); font-size:.9rem; white-space:nowrap; }
+    .add-card { position:relative; background:var(--cream); border-radius:12px; padding:14px 16px 10px 52px; margin:0 0 12px; }
+    .add-no { position:absolute; left:12px; top:14px; width:30px; height:30px; border-radius:50%; background:var(--green); color:#fff; font-weight:700; font-size:.8rem; display:flex; align-items:center; justify-content:center; }
+    .add-w + .add-w { border-top:1px dashed #e0d4b8; margin-top:8px; padding-top:8px; }
+    .add-w p { margin:0 0 3px; }
+    .add-h b { color:var(--green); font-size:1.08rem; }
+    .add-ur, .add-su { font-family:"Noto Nastaliq Urdu", serif; line-height:2.1; }
+    .add-ur { color:#a0522d; font-size:.92rem; margin-left:6px; }
+    .add-m { color:var(--muted); font-size:.95rem; }
+    .add-s { font-style:italic; }
+    .add-su { text-align:right; font-size:.92rem; color:#333; }
+    .add-lock { border:2px solid #a0522d; border-radius:12px; padding:22px; text-align:center; }
+    .add-lock h3 { margin:0 0 8px; }
+    .add-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+    .add-btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:8px; border:2px solid var(--green); background:var(--green); color:#fff; font-weight:600; text-decoration:none; }
+    .add-btn.ghost { background:none; color:var(--green); }
+    .add-none { text-align:center; color:var(--muted); }
+    .add-intro { background:#fff8e1; border-left:4px solid var(--gold); border-radius:6px; padding:8px 12px; }
+    .grp { font-family:Fraunces, Georgia, serif; color:var(--green); font-size:1.35rem; margin:26px 0 12px; border-bottom:3px solid var(--gold); padding-bottom:4px; scroll-margin-top:80px; }
+    .add-ur { display:inline-block; }
+    .take { display:flex; justify-content:center; margin:4px 0 10px; }
+    .two { display:flex; gap:10px; margin:0 0 16px; flex-wrap:wrap; }
+    .two .add-btn { flex:1 1 200px; justify-content:center; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== HEADER (the same on every page) ===================== -->
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <img src="logo.svg" alt="Super-30 logo">
+        Super<span>-30</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tests.html" class="active">Helping Material</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="about.html">About the Founder</a></li>
+        <li><a href="login.php">Login</a></li>
+      </ul>
+    </div>
+  </header>
+
+  
+  <div class="box">
+    <a href="english12-idioms.html" class="back-btn">← Idioms</a>
+    <h1>Idioms: Learn the List</h1>
+    <p class="intro add-intro">First learn ten, then take the test of the same ten. In the paper you use five idioms in your own sentences, so learn one sentence for each.</p>
+    <div class="two"><a href="english12-idioms.html" class="add-btn">📝 Practice Tests</a></div>
+    <div class="add-top"><input id="addSearch" type="search" placeholder="Search…" aria-label="Search the list"><span id="addCount"></span></div>
+    <div id="addList"></div>
+  </div>
+
+  <!-- ===================== FOOTER (the same on every page) ===================== -->
+  <footer>
+    <div class="container">
+      <p class="principle">We create quality, not quantity.</p>
+      <p>Exposure — Knowledge — Confidence</p>
+      <p class="contact-line">Phone / WhatsApp: <a href="https://wa.me/923126273787">0312-6273787</a> &nbsp;·&nbsp; Email: info@super30.pk</p>
+      <p style="font-size:.85rem;">© 2026 Super-30. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=2"></script>
+  <script src="english12-idioms-list-data.js?v=1"></script>
+  <script src="list.js?v=1"></script>
+</body>
+</html>
