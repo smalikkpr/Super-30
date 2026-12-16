@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Institute Dashboard (Demo) | Super-30</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f4d3a;--soft:#e7efe9;--gold:#d9a441;--cream:#faf6ee;--text:#1f2a26;--muted:#5b6b64;--line:#e4ddcf;--link:#a0522d;--first:#14805c;--best:#c98a1b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.5;font-size:16px}
+h1,h2{font-family:Fraunces,Georgia,serif;color:var(--green);line-height:1.2}
+h1{font-size:1.9rem}h2{font-size:1.25rem;margin-bottom:4px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.demo{background:var(--gold);color:#2b1d00;font-size:.88rem;font-weight:600;text-align:center;padding:6px 16px}
+header{background:var(--green);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 1.4rem Fraunces,Georgia,serif}
+.logo svg{width:40px;height:40px}.logo b{color:var(--gold)}
+.who{display:flex;align-items:center;gap:10px;font-size:.92rem}
+.who select{background:#fff;color:var(--text);border:0;border-radius:6px;padding:9px 10px;max-width:300px}
+main{padding:28px 0 60px}
+.crumb{font-size:.92rem;margin-bottom:10px;color:var(--muted)}
+.crumb a,.lnk{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sub{color:var(--muted);margin-top:4px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.btn{background:#fff;border:1.5px solid var(--green);color:var(--green);border-radius:6px;padding:9px 16px;font-weight:600}
+.btn.full{background:var(--green);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:22px}
+.tile{padding:16px 20px;border-left:1px solid var(--line)}.tile:first-child{border-left:0}
+.tile span{display:block;font-size:.88rem;color:var(--muted)}
+.tile strong{font-size:1.8rem;font-weight:700;line-height:1.25}
+.tile small{display:block;color:var(--muted);font-size:.84rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:22px}
+.panel .hint{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.two .panel{min-width:0}
+table{width:100%;border-collapse:collapse}
+th{font-size:.84rem;font-weight:600;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+th button{background:none;border:0;font-weight:600;color:inherit;padding:4px 0}
+th[aria-sort] button{color:var(--green)}
+td{padding:11px 10px;border-bottom:1px solid #efe9dc;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.go{cursor:pointer}tbody tr.go:hover{background:#fbf8f1}
+td small{display:block;color:var(--muted);font-size:.84rem}
+td .only{display:none}
+.bars{min-width:170px}
+.bar{display:flex;align-items:center;gap:8px;font-size:.86rem;font-variant-numeric:tabular-nums;line-height:1.35}
+.bar i{flex:1;height:8px;display:block}
+.bar i u{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--first)}
+.bar.b i u{background:var(--best)}.bar span{width:38px;text-align:right}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;margin-bottom:12px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--first);margin-right:6px;vertical-align:-1px}
+.key span.b::before{background:var(--best)}
+.topic{display:grid;grid-template-columns:minmax(110px,170px) 1fr 44px;gap:10px;align-items:center;padding:7px 0;font-size:.94rem}
+.topic i{display:block;height:14px}.topic i u{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--first)}
+.topic b{text-align:right;font-variant-numeric:tabular-nums}
+.advice{background:var(--soft);border-radius:8px;padding:11px 14px;margin-top:12px;font-size:.95rem}
+.cols{display:flex;align-items:flex-end;gap:10px;height:170px;border-bottom:1px solid #cfc8b8}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+.col u{display:block;width:24px;background:var(--first);border-radius:4px 4px 0 0;margin-top:4px}
+.labs{display:flex;gap:10px;font-size:.8rem;color:var(--muted);margin-top:6px}.labs span{flex:1;text-align:center}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tools input,.tools select{border:1px solid #cbc4b4;border-radius:6px;padding:9px 12px;background:#fff}
+.tools input{flex:1;min-width:180px}
+.list{list-style:none}.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #efe9dc}
+.list li:last-child{border:0}.list small{display:block;color:var(--muted);font-size:.88rem}
+.list .acts{display:flex;gap:8px;flex-shrink:0}.list .btn{padding:7px 12px;font-size:.9rem}
+.lnk{background:none;border:0;text-align:left}
+.empty{color:var(--muted);padding:14px 0}
+details{margin-top:4px}summary{cursor:pointer;font-weight:600;color:var(--green)}details p{margin-top:8px;color:var(--muted);max-width:70ch}
+.phead{display:none}
+@media(max-width:800px){
+ .two{grid-template-columns:1fr;gap:0}.tiles{grid-template-columns:1fr 1fr}
+ .tile:nth-child(3){border-left:0}.tile:nth-child(n+3){border-top:1px solid var(--line)}
+ .tile{padding:13px 16px}.tile strong{font-size:1.5rem}
+ .hide{display:none}td .only{display:block}.panel{padding:16px}.bars{min-width:118px}td,th{padding-left:6px;padding-right:6px}
+ .topic{grid-template-columns:118px 1fr 42px;font-size:.9rem}h1{font-size:1.55rem}.who{width:100%}.who select{flex:1;max-width:none}
+}
+@media print{
+ .demo,.who,.crumb,.tools,.btn,details{display:none!important}body{background:#fff;font-size:12px}
+ header{background:#fff;color:#000;border-bottom:2px solid #000}.logo{color:#000}.panel,.tiles{break-inside:auto;border-color:#bbb}
+ .phead{display:block;margin-bottom:8px}tr{break-inside:avoid}main{padding:14px 0}td{padding:6px 8px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="demo">DEMO: the institute, teachers, students and scores on this page are not real.</div>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="1.5" y="1.5" width="117" height="117" rx="22" fill="#0f4d3a" stroke="#d9a441" stroke-width="3"/><rect x="24" y="70" width="18" height="28" rx="3" fill="#d9a441"/><rect x="51" y="52" width="18" height="46" rx="3" fill="#d9a441"/><rect x="78" y="34" width="18" height="64" rx="3" fill="#d9a441"/><path d="M87 12 L90 19 L98 19 L92 24 L94 31 L87 27 L80 31 L82 24 L76 19 L84 19 Z" fill="#fff"/></svg><span>Super<b>-30</b></span></a>
+  <div class="who"><label for="role">See as</label><select id="role"></select></div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+
+<script>
+/* ---------- 1. Farzi data (har dafa wahi bachay bante hain) ---------- */
+var seed = 30;
+function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+function pick(a) { return a[Math.floor(rnd() * a.length)]; }
+var DAY = 864e5, NOW = new Date(); NOW.setHours(12, 0, 0, 0); NOW = NOW.getTime();
+
+var INSTITUTE = "Model College (Demo)";
+var TEACHERS = ["Teacher A", "Teacher B", "Teacher C"];
+var TOPICS = {
+  "11": [["Synonyms", 17, -.02], ["Information MCQs", 14, .08], ["Correct Use of Verbs", 8, -.17], ["Textbook Exercises", 12, .02], ["Translation", 6, .05], ["Punctuation", 6, -.06], ["Pair of Words", 11, -.10]],
+  "12": [["Synonyms", 19, .03], ["Prepositions", 11, -.16], ["Correct Sentence", 10, -.08], ["Idioms", 10, .02]]
+};
+var SECTIONS = [
+  { id: "11a", name: "1st Year A", cls: "11", t: 0, n: 32, mood: .12 },
+  { id: "11b", name: "1st Year B", cls: "11", t: 0, n: 30, mood: -.05 },
+  { id: "11c", name: "1st Year C", cls: "11", t: 1, n: 28, mood: 0 },
+  { id: "12a", name: "2nd Year A", cls: "12", t: 1, n: 30, mood: .08 },
+  { id: "12b", name: "2nd Year B", cls: "12", t: 2, n: 27, mood: -.08 }
+];
+var F = "Ahmad Ali Bilal Hamza Usman Zain Hassan Saad Talha Faizan Umar Danish Junaid Kashif Noman Rizwan Shahzaib Waqas Adeel Haris Ibrahim Moiz Owais Sufyan Taimoor Yasir Zubair Asad Farhan Imran".split(" ");
+var L = "Raza Khan Iqbal Hussain Malik Akram Javed Nawaz Aslam Tariq Saleem Rafiq Sharif Anwar Bashir Yousaf Mehmood Latif".split(" ");
+var used = {};
+function newName() { var x; do { x = pick(F) + " " + pick(L); } while (used[x]); used[x] = 1; return x; }
+
+SECTIONS.forEach(function (s) {
+  s.total = TOPICS[s.cls].reduce(function (a, t) { return a + t[1]; }, 0);
+  s.students = [];
+  for (var i = 0; i < s.n; i++) {
+    var skill = .42 + rnd() * .42, work = Math.max(0, Math.min(1, rnd() * .95 + s.mood));
+    var st = { id: s.id + "-" + (i + 1), name: newName(), sec: s, tests: [] };
+    var count = rnd() < .07 ? 0 : Math.max(1, Math.round(work * s.total * .6));
+    var stop = rnd() < .16 ? 9 + Math.floor(rnd() * 12) : Math.floor(rnd() * 6);   // kitne din pehle aakhri test
+    var all = [];
+    TOPICS[s.cls].forEach(function (t) { for (var k = 1; k <= t[1]; k++) all.push({ topic: t[0], no: k, off: t[2], o: k / t[1] + rnd() * .35 }); });
+    all.sort(function (a, b) { return a.o - b.o; });
+    all.slice(0, count).forEach(function (t, j) {
+      var when = NOW - (stop + (41 - stop) * Math.pow(1 - (j + 1) / count, 1.7)) * DAY;
+      var p = skill + t.off + (rnd() - .5) * .28, sc = Math.max(1, Math.min(10, Math.round(p * 10)));
+      var tries = [{ s: sc, d: when }], more = sc >= 9 ? 0 : Math.floor(rnd() * (1 + work * 3));
+      for (var m = 0; m < more; m++) { sc = Math.min(10, Math.max(1, sc + Math.floor(rnd() * 3.4) - (rnd() < .2 ? 1 : 0))); tries.push({ s: sc, d: Math.min(NOW - stop * DAY, when + (m + 1) * DAY * .4) }); }
+      st.tests.push({ topic: t.topic, no: t.no, tries: tries });
+    });
+    s.students.push(st);
+  }
+  s.ask = [];
+});
+SECTIONS[0].ask = [newName(), newName(), newName()];
+SECTIONS[1].ask = [newName()];
+SECTIONS[2].ask = [newName(), newName()];
+SECTIONS[4].ask = [newName()];
+
+/* ---------- 2. Hisaab ---------- */
+function avg(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : null; }
+function firstOf(t) { return t.tries[0].s * 10; }
+function bestOf(t) { return Math.max.apply(null, t.tries.map(function (x) { return x.s; })) * 10; }
+function lastOf(t) { return Math.max.apply(null, t.tries.map(function (x) { return x.d; })); }
+function calc(st) {
+  st.done = st.tests.length;
+  st.first = avg(st.tests.map(firstOf)); st.best = avg(st.tests.map(bestOf));
+  st.tries = st.tests.reduce(function (a, t) { return a + t.tries.length; }, 0);
+  st.last = st.done ? Math.max.apply(null, st.tests.map(lastOf)) : null;
+  st.days = st.last === null ? null : Math.round((NOW - st.last) / DAY);
+}
+SECTIONS.forEach(function (s) { s.students.forEach(calc); });
+function group(list) {
+  var on = list.filter(function (s) { return s.done; });
+  return { n: list.length, active: list.filter(function (s) { return s.days !== null && s.days < 7; }).length,
+    done: list.reduce(function (a, s) { return a + s.done; }, 0), tries: list.reduce(function (a, s) { return a + s.tries; }, 0),
+    first: avg(on.map(function (s) { return s.first; })), best: avg(on.map(function (s) { return s.best; })) };
+}
+function topicsOf(list, cls) {
+  return TOPICS[cls].map(function (t) {
+    var v = []; list.forEach(function (s) { s.tests.forEach(function (x) { if (x.topic === t[0]) v.push(firstOf(x)); }); });
+    return { name: t[0], v: avg(v), n: v.length };
+  }).filter(function (t) { return t.n; }).sort(function (a, b) { return a.v - b.v; });
+}
+
+/* ---------- 3. Chhote hissay ---------- */
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function pc(x) { return x === null ? "–" : Math.round(x) + "%"; }
+function att(n) { return n.toLocaleString("en") + (n === 1 ? " attempt" : " attempts"); }
+function ago(d) { return d === null ? "Not started" : d === 0 ? "Today" : d === 1 ? "Yesterday" : d + " days ago"; }
+function dt(x) { return new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+function bars(a, b) {
+  if (a === null) return '<span class="sub">No test yet</span>';
+  return '<div class="bar" title="First score ' + pc(a) + '"><i><u style="width:' + a + '%"></u></i><span>' + pc(a) + '</span></div>' +
+         '<div class="bar b" title="Best score ' + pc(b) + '"><i><u style="width:' + b + '%"></u></i><span>' + pc(b) + '</span></div>';
+}
+var KEY = '<div class="key"><span>First score</span><span class="b">Best score</span></div>';
+function tile(l, v, s) { return '<div class="tile"><span>' + l + '</span><strong>' + v + '</strong><small>' + s + '</small></div>'; }
+var HELP = '<details><summary>What do First score and Best score mean?</summary><p><b>First score</b> is the score of the first attempt. It shows how well the student knew the work before practice, so all averages use it. <b>Best score</b> is the highest score after practising the same test again. These tests are practice. For a class exam, print a paper with the Super-30 Paper Generator.</p></details>';
+function topicPanel(list, cls, title, say) {
+  var t = topicsOf(list, cls); if (!t.length) return "";
+  return '<div class="panel"><h2>' + title + '</h2><p class="hint">Average first score, weakest topic at the top.</p>' +
+    t.map(function (x) { return '<div class="topic" title="' + x.name + ': ' + pc(x.v) + ' in ' + x.n + ' tests"><span>' + x.name + '</span><i><u style="width:' + x.v + '%"></u></i><b>' + pc(x.v) + '</b></div>'; }).join("") +
+    (t.length > 1 ? '<p class="advice">' + (say || "Teach again first") + ': <b>' + t[0].name + '</b></p>' : '') + '</div>';
+}
+function weekPanel(list) {
+  var w = [0, 0, 0, 0, 0, 0];
+  list.forEach(function (s) { s.tests.forEach(function (t) { t.tries.forEach(function (x) { var k = Math.floor((NOW - x.d) / (7 * DAY)); if (k >= 0 && k < 6) w[5 - k]++; }); }); });
+  var m = Math.max.apply(null, w) || 1;
+  return '<div class="panel"><h2>Practice in the last 6 weeks</h2><p class="hint">All attempts in each week.</p><div class="cols">' +
+    w.map(function (v) { return '<div class="col" title="' + v + ' attempts"><span>' + v + '</span><u style="height:' + (v / m * 135) + 'px"></u></div>'; }).join("") +
+    '</div><div class="labs">' + w.map(function (v, i) { return '<span>' + (i === 5 ? "This week" : dt(NOW - ((5 - i) * 7 + 6) * DAY)) + '</span>'; }).join("") + '</div></div>';
+}
+
+/* ---------- 4. Safhay ---------- */
+var app = document.getElementById("app"), role = document.getElementById("role");
+role.innerHTML = '<option value="i">Owner / Principal / Coordinator</option>' + TEACHERS.map(function (t, i) { return '<option value="' + i + '">' + t + '</option>'; }).join("");
+function mine() { return role.value === "i" ? SECTIONS : SECTIONS.filter(function (s) { return s.t === +role.value; }); }
+
+function home() {
+  var inst = role.value === "i", secs = mine(), list = [].concat.apply([], secs.map(function (s) { return s.students; })), g = group(list);
+  var h = '<div class="head"><div><h1>' + (inst ? INSTITUTE : "My sections") + '</h1><p class="sub">' +
+    (inst ? secs.length + " sections, " + TEACHERS.length + " teachers" : TEACHERS[+role.value] + ", " + INSTITUTE) + '</p></div></div>';
+  h += '<div class="tiles">' + tile("Students", g.n, "in " + secs.length + (secs.length > 1 ? " sections" : " section")) + tile("Active this week", g.active, "did a test in the last 7 days") +
+    tile("Tests done", g.done.toLocaleString("en"), att(g.tries) + " in all") + tile("First score", pc(g.first), "average; best score " + pc(g.best)) + '</div>';
+  if (!inst) h += asks(secs);
+  h += '<div class="panel"><h2>Sections</h2><p class="hint">Open a section to see its students.</p>' + KEY +
+    '<table><thead><tr><th>Section</th><th class="n hide">Students</th><th class="n hide">Active this week</th><th class="n hide">Tests per student</th><th>Average score</th></tr></thead><tbody>' +
+    secs.map(function (s) { var x = group(s.students);
+      return '<tr class="go" data-go="#s/' + s.id + '"><td><a class="lnk" href="#s/' + s.id + '">' + s.name + '</a>' + (inst ? '<small>' + TEACHERS[s.t] + '</small>' : '') + '<small class="only">' + x.active + ' of ' + x.n + ' active this week</small></td><td class="n hide">' + x.n + '</td><td class="n hide">' + x.active + '</td><td class="n hide">' + (x.done / x.n).toFixed(1) + '</td><td class="bars">' + bars(x.first, x.best) + '</td></tr>'; }).join("") +
+    '</tbody></table>' + HELP + '</div>';
+  h += weekPanel(list);
+  var c11 = list.filter(function (s) { return s.sec.cls === "11"; }), c12 = list.filter(function (s) { return s.sec.cls === "12"; });
+  var a = c11.length ? topicPanel(c11, "11", "1st Year: topics") : "", b = c12.length ? topicPanel(c12, "12", "2nd Year: topics") : "";
+  h += a && b ? '<div class="two">' + a + b + '</div>' : a + b;
+  app.innerHTML = h;
+}
+function asks(secs) {
+  var r = []; secs.forEach(function (s) { s.ask.forEach(function (n, i) { r.push('<li><div><b>' + esc(n) + '</b><small>wants to join ' + s.name + '</small></div><div class="acts"><button class="btn full" data-ask="' + s.id + '|' + i + '|1">Approve</button><button class="btn" data-ask="' + s.id + '|' + i + '|0">Decline</button></div></li>'); }); });
+  return r.length ? '<div class="panel"><h2>Requests to join (' + r.length + ')</h2><p class="hint">Only approve students of your own class.</p><ul class="list">' + r.join("") + '</ul></div>' : "";
+}
+
+var sort = { k: "name", d: 1 }, q = "", flt = "all";
+function section(s) {
+  var g = group(s.students), inst = role.value === "i";
+  var h = '<p class="crumb"><a href="#">' + (inst ? "All sections" : "My sections") + '</a></p><div class="head"><div><h1>' + s.name + '</h1><p class="sub">' + TEACHERS[s.t] + ', ' + INSTITUTE + '</p></div><button class="btn" data-print>Print this report</button></div>';
+  h += '<div class="tiles">' + tile("Students", g.n, "in this section") + tile("Active this week", g.active, "did a test in the last 7 days") + tile("Tests per student", (g.done / g.n).toFixed(1), "of " + s.total + " tests") + tile("First score", pc(g.first), "average; best score " + pc(g.best)) + '</div>';
+  if (!inst) h += asks([s]);
+  var need = s.students.filter(function (x) { return !x.done || x.days > 7 || x.first < 45; }).sort(function (a, b) { return rank(b) - rank(a); });
+  h += '<div class="two">' + topicPanel(s.students, s.cls, "What to teach again") +
+    '<div class="panel"><h2>Students who need help</h2><p class="hint">Not started, away for over a week, or first score under 45%.</p><ul class="list">' +
+    (need.slice(0, 6).map(function (x) { return '<li><a class="lnk" href="#p/' + x.id + '">' + esc(x.name) + '</a><span class="sub">' + why(x) + '</span></li>'; }).join("") || '<li class="empty">No student in this list.</li>') + '</ul>' +
+    (need.length > 6 ? '<button class="lnk" data-need>See all ' + need.length + '</button>' : '') + '</div></div>';
+  h += '<div class="panel" id="stu"><h2>Students</h2><div class="tools"><input id="q" type="search" placeholder="Search a name" aria-label="Search a name" value="' + esc(q) + '"><select id="flt" aria-label="Show"><option value="all">All students</option><option value="need">Need help</option><option value="active">Active this week</option></select></div>' + KEY + '<div id="tab"></div>' + HELP + '</div>';
+  app.innerHTML = h;
+  document.getElementById("flt").value = flt;
+  document.getElementById("q").oninput = function () { q = this.value; table(s); };
+  document.getElementById("flt").onchange = function () { flt = this.value; table(s); };
+  table(s);
+}
+function rank(x) { return !x.done ? 1000 : x.days > 7 ? 100 + x.days : 100 - x.first; }
+function why(x) { return !x.done ? "Not started" : x.days > 7 ? "Last test " + x.days + " days ago" : "First score " + pc(x.first); }
+function table(s) {
+  var r = s.students.filter(function (x) {
+    return x.name.toLowerCase().indexOf(q.trim().toLowerCase()) >= 0 && (flt === "all" || (flt === "active" ? x.days !== null && x.days < 7 : !x.done || x.days > 7 || x.first < 45));
+  }).sort(function (a, b) { var x = a[sort.k], y = b[sort.k]; if (x === y) return a.name < b.name ? -1 : 1; if (x === null) return 1; if (y === null) return -1; return (x < y ? -1 : 1) * sort.d; });
+  function th(k, l, c) { return '<th class="' + (c || "") + '"' + (sort.k === k ? ' aria-sort="' + (sort.d > 0 ? "ascending" : "descending") + '"' : "") + '><button data-sort="' + k + '">' + l + (sort.k === k ? (sort.d > 0 ? " ↑" : " ↓") : "") + '</button></th>'; }
+  document.getElementById("tab").innerHTML = r.length ? '<table><thead><tr>' + th("name", "Name") + th("done", "Tests done", "n") + th("first", "Score") + th("tries", "Attempts", "n hide") + th("days", "Last test", "hide") + '</tr></thead><tbody>' +
+    r.map(function (x) { return '<tr class="go" data-go="#p/' + x.id + '"><td><a class="lnk" href="#p/' + x.id + '">' + esc(x.name) + '</a><small class="only">' + ago(x.days) + '</small></td><td class="n">' + x.done + ' / ' + s.total + '<small class="only">' + att(x.tries) + '</small></td><td class="bars">' + bars(x.first, x.best) + '</td><td class="n hide">' + x.tries + '</td><td class="hide">' + ago(x.days) + '</td></tr>'; }).join("") + '</tbody></table>'
+    : '<p class="empty">No student found. Change the name or the list above.</p>';
+}
+
+function student(x) {
+  var s = x.sec;
+  var h = '<p class="crumb"><a href="#">' + (role.value === "i" ? "All sections" : "My sections") + '</a> &nbsp;/&nbsp; <a href="#s/' + s.id + '">' + s.name + '</a></p><div class="head"><div><h1>' + esc(x.name) + '</h1><p class="sub">' + s.name + ', ' + INSTITUTE + '</p></div><button class="btn" data-print>Print this report</button></div>';
+  h += '<p class="phead">Progress report, ' + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + '</p>';
+  h += '<div class="tiles">' + tile("Tests done", x.done + " / " + s.total, att(x.tries) + " in all") + tile("First score", pc(x.first), "section average " + pc(group(s.students).first)) + tile("Best score", pc(x.best), "after practice") + tile("Last test", ago(x.days), x.last ? dt(x.last) : "no test yet") + '</div>';
+  if (!x.done) { app.innerHTML = h + '<div class="panel"><h2>No test yet</h2><p class="hint">' + esc(x.name) + ' has joined the class but has not done any test.</p></div>'; return; }
+  h += topicPanel([x], s.cls, "Topics", "Practise more");
+  h += '<div class="panel"><h2>All tests</h2><p class="hint">Newest first.</p>' + KEY + '<table><thead><tr><th>Test</th><th>Score</th><th class="n">Attempts</th><th class="hide">Last attempt</th></tr></thead><tbody>' +
+    x.tests.slice().sort(function (a, b) { return lastOf(b) - lastOf(a); }).map(function (t) { return '<tr><td>' + t.topic + ' ' + t.no + '<small class="only">' + dt(lastOf(t)) + '</small></td><td class="bars">' + bars(firstOf(t), bestOf(t)) + '</td><td class="n">' + t.tries.length + '</td><td class="hide">' + dt(lastOf(t)) + '</td></tr>'; }).join("") + '</tbody></table>' + HELP + '</div>';
+  app.innerHTML = h;
+}
+
+/* ---------- 5. Click aur safha badalna ---------- */
+function go(keep) {
+  var m = location.hash.match(/^#([sp])\/((\w+?)(?:-\d+)?)$/), s = m && mine().filter(function (x) { return x.id === m[3]; })[0];
+  var p = s && m[1] === "p" && s.students.filter(function (x) { return x.id === m[2]; })[0];
+  if (p) student(p); else if (s) section(s); else home();
+  if (!keep) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", function () { if (location.hash.slice(0, 3) === "#s/" ) { q = ""; flt = "all"; } go(); });
+role.onchange = function () { if (location.hash.length > 1) location.hash = ""; else go(); };
+app.addEventListener("click", function (e) {
+  var b = e.target.closest("button");
+  if (b && b.dataset.ask) {
+    var a = b.dataset.ask.split("|"), s = SECTIONS.filter(function (x) { return x.id === a[0]; })[0], n = s.ask.splice(+a[1], 1)[0];
+    if (a[2] === "1") { var st = { id: s.id + "-" + (s.students.length + 1), name: n, sec: s, tests: [] }; calc(st); s.students.push(st); }
+    return go(true);
+  }
+  if (b && b.dataset.sort) { var k = b.dataset.sort; sort = { k: k, d: sort.k === k ? -sort.d : k === "name" || k === "days" ? 1 : -1 }; return table(mine().filter(function (x) { return location.hash === "#s/" + x.id; })[0]); }
+  if (b && "need" in b.dataset) { flt = "need"; go(true); return document.getElementById("stu").scrollIntoView({ behavior: "smooth" }); }
+  if (b && "print" in b.dataset) return window.print();
+  var r = e.target.closest("tr.go"); if (r && !e.target.closest("a")) location.hash = r.dataset.go;
+});
+go();
+</script>
+</body>
+</html>
