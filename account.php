@@ -246,7 +246,7 @@ if ($last) {
     <?php if (($me['role'] ?? 'student') === 'teacher'): ?>
       <p class="account-info">Please <a href="about.html#contact">Contact Us</a> to get an access code and explore the complete material.</p>
     <?php else: ?>
-      <p class="account-info">Ask your class teacher to <a href="about.html#contact">Contact Us</a> for the access code.</p>
+      <p class="account-info">Get your access code for <strong>Rs. 200</strong> (whole session). Send a message on <a href="https://wa.me/923126273787?text=Assalam-o-Alaikum.%20I%20want%20a%20Super-30%20access%20code.">WhatsApp: 0312-6273787</a>, or ask your class teacher to <a href="about.html#contact">Contact Us</a>.</p>
     <?php endif; ?>
   <?php endif; ?>
 
