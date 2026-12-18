@@ -174,5 +174,5 @@
 .old button { border-left: 5px solid var(--gold); }
 .opts { background: #fdf3dc; border-color: var(--gold); }
 .tools #printBtn::before { content: "🖨️ "; }
-/* Question statements in bold (options stay normal; Urdu stays normal) */
-#paper .it > .b > p:not(.ur) { font-weight: 600; }
+/* Instruction lines (e.g. "Choose the correct meaning of the underlined word.") in bold */
+#paper .ql { font-weight: 700; }

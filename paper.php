@@ -33,7 +33,7 @@ if ($ok) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="paper.css?v=7">
+  <link rel="stylesheet" href="paper.css?v=8">
 </head>
 <body>
   <header>
