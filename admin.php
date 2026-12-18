@@ -48,6 +48,7 @@ if ($isAdmin && $action === 'logout') {
 }
 
 // Codes: ek code band/chalu (row ka button), ya kai codes ek saath (checkbox)
+// codes.active: 1 = Active, 0 = Off (naye students band, purane chalte rahein), 2 = Stopped (purane students bhi band)
 if ($isAdmin && $action === 'codes') {
     csrf_check();
     $one = (int) ($_POST['toggle_id'] ?? 0);
@@ -55,7 +56,7 @@ if ($isAdmin && $action === 'codes') {
     $bulk = $_POST['bulk'] ?? '';
 
     if ($one) {
-        $pdo->prepare('UPDATE codes SET active = 1 - active WHERE id = ?')->execute([$one]);
+        $pdo->prepare('UPDATE codes SET active = CASE WHEN active = 1 THEN 0 ELSE 1 END WHERE id = ?')->execute([$one]);
         header('Location: admin.php#codes');
         exit;
     }
@@ -63,10 +64,13 @@ if ($isAdmin && $action === 'codes') {
         $error = 'Tick at least one code first.';
     } else {
         $in = implode(',', array_fill(0, count($ids), '?'));
-        if ($bulk === 'off' || $bulk === 'on') {
+        $states = ['on' => 1, 'off' => 0, 'stop' => 2];
+        if (isset($states[$bulk])) {
             $st = $pdo->prepare("UPDATE codes SET active = ? WHERE id IN ($in)");
-            $st->execute(array_merge([$bulk === 'on' ? 1 : 0], $ids));
-            $msg = count($ids) . ' code(s) turned ' . $bulk . '.';
+            $st->execute(array_merge([$states[$bulk]], $ids));
+            $msg = count($ids) . ($bulk === 'stop'
+                ? ' code(s) stopped. Students who used them cannot open the locked material now.'
+                : ' code(s) turned ' . $bulk . '.');
         } elseif ($bulk === 'delete') {
             // Sirf woh codes mitenge jo kisi student ne istemal nahi kiye
             $st = $pdo->prepare("DELETE FROM codes WHERE id IN ($in) AND seats_used = 0
@@ -281,7 +285,9 @@ if ($isAdmin) {
     <input type="hidden" name="action" value="codes">
     <div class="bulk-bar">
       <strong>Ticked codes:</strong>
-      <button type="submit" name="bulk" value="off" class="btn-small">Turn off</button>
+      <button type="submit" name="bulk" value="off" class="btn-small">Turn off (new students only)</button>
+      <button type="submit" name="bulk" value="stop" class="btn-small btn-danger"
+        onclick="return confirm('Stop the ticked codes? Students who already used them will lose the locked material at once. You can turn the codes on again later.');">Stop (old students too)</button>
       <button type="submit" name="bulk" value="on" class="btn-small">Turn on</button>
       <button type="submit" name="bulk" value="delete" class="btn-small btn-danger"
         onclick="return confirm('Delete the ticked codes? Codes already used by a student will NOT be deleted.');">Delete (unused only)</button>
@@ -294,7 +300,8 @@ if ($isAdmin) {
           <th>Seats</th><th>Expires</th><th>Status</th><th></th>
         </tr>
         <?php foreach ($codes as $c): ?>
-          <tr class="<?= $c['active'] ? '' : 'off' ?>">
+          <?php $on = (int) $c['active'] === 1; ?>
+          <tr class="<?= $on ? '' : 'off' ?>">
             <td><input type="checkbox" name="ids[]" value="<?= (int) $c['id'] ?>" class="tick"></td>
             <td><strong><?= e($c['code']) ?></strong></td>
             <td><?= e($types[$c['code_type']]) ?></td>
@@ -302,8 +309,8 @@ if ($isAdmin) {
             <td><?= e(trim(($c['college'] ?? '') . ' ' . ($c['city'] ?? ''))) ?></td>
             <td><?= (int) $c['seats_used'] ?> / <?= (int) $c['seats'] ?></td>
             <td><?= e(date('d M Y', strtotime($c['expires_at']))) ?></td>
-            <td><?= $c['active'] ? 'Active' : 'Off' ?></td>
-            <td><button type="submit" name="toggle_id" value="<?= (int) $c['id'] ?>" class="btn-small"><?= $c['active'] ? 'Turn off' : 'Turn on' ?></button></td>
+            <td><?= $on ? 'Active' : ((int) $c['active'] === 2 ? 'Stopped' : 'Off') ?></td>
+            <td><button type="submit" name="toggle_id" value="<?= (int) $c['id'] ?>" class="btn-small"><?= $on ? 'Turn off' : 'Turn on' ?></button></td>
           </tr>
         <?php endforeach; ?>
       </table>

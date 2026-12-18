@@ -9,6 +9,7 @@ $me = current_student($pdo);
 if (!$me) {
     exit('{"in":false}');
 }
-$st = $pdo->prepare('SELECT DISTINCT class FROM student_access WHERE student_id = ? AND expires_at >= ?');
+$st = $pdo->prepare('SELECT DISTINCT sa.class FROM student_access sa JOIN codes c ON c.id = sa.code_id
+                     WHERE sa.student_id = ? AND sa.expires_at >= ? AND c.active <> 2');
 $st->execute([$me['id'], date('Y-m-d')]);
 echo json_encode(['in' => true, 'classes' => $st->fetchAll(PDO::FETCH_COLUMN)]);

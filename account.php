@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $st->execute([$code]);
         $c = $st->fetch();
 
-        if (!$c || !$c['active']) {
+        if (!$c || (int) $c['active'] !== 1) {
             $pdo->rollBack();
             $pdo->prepare('INSERT INTO login_attempts (phone, ip, attempted_at) VALUES (?, ?, ?)')
                 ->execute([$tag, $ip, date('Y-m-d H:i:s')]);
@@ -57,7 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $classes = $map[$c['code_type']] ?? ['11', '12'];
 
         // Sirf woh classes jo student ke paas nahi, ya jaldi expire ho rahi hain
-        $get = $pdo->prepare('SELECT expires_at FROM student_access WHERE student_id = ? AND class = ?');
+        $get = $pdo->prepare("SELECT CASE WHEN c.active = 2 THEN '' ELSE sa.expires_at END
+                              FROM student_access sa JOIN codes c ON c.id = sa.code_id WHERE sa.student_id = ? AND sa.class = ?");
         $new = [];
         foreach ($classes as $cl) {
             $get->execute([$me['id'], $cl]);
@@ -94,13 +95,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Student ki classes
-$st = $pdo->prepare('SELECT sa.class, sa.expires_at, c.code FROM student_access sa JOIN codes c ON c.id = sa.code_id WHERE sa.student_id = ? ORDER BY sa.class');
+$st = $pdo->prepare('SELECT sa.class, sa.expires_at, c.code, c.active FROM student_access sa JOIN codes c ON c.id = sa.code_id WHERE sa.student_id = ? ORDER BY sa.class');
 $st->execute([$me['id']]);
 $access = $st->fetchAll();
 $today = date('Y-m-d');
 $myClasses = [];
 foreach ($access as $a) {
-    if ($a['expires_at'] >= $today) $myClasses[] = $a['class'];
+    if ($a['expires_at'] >= $today && (int) $a['active'] !== 2) $myClasses[] = $a['class'];
 }
 
 // ---------- Dashboard: results ----------
@@ -250,14 +251,14 @@ if ($last) {
   <?php endif; ?>
 
   <?php foreach ($access as $a): ?>
-    <?php $ok = $a['expires_at'] >= $today; ?>
+    <?php $stopped = (int) $a['active'] === 2; $ok = !$stopped && $a['expires_at'] >= $today; ?>
     <div class="account-class <?= $ok ? '' : 'expired' ?>">
       <?php if ($ok): ?>
         <a href="<?= e($pages[$a['class']]) ?>"><?= e($labels[$a['class']]) ?></a>
         <span>Valid till <?= e(date('d M Y', strtotime($a['expires_at']))) ?><br>Code: <?= e($a['code']) ?></span>
       <?php else: ?>
         <strong><?= e($labels[$a['class']]) ?></strong>
-        <span>Expired. Add a new code.</span>
+        <span><?= $stopped ? 'This code has been stopped. Add a new code.' : 'Expired. Add a new code.' ?></span>
       <?php endif; ?>
     </div>
   <?php endforeach; ?>

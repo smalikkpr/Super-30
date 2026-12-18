@@ -21,7 +21,8 @@ if (!$me) {
     exit('{"need":"login"}');
 }
 
-$st = $pdo->prepare('SELECT 1 FROM student_access WHERE student_id = ? AND class = ? AND expires_at >= ?');
+$st = $pdo->prepare('SELECT 1 FROM student_access sa JOIN codes c ON c.id = sa.code_id
+                     WHERE sa.student_id = ? AND sa.class = ? AND sa.expires_at >= ? AND c.active <> 2');
 $st->execute([$me['id'], $class, date('Y-m-d')]);
 if (!$st->fetchColumn()) {
     http_response_code(403);
