@@ -87,6 +87,7 @@ if ($ok) {
           <button type="button" class="chip" id="noLogo" hidden>Remove logo</button>
         </div>
         <p class="muted">Press “Change” to get another question in its place. The word “Change” does not print.</p>
+        <p class="muted"><b>Before printing:</b> in the print window, open <b>More settings</b> and untick <b>Headers and footers</b>. Then the date and the web address will not print at the top and bottom of the paper.</p>
         <p id="err2" class="err" role="alert"></p>
       </div>
       <article id="paper"></article>
