@@ -241,7 +241,7 @@ if ($last) {
     <?php endif; ?>
   <?php endif; ?>
 
-  <h2>My Classes</h2>
+  <a class="start-btn" href="saved.php">🔖 My Saved Lessons</a><h2>My Classes</h2>
   <?php if (!$access): ?>
     <?php if (($me['role'] ?? 'student') === 'teacher'): ?>
       <p class="account-info">Please <a href="about.html#contact">Contact Us</a> to get an access code and explore the complete material.</p>
