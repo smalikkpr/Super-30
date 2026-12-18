@@ -132,3 +132,45 @@
   #key { border: 0; margin: 0; padding: 0; break-before: page; }
   body.nokey #key { display: none; }
 }
+
+/* ===== Colourful screen (18 Dec). Only the form and the tools; the printed paper does not change. ===== */
+#formView { border-top: 8px solid var(--green); }
+#formView > h1 { display: flex; align-items: center; gap: 10px; }
+#formView > h1::before { content: "📄"; font-size: 1.6rem; }
+#formView > .muted { display: inline-block; background: #fdf3dc; border: 1.5px solid var(--gold); color: #633806; border-radius: 20px; padding: 6px 14px; }
+#formView > .muted b { color: var(--green); font-size: 1.1em; }
+#form h2 { display: flex; align-items: center; gap: 10px; color: #fff; border: 0; border-radius: 10px; padding: 10px 14px; margin: 28px 0 12px; font-size: 1.15rem; }
+#form h2::before { font-size: 1.3rem; }
+#form h2:nth-of-type(1) { background: #0f4d3a; }
+#form h2:nth-of-type(1)::before { content: "📝"; }
+#form h2:nth-of-type(2) { background: #a0522d; }
+#form h2:nth-of-type(2)::before { content: "🎓"; }
+#form h2:nth-of-type(3) { background: #1d5fa0; }
+#form h2:nth-of-type(3)::before { content: "📚"; }
+#form h2:nth-of-type(4) { background: #ad1457; }
+#form h2:nth-of-type(4)::before { content: "✍️"; }
+#oldBox h2 { color: #633806; border-bottom-color: var(--gold); }
+#oldBox h2::before { content: "🗂️ "; }
+.fld input:focus, .fld select:focus, .num input:focus, .num select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px #f6e3b8; }
+.chip { border-color: #a0522d; color: #a0522d; }
+.chip:hover { background: #fbeee4; }
+.chip[aria-pressed="true"] { background: #a0522d; border-color: #a0522d; color: #fff; }
+.sub { display: inline-block; background: #e6eef8; color: #1d5fa0; border-radius: 6px; padding: 4px 10px; }
+.num { border-bottom-color: #e6eef8; padding-left: 8px; padding-right: 8px; border-radius: 6px; }
+.num:nth-of-type(even) { background: #f5f9fd; }
+.src { background: #f5f9fd; border-radius: 8px; padding: 8px 10px; }
+.tk input, .part > label input { accent-color: #1d5fa0; }
+.part { border: 1.5px solid #f0c9d9; background: #fff; transition: background .15s, border-color .15s; }
+.part > label span { background: #fbeaf0; color: #ad1457; border-radius: 12px; padding: 2px 10px; font-weight: 600; }
+.part:has(> label input:checked) { border-color: #ad1457; background: #fdf4f8; }
+.part:has(> label input:checked) > label { color: #ad1457; }
+.part > label input { accent-color: #ad1457; }
+.grp5 .g { color: #ad1457; }
+.total { background: var(--green); color: #fff; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.total span { background: var(--gold); color: #1d1d1d; border-radius: 8px; padding: 2px 14px; font-size: 1.25rem; }
+.pbtn.big { font-size: 1.2rem; }
+.pbtn.big::before { content: "✨ "; }
+.pbtn.big:hover { background: #e6b552; border-color: #e6b552; }
+.old button { border-left: 5px solid var(--gold); }
+.opts { background: #fdf3dc; border-color: var(--gold); }
+.tools #printBtn::before { content: "🖨️ "; }
