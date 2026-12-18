@@ -1,0 +1,13 @@
+{
+  "name": "Super-30 Monitor",
+  "short_name": "S30 Monitor",
+  "start_url": "monitor.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#0f4d3a",
+  "icons": [
+    { "src": "monitor-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "monitor-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
