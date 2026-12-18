@@ -176,8 +176,10 @@ if ($isAdmin) {
             FROM students s";
     $args = [];
     if ($q !== '') {
-        $sql .= ' WHERE s.name LIKE ? OR s.phone LIKE ? OR s.college LIKE ?';
-        $args = ["%$q%", "%$q%", "%$q%"];
+        // name, phone, college, or an access code (shows everyone who used that code)
+        $sql .= ' WHERE s.name LIKE ? OR s.phone LIKE ? OR s.college LIKE ?
+                  OR s.id IN (SELECT sa.student_id FROM student_access sa JOIN codes c ON c.id = sa.code_id WHERE c.code LIKE ?)';
+        $args = ["%$q%", "%$q%", "%$q%", "%$q%"];
     }
     $sql .= ' ORDER BY s.id DESC LIMIT 200';
     $st = $pdo->prepare($sql);
@@ -307,7 +309,7 @@ if ($isAdmin) {
             <td><?= e($types[$c['code_type']]) ?></td>
             <td><?= e($c['seller']) ?></td>
             <td><?= e(trim(($c['college'] ?? '') . ' ' . ($c['city'] ?? ''))) ?></td>
-            <td><?= (int) $c['seats_used'] ?> / <?= (int) $c['seats'] ?></td>
+            <td><?php if ($c['seats_used']): ?><a href="admin.php?q=<?= urlencode($c['code']) ?>#students" title="See who used this code"><?= (int) $c['seats_used'] ?></a><?php else: ?>0<?php endif; ?> / <?= (int) $c['seats'] ?></td>
             <td><?= e(date('d M Y', strtotime($c['expires_at']))) ?></td>
             <td><?= $on ? 'Active' : ((int) $c['active'] === 2 ? 'Stopped' : 'Off') ?></td>
             <td><button type="submit" name="toggle_id" value="<?= (int) $c['id'] ?>" class="btn-small"><?= $on ? 'Turn off' : 'Turn on' ?></button></td>
@@ -319,7 +321,7 @@ if ($isAdmin) {
 
   <h2 id="students">Students &amp; Teachers</h2>
   <form method="get" class="search-form" action="admin.php#students">
-    <input name="q" value="<?= e($q) ?>" placeholder="Search name, phone or college">
+    <input name="q" value="<?= e($q) ?>" placeholder="Search name, phone, college or access code">
     <button type="submit" class="btn-small">Search</button>
   </form>
   <p><small><?= count($students) ?> shown (newest first).</small></p>
