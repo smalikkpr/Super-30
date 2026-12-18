@@ -71,7 +71,7 @@
   end.id = "ls-end";
   end.innerHTML =
     "<h2>Did this lesson help you?</h2>" +
-    '<span class="ls-ur">کیا یہ سبق آپ کے کام آیا؟</span>' +
+    '' +
     '<div class="ls-bar"><button type="button" data-act="like">👍 Like</button>' +
     '<button type="button" data-act="save">🔖 Save</button></div><p class="ls-msg"></p>';
   box.parentNode.insertBefore(end, box);
